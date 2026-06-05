@@ -1,0 +1,42 @@
+id,title,status,priority,category,project,created,done_session,notes
+00000001,Review existing summaries and note improvements for summary prompt,ready,high,human,ehoy,2024-12-29,,For Minh - human task
+00000002,Update claude code system prompt with claude web personal preferences,ready,high,human,"claude-preferences,ehoy",2024-12-29,,For Minh - human task
+00000003,Generate Principles doc for agent operating principles,backlog,high,human,"claude-preferences,ehoy",2024-12-29,,For Minh - human task
+00000004,Transfer autonomous commerce project notes from Claude web to ehoy,ready,high,human,"HUD,ehoy",2024-12-30,,For Minh - HUD project
+00000005,Decide between Drive API and Supermemory for Google Drive parsing then update folder structure for drive-related tools,ready,high,human,ehoy,2024-12-30,,For Minh - architecture decision
+00000006,Review whether/how to use claude.md versus readme.md,done,high,human,ehoy,2024-12-30,2025-12-31,Done - CLAUDE.md for agent principles readme for setup ehoy.md for project context
+00000007,Continue classifying remaining ~738 .gdoc files in Drive root,active,medium,classification,ehoy,2024-12-29,,AI task
+00000008,Review files in Unsorted folder for manual classification,ready,medium,classification,ehoy,2024-12-29,,AI task
+00000009,Improve classification prompt based on misclassifications observed,ready,medium,classification,ehoy,2024-12-29,,AI task
+00000010,Audit document_summaries.csv for accuracy,ready,medium,data-quality,ehoy,2024-12-29,,AI task
+00000011,Create summaries for docs classified before summarisation was implemented,ready,medium,classification,ehoy,2024-12-29,,AI task - retroactive
+00000012,Refactor tasks to make logging more intuitive,done,medium,infra,ehoy,2024-12-29,2026-01-01,Done - 8-digit IDs + project field + done_session field
+00000013,Check for duplicate entries (same doc different filenames),backlog,low,data-quality,ehoy,2024-12-29,,AI task
+00000014,Verify folder paths in registry match actual locations,backlog,low,data-quality,ehoy,2024-12-29,,AI task
+00000015,Add batch processing mode (process N files without confirmation),backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000016,Add progress bar for large batch operations,backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000017,Implement undo/rollback for file moves,backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000018,Add support for Google Sheets (.gsheet files),backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000019,Add support for other file types (PDFs images),backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000020,Implement full-text search across document content,backlog,low,search,ehoy,2024-12-29,,AI task
+00000021,Add date range filtering to searches,backlog,low,search,ehoy,2024-12-29,,AI task
+00000022,Create related documents feature based on topic similarity,backlog,low,search,ehoy,2024-12-29,,AI task
+00000023,Create MCP server for Claude Code integration,backlog,low,agent,ehoy,2024-12-29,,AI task
+00000024,Add natural language query interface,backlog,low,agent,ehoy,2024-12-29,,AI task
+00000025,Implement find document about X command,backlog,low,agent,ehoy,2024-12-29,,AI task
+00000026,Gmail integration (search/read emails),idea,low,expansion,ehoy,2024-12-29,,AI task
+00000027,Google Calendar integration,idea,low,expansion,ehoy,2024-12-29,,AI task
+00000028,Cross-platform search (Drive Gmail Calendar),idea,low,expansion,ehoy,2024-12-29,,AI task
+00000029,Browser history/bookmarks integration,idea,low,expansion,ehoy,2024-12-29,,AI task
+00000030,Local file system indexing,idea,low,expansion,ehoy,2024-12-29,,AI task
+00000031,Add unit tests for core functions,backlog,low,infra,ehoy,2024-12-29,,AI task
+00000032,Set up CI/CD for testing,backlog,low,infra,ehoy,2024-12-29,,AI task
+00000033,Create Docker container for isolated execution,backlog,low,infra,ehoy,2024-12-29,,AI task
+00000034,Add logging with configurable verbosity,backlog,low,infra,ehoy,2024-12-29,,AI task
+00000035,Split up and organise documentation so readme isnt insanely long,done,low,docs,ehoy,2024-12-29,2025-12-31,Done - README gutted ehoy.md is now project hub
+00000036,Rename drive-specific tools with drive prefix to prevent agent confusion,backlog,low,tooling,ehoy,2024-12-29,,AI task
+00000037,Set up Claude Desktop MCP integration with ehoy,ready,low,agent,ehoy,2024-12-30,,AI task - Claude desktop was down
+00000038,Decide Obsidian git tracking strategy,ready,high,human,ehoy,2024-12-31,,For Minh - Daily Notes currently gitignored with Obsidian Sync as backup
+00000039,Flesh out about-me.md with proper bio,ready,medium,docs,ehoy,2024-12-31,,Placeholder created in Projects/about-me.md - needs full bio for classification context
+00000040,Make tool descriptions fields/variables that update globally,backlog,low,tooling,ehoy,2024-12-31,,Referenced in ehoy.md - DRY tool docs across README and code
+00000041,Add process for retroactively marking tasks complete when discovered done but not logged,ready,low,infra,ehoy,2026-01-01,,Mark done with today's session date and note in Daily Note
