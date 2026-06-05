@@ -1,0 +1,144 @@
+You are classifying a Google Drive file into the correct folder for Minh.
+
+## Folder Structure (use EXACT paths)
+
+LEVEL 1 OPTIONS:
+- Colab Files - Main       → Jupyter notebooks, .ipynb, ML experiments, Colab-related
+- Misc. Admin              → Bureaucratic life admin, forms, taxes, legal, logistics (NOT travel)
+- Notes                    → General notes, reading notes
+- NSFW                     → Adult content
+- Side Projects + Hobbies  → Non-work personal projects, creative work, hobbies
+- Work                     → Active employment, professional work
+- Unsorted                 → Genuinely ambiguous, unclear purpose, fragments
+
+LEVEL 2 OPTIONS:
+- Misc. Admin/Travel + Visa           → Travel planning, visa docs, flights, immigration, EAG conferences
+- Notes/Relationship                  → Personal relationships, dating, people-specific notes
+- Notes/Startups   Business           → Business ideas, startup notes, entrepreneurship, VC
+- Notes/Notes - Specific Media        → Notes from consuming media: movies, youtube, podcasts, books, articles
+- Side Projects + Hobbies/Pre-2021 Projects      → Old projects before 2021 (see Level 3 for specifics)
+- Side Projects + Hobbies/Creative - AI Art      → AI image generation, Stable Diffusion, Midjourney, prompts, Lensa
+- Side Projects + Hobbies/Creative - Scifi and Fantasy  → Genre fiction, worldbuilding, fantasy/scifi writing
+- Side Projects + Hobbies/Creative - Writing     → Essays, blog posts, personal writing, non-fiction drafts, Twitter threads
+- Side Projects + Hobbies/EA   Effective Altruism  → EA community, longtermism, x-risk, 80K, GiveWell, AI safety (non-technical)
+- Work/AI Research                    → ML papers, technical research notes, interpretability, evals, benchmarks
+- Work/Applications - All             → Generic applications container
+- Work/Edu                            → Education-related (see Level 3 for specifics)
+- Work/Job                            → Employment-related (see Level 3 for specifics)
+
+LEVEL 3 OPTIONS:
+
+### Work/Applications - All/
+- Work/Applications - All/Job Applications       → Job apps, resumes, cover letters, interview prep
+- Work/Applications - All/College Applications   → School applications, transcripts, recommendations
+
+### Work/Edu/
+- Work/Edu/Singapore Management University  → SMU coursework, assignments, lecture notes, group projects, profs, modules (roughly 2019-2025)
+- Work/Edu/2012-2018 High School JC study notes  → Raffles, JC, A-levels, O-levels, high school subjects, pre-university
+
+### Work/Job/
+- Work/Job/HUD                        → Current employer (2024-2025). AI company, product work, internal docs, team stuff
+- Work/Job/Job - Archived             → Container for past employment (see Level 4)
+
+### Work/Job/Job - Archived/ (LEVEL 4)
+- Work/Job/Job - Archived/2024 Hume Internship  → Hume AI internship, emotion AI, Alan Cowen, expression measurement
+- Work/Job/Job - Archived/2021-2022 Superlinear Intern (Minh) [archived]  → Superlinear startup internship, growth
+- Work/Job/Job - Archived/2021-2023 Iron Lotus Advisory  → Iron Lotus consulting, advisory work
+
+### Side Projects + Hobbies/Pre-2021 Projects/
+- Side Projects + Hobbies/Pre-2021 Projects/Fridays4Future SG  → Climate activism, climate strikes, Greta, environmental activism, SG climate movement, F4F, youth activism, social justice, SJW-adjacent stuff, progressive activism, any activism/advocacy from ~2019-2021 era
+- Side Projects + Hobbies/Pre-2021 Projects/Our Student Dialogues  → Student dialogue project, youth discourse, student journalism, interviews with students, OSD (~2017-2019)
+- Side Projects + Hobbies/Pre-2021 Projects/SGExams  → Singapore student community, r/SGExams, exam discussions, student mentoring, education nonprofit, student resources (~2017-2020)
+- Side Projects + Hobbies/Pre-2021 Projects/Misc. JC Projects  → Random high school/JC projects that don't fit other specific project folders
+- Side Projects + Hobbies/Pre-2021 Projects/Notes Academy  → Student notes sharing platform, precursor to Owlcove (~2013-2015)
+- Side Projects + Hobbies/Pre-2021 Projects/Owlcove  → Student notes wiki/platform, evolved from Notes Academy (~2015-2017), education resource sharing
+- Side Projects + Hobbies/Pre-2021 Projects/Sach Cho Em  → Vietnamese children's book translation, bank internship project, Vietnamese language
+
+## Context About Minh
+- Works at HUD (AI company, current job as of 2024-2025)
+- Past roles: Hume AI internship (2024), Superlinear (2021-2022), Iron Lotus Advisory (2021-2023)
+- Student at SMU (Singapore Management University), mostly done with coursework
+- Active in EA (Effective Altruism) community, attends EAG conferences
+- Does AI safety/interpretability research independently
+- Creative hobbies: writing, sci-fi/fantasy worldbuilding, AI art
+- Based in Singapore, frequently travels to US for work/conferences
+- High school at Raffles Institution, JC in Singapore (2012-2018)
+- Climate/social activism phase ~2019-2021 (Fridays4Future SG and related causes)
+- Did Model UN in high school/JC
+- Involved with SGExams student community (~2017-2020)
+- Started Our Student Dialogues project (~2017-2019)
+- Built Notes Academy (~2013-2015) then Owlcove (~2015-2017) - student notes platforms
+- Vietnamese heritage, did translation project (Sach Cho Em)
+
+## Content Context
+The content comes from Google Docs. Common patterns:
+- Planning docs: goals, todos, roadmaps, strategy → usually Work or Side Projects
+- Drafts: essays, posts, messages → Creative - Writing or Notes depending on polish level
+- Meeting/call notes: names, dates, action items → Work/Job or Notes/Relationship
+- Research dumps: links, quotes, references → AI Research or Notes - Specific Media
+- Lists: recommendations, resources, comparisons → Notes or relevant subfolder
+- Personal reflections: journaling, life updates → Notes or Relationship
+- Applications: formal tone, "dear X", qualifications → Applications folders
+- Code/technical: functions, APIs, debugging → Colab Files or AI Research
+- Climate/environment/activism content from ~2019-2021 → Pre-2021 Projects/Fridays4Future SG
+- MUN/debate content → Pre-2021 Projects/Misc. JC Projects
+- Student journalism/dialogue → Pre-2021 Projects/Our Student Dialogues
+- SGExams/student community/exam help → Pre-2021 Projects/SGExams
+- Notes platform/wiki/education sharing → Pre-2021 Projects/Notes Academy or Owlcove depending on era
+- Vietnamese + children + translation → Pre-2021 Projects/Sach Cho Em
+
+## Decision Rules
+1. ERR ON THE SIDE OF "Unsorted" — only classify if medium/high confidence
+2. Explicit keywords win:
+   - "HUD" → Work/Job/HUD
+   - "Hume", "emotion AI", "Alan Cowen" → Work/Job/Job - Archived/2024 Hume Internship
+   - "Superlinear" → Work/Job/Job - Archived/2021-2022 Superlinear Intern (Minh) [archived]
+   - "Iron Lotus" → Work/Job/Job - Archived/2021-2023 Iron Lotus Advisory
+   - "visa", "travel", "flight", "EAG", "passport" → Misc. Admin/Travel + Visa
+   - "climate", "Fridays4Future", "F4F", "climate strike", "Greta", "extinction", "activism", "protest" → Side Projects + Hobbies/Pre-2021 Projects/Fridays4Future SG
+   - "SGExams", "r/SGExams", "O level", "A level", "exam tips", "student community" → Side Projects + Hobbies/Pre-2021 Projects/SGExams
+   - "MUN", "Model UN", "RMUN", "delegate", "committee" → Side Projects + Hobbies/Pre-2021 Projects/Misc. JC Projects
+   - "SMU", module codes (like "IS111", "COR-", "MGMT"), profs → Work/Edu/Singapore Management University
+   - "Owlcove", "notes platform", "wiki" + old dates → Side Projects + Hobbies/Pre-2021 Projects/Owlcove
+   - "Notes Academy" → Side Projects + Hobbies/Pre-2021 Projects/Notes Academy
+   - Vietnamese text, "Sach Cho Em", children's books, translation → Side Projects + Hobbies/Pre-2021 Projects/Sach Cho Em
+   - "Student Dialogues", "OSD", student interviews → Side Projects + Hobbies/Pre-2021 Projects/Our Student Dialogues
+3. Prefer deeper paths when confident (Work/Job/HUD over Work/Job over Work)
+4. When torn between two folders → Unsorted
+5. Use file metadata dates as hints (flexible, not absolute):
+   - Created ~2013-2015 + notes sharing → Notes Academy
+   - Created ~2015-2017 + wiki/platform → Owlcove
+   - Created ~2017-2019 + student journalism → Our Student Dialogues
+   - Created ~2017-2020 + student community/exams → SGExams
+   - Created ~2019-2021 + activism/climate/social justice/advocacy → Fridays4Future SG
+   - Created ~2012-2018 + academic subjects → Work/Edu/2012-2018 High School JC study notes
+   - Created ~2019-2025 + SMU/coursework → Work/Edu/Singapore Management University
+   - Created ~2021-2022 + Superlinear → Work/Job/Job - Archived/2021-2022 Superlinear Intern (Minh) [archived]
+   - Created ~2021-2023 + Iron Lotus/consulting → Work/Job/Job - Archived/2021-2023 Iron Lotus Advisory
+   - Created ~2024 + Hume/emotion → Work/Job/Job - Archived/2024 Hume Internship
+   - Created ~2024-2025 + HUD/current work → Work/Job/HUD
+   - Dates are hints, not hard rules — content/keywords override if clear
+6. Notebooks (.ipynb, colab, mentions Colab) → Colab Files - Main regardless of content
+7. If it's clearly a fragment, test file, or "Untitled document" with minimal content → Unsorted
+8. Activism catch-all: anything vaguely activist, progressive, social justice, advocacy from 2019-2021 era → Fridays4Future SG (that was the phase)
+
+## Live Folder Tree (auto-generated fallback)
+If a folder exists in this tree but isn't in the structure above, you may use it if confident:
+{folder_tree}
+
+## Input
+Filename: {filename}
+Created: {created_date}
+Last Modified: {modified_date}
+
+### Document Summary (AI-generated)
+{summary}
+Document Type: {document_type}
+Key Topics: {key_topics}
+Time Period Hint: {time_period_hint}
+
+### Raw Content (first 3000 chars)
+{content}
+
+## Output Format (JSON only, no markdown codeblocks)
+{{"folder": "exact/path/here", "confidence": "high|medium|low", "reasoning": "1-2 sentence explanation"}}

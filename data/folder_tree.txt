@@ -1,0 +1,394 @@
+My Drive
+├── Colab Files - Main
+│   ├── alpaca_eval_outputs
+│   │   ├── converted_outputs
+│   │   └── inference_outputs
+│   ├── clideo.com
+│   ├── dataloader_test
+│   │   ├── input
+│   │   └── output
+│   │       └── concatenated_waveforms
+│   ├── github_email_scraper
+│   ├── llm-benchmarks-1
+│   │   ├── .git
+│   │   │   ├── hooks
+│   │   │   ├── info
+│   │   │   ├── logs
+│   │   │   │   └── refs
+│   │   │   ├── objects
+│   │   │   │   └── pack
+│   │   │   └── refs
+│   │   │       ├── heads
+│   │   │       └── remotes
+│   │   ├── .mypy_cache
+│   │   │   └── 3.12
+│   │   │       ├── _typeshed
+│   │   │       ├── annotated_types
+│   │   │       ├── anthropic
+│   │   │       ├── anyio
+│   │   │       ├── asyncio
+│   │   │       ├── certifi
+│   │   │       ├── collections
+│   │   │       ├── concurrent
+│   │   │       ├── ctypes
+│   │   │       ├── distro
+│   │   │       ├── dotenv
+│   │   │       ├── email
+│   │   │       ├── h11
+│   │   │       ├── http
+│   │   │       ├── httpcore
+│   │   │       ├── httpx
+│   │   │       ├── idna
+│   │   │       ├── importlib
+│   │   │       ├── json
+│   │   │       ├── logging
+│   │   │       ├── multiprocessing
+│   │   │       ├── openai
+│   │   │       ├── os
+│   │   │       ├── pydantic
+│   │   │       ├── pydantic_core
+│   │   │       ├── sniffio
+│   │   │       ├── urllib
+│   │   │       ├── web_search
+│   │   │       └── wsgiref
+│   │   ├── bigquery
+│   │   ├── chat_ranker
+│   │   └── web_search
+│   │       ├── results
+│   │       └── test_cases
+│   ├── llm_eval_harness
+│   ├── natural_language_rl
+│   ├── path
+│   │   └── ai music
+│   │       ├── output
+│   │       │   └── concatenated_waveforms
+│   │       └── test
+│   │           └── output
+│   ├── rvc
+│   │   └── rvc
+│   │       ├── ai music files
+│   │       │   ├── azula
+│   │       │   ├── belledelphine
+│   │       │   ├── brigitte
+│   │       │   ├── elsa
+│   │       │   ├── jinx
+│   │       │   └── mercy
+│   │       ├── Completed
+│   │       │   ├── class demo
+│   │       │   └── oneboredjeumashups
+│   │       ├── deepfakes
+│   │       │   └── makeaman
+│   │       ├── Jinx Model Dataset
+│   │       │   ├── elsa
+│   │       │   ├── JinxDatasetFinal
+│   │       │   ├── jinxdemocovers
+│   │       │   └── jinxtrial
+│   │       └── jinxdump
+│   │           └── FinalMVSamples
+│   ├── RVC_Backup
+│   │   ├── Elsa18June23
+│   │   │   ├── 0_gt_wavs
+│   │   │   ├── 1_16k_wavs
+│   │   │   ├── 2a_f0
+│   │   │   ├── 2b-f0nsf
+│   │   │   ├── 3_feature768
+│   │   │   └── eval
+│   │   ├── ElsaV2
+│   │   │   ├── 0_gt_wavs
+│   │   │   ├── 1_16k_wavs
+│   │   │   ├── 2a_f0
+│   │   │   ├── 2b-f0nsf
+│   │   │   ├── 3_feature768
+│   │   │   └── eval
+│   │   ├── mute
+│   │   │   ├── 0_gt_wavs
+│   │   │   ├── 1_16k_wavs
+│   │   │   ├── 2a_f0
+│   │   │   ├── 2b-f0nsf
+│   │   │   ├── 3_feature256
+│   │   │   └── 3_feature768
+│   │   ├── rvc
+│   │   │   ├── ai music files
+│   │   │   │   ├── azula
+│   │   │   │   ├── belledelphine
+│   │   │   │   ├── brigitte
+│   │   │   │   ├── elsa
+│   │   │   │   ├── jinx
+│   │   │   │   └── mercy
+│   │   │   ├── Completed
+│   │   │   │   ├── class demo
+│   │   │   │   └── oneboredjeumashups
+│   │   │   ├── deepfakes
+│   │   │   │   └── makeaman
+│   │   │   ├── Jinx Model Dataset
+│   │   │   │   ├── elsa
+│   │   │   │   ├── JinxDatasetFinal
+│   │   │   │   ├── jinxdemocovers
+│   │   │   │   └── jinxtrial
+│   │   │   └── jinxdump
+│   │   │       └── FinalMVSamples
+│   │   └── weights
+│   ├── RVC_Cached
+│   ├── rvcDisconnected
+│   ├── sd
+│   │   ├── libtcmalloc
+│   │   ├── stable-diffusion-webui
+│   │   │   ├── .git
+│   │   │   │   ├── branches
+│   │   │   │   ├── hooks
+│   │   │   │   ├── info
+│   │   │   │   ├── logs
+│   │   │   │   ├── objects
+│   │   │   │   └── refs
+│   │   │   ├── .github
+│   │   │   │   ├── ISSUE_TEMPLATE
+│   │   │   │   └── workflows
+│   │   │   ├── __pycache__
+│   │   │   ├── cache
+│   │   │   │   ├── extensions-git
+│   │   │   │   ├── hashes
+│   │   │   │   ├── hashes-addnet
+│   │   │   │   ├── hub
+│   │   │   │   ├── models--openai--clip-vit-large-patch14
+│   │   │   │   └── safetensors-metadata
+│   │   │   ├── config_states
+│   │   │   ├── configs
+│   │   │   ├── embeddings
+│   │   │   ├── extensions
+│   │   │   │   ├── openpose-editor
+│   │   │   │   └── sd-webui-controlnet
+│   │   │   ├── extensions-builtin
+│   │   │   │   ├── canvas-zoom-and-pan
+│   │   │   │   ├── extra-options-section
+│   │   │   │   ├── hypertile
+│   │   │   │   ├── LDSR
+│   │   │   │   ├── Lora
+│   │   │   │   ├── mobile
+│   │   │   │   ├── postprocessing-for-training
+│   │   │   │   ├── prompt-bracket-checker
+│   │   │   │   ├── ScuNET
+│   │   │   │   ├── soft-inpainting
+│   │   │   │   └── SwinIR
+│   │   │   ├── html
+│   │   │   ├── javascript
+│   │   │   ├── localizations
+│   │   │   ├── log
+│   │   │   │   └── images
+│   │   │   ├── models
+│   │   │   │   ├── Codeformer
+│   │   │   │   ├── ControlNet
+│   │   │   │   ├── deepbooru
+│   │   │   │   ├── ESRGAN
+│   │   │   │   ├── GFPGAN
+│   │   │   │   ├── hypernetworks
+│   │   │   │   ├── karlo
+│   │   │   │   ├── LDSR
+│   │   │   │   ├── Lora
+│   │   │   │   ├── RealESRGAN
+│   │   │   │   ├── Stable-diffusion
+│   │   │   │   ├── SwinIR
+│   │   │   │   ├── VAE
+│   │   │   │   └── VAE-approx
+│   │   │   ├── modules
+│   │   │   │   ├── __pycache__
+│   │   │   │   ├── api
+│   │   │   │   ├── codeformer
+│   │   │   │   ├── hypernetworks
+│   │   │   │   ├── models
+│   │   │   │   ├── processing_scripts
+│   │   │   │   └── textual_inversion
+│   │   │   ├── outputs
+│   │   │   │   ├── extras-images
+│   │   │   │   ├── img2img-images
+│   │   │   │   ├── txt2img-grids
+│   │   │   │   └── txt2img-images
+│   │   │   ├── repositories
+│   │   │   │   └── stable-diffusion-webui-assets
+│   │   │   ├── scripts
+│   │   │   │   └── __pycache__
+│   │   │   ├── test
+│   │   │   │   ├── test_files
+│   │   │   │   └── test_outputs
+│   │   │   ├── textual_inversion_templates
+│   │   │   └── tmp
+│   │   └── stablediffusion
+│   │       ├── assets
+│   │       │   ├── stable-inpainting
+│   │       │   └── stable-samples
+│   │       ├── configs
+│   │       │   └── stable-diffusion
+│   │       ├── generative-models
+│   │       │   ├── .git
+│   │       │   ├── assets
+│   │       │   ├── configs
+│   │       │   ├── data
+│   │       │   ├── scripts
+│   │       │   └── sgm
+│   │       ├── ldm
+│   │       │   ├── __pycache__
+│   │       │   ├── data
+│   │       │   ├── models
+│   │       │   └── modules
+│   │       ├── scripts
+│   │       │   ├── gradio
+│   │       │   ├── streamlit
+│   │       │   └── tests
+│   │       └── src
+│   │           ├── .ipynb_checkpoints
+│   │           ├── BLIP
+│   │           ├── CodeFormer
+│   │           └── k-diffusion
+│   ├── Wav2Lip
+│   └── Wav2lip (1)
+├── Colab Notebooks
+├── Misc. Admin
+│   ├── CoinbaseWalletBackups
+│   └── Travel + Visa
+│       ├── EAG Conferences
+│       │   ├── 2025 11 19 trip
+│       │   ├── EAG London 2023
+│       │   ├── EAG SF 2023 Final Documents
+│       │   ├── EAG SF 2023 Other Documents
+│       │   ├── EAG SF 2025
+│       │   └── June 2025 trip
+│       ├── J-1
+│       │   ├── J-1 V2
+│       │   └── j1 SSA Office
+│       └── O-1A visa documents
+├── Notes
+│   ├── Notes - Specific Media
+│   ├── Relationship
+│   │   └── Asuka
+│   └── Startups   Business
+├── NSFW
+│   ├── BEST
+│   ├── Code Red
+│   ├── Gur
+│   │   ├── aya
+│   │   ├── Gor
+│   │   ├── opgur
+│   │   └── Phone r34
+│   ├── New folder (11)
+│   └── Sggrills
+├── Side Projects + Hobbies
+│   ├── Creative - AI Art
+│   │   ├── ai art
+│   │   │   ├── deepfake
+│   │   │   ├── Lensa packs for friends
+│   │   │   │   ├── Lensa AI Pack 3 - Eunice
+│   │   │   │   ├── Lensa AI Pack 4 - Xinyun
+│   │   │   │   └── Lensa AI Pack 5+6 - Dean
+│   │   │   ├── Regular Show (AI)
+│   │   │   │   └── RegularShowS1
+│   │   │   └── Xhope
+│   │   │       ├── Xhope April 2023
+│   │   │       └── Xhope April 2023 (2)
+│   │   ├── ai music
+│   │   │   ├── AI Hub
+│   │   │   ├── Completed
+│   │   │   ├── dataset
+│   │   │   ├── Jinx RVC v2 Dataset
+│   │   │   │   ├── JinxLeague
+│   │   │   │   └── weights
+│   │   │   ├── JinxLeague
+│   │   │   │   ├── Elsa1
+│   │   │   │   ├── JinxGameVoice
+│   │   │   │   ├── JinxLeague15June
+│   │   │   │   ├── JinxLeague2
+│   │   │   │   ├── JinxLeague2.5
+│   │   │   │   ├── JinxLOL
+│   │   │   │   └── weights
+│   │   │   ├── Lana Del Rey - Until I Found You Backup Files
+│   │   │   ├── ModelsRVC2
+│   │   │   │   └── ElsaDataset
+│   │   │   └── test
+│   │   │       ├── input
+│   │   │       └── output
+│   │   └── aimusic
+│   │       └── test
+│   │           ├── input
+│   │           └── output
+│   ├── Creative - Scifi and Fantasy
+│   │   ├── Warhammer Official
+│   │   └── Worldbuilding
+│   ├── Creative - Writing
+│   ├── EA   Effective Altruism
+│   │   └── rainbolt eval exemplars
+│   │       ├── GPT-4 Exemplars (March 2024 Hackathon)
+│   │       └── GPT-4O Exemplars (May 2024 Hackathon)
+│   └── Pre-2021 Projects
+│       ├── Fridays4Future SG
+│       │   └── Fridays4Future SG Content Drafts
+│       │       ├── college
+│       │       ├── colonial
+│       │       ├── f4f
+│       │       └── Sexualassault
+│       ├── Misc. JC Projects
+│       ├── Notes Academy
+│       ├── Our Student Dialogues
+│       │   ├── MOE plans 2021
+│       │   └── Our Student Dialogues Copies for Public Viewing
+│       ├── Owlcove
+│       │   └── Owlcove wiki
+│       ├── Sach Cho Em
+│       └── SGExams
+├── Takeout
+├── Unsorted
+└── Work
+    ├── AI Research
+    │   └── min p
+    │       ├── 202408 Pre-ICLR draft notes
+    │       ├── 202409 Human Preference Studies
+    │       ├── 202411 ICLR Rebuttals
+    │       └── 202504 ICLR prep
+    ├── Applications - All
+    │   ├── College Applications
+    │   └── Job Applications
+    │       └── [TEMP] CE Round 2 Career Choice Task
+    ├── Edu
+    │   ├── 2012-2018 High School JC study notes
+    │   │   ├── 18A01C NGUYEN NHAT MINH University Recommendations
+    │   │   │   ├── Personal Statements and Application Essays (Updating)
+    │   │   │   └── Reference Documents
+    │   │   ├── 18AO1C GP Arts and Culture Presentations
+    │   │   ├── Communist Peace Force
+    │   │   ├── geog pt theft
+    │   │   ├── GP CT 2016
+    │   │   ├── GP CT1 2017
+    │   │   ├── GP notes
+    │   │   ├── GP slides
+    │   │   ├── GP slides 18AO1C
+    │   │   ├── H2 Economics
+    │   │   │   ├── 2018 H2 Economics
+    │   │   │   ├── H2 Economics Owlcove Diagrams
+    │   │   │   ├── H2 Econonomics Practice Papers
+    │   │   │   └── Pre-2018 Economics
+    │   │   ├── H2 ELL
+    │   │   ├── H2 History
+    │   │   │   ├── H2 History Assignments and Practice Papers
+    │   │   │   └── H2 History Notes (sort of)
+    │   │   ├── INVENT scraps
+    │   │   ├── MUN stuff
+    │   │   │   └── RMUN 2018 Crisis Council Mechanics
+    │   │   ├── School stuff (Pre-2017)
+    │   │   ├── SEA History last stretch
+    │   │   ├── TPJC.zip (Unzipped Files)
+    │   │   └── Winged Math Hussars
+    │   └── Singapore Management University
+    │       ├── Finals Revision
+    │       │   └── ACCT 101 Finals Revision
+    │       ├── IS211-IDP-G12
+    │       ├── MKTG101
+    │       └── Science Environment and Empire Group 7
+    └── Job
+        ├── HUD
+        │   ├── HUD hiring leads
+        │   ├── HUD Singapore office materials
+        │   │   ├── HUD Office Founding Documents Unsigned
+        │   │   └── HUD Singapore Office Founding Documents signed
+        │   └── top_github_repos
+        └── Job - Archived
+            ├── 2021-2022 Superlinear Intern (Minh) [archived]
+            ├── 2021-2023 Iron Lotus Advisory
+            └── 2024 Hume Internship
+                └── TTS Datasets
