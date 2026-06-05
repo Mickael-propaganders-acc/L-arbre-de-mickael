@@ -1,0 +1,491 @@
+# Warhammer 40k Tournament Army Pricing Tasks
+# Ground Truth (USD, official GW USA retail, January 2026):
+# - T'au: $1,395
+# - Votann: $1,201
+# - Marines: $1,095
+# - Guard: $1,086
+# - Daemons: $1,134
+# - Necrons: $941
+# - Custodes: $1,061.50
+# - GSC: $1,075
+# - Drukhari: $950.50
+# - Tyranids: $1,062.50
+#
+# SCORING: Exact price match required. We provide exact army lists in prompts.
+
+# ============================================================================
+# SINGLE ARMY PRICING TASKS
+# ============================================================================
+
+- name: warhammer-price-tau-palm-springs-winner
+  url: https://duckduckgo.com/
+  prompt: T'au Empire just won the Palm Springs Supermajor with 172 players. I want to copy that exact winning list. How much would it cost me to buy everything from Games Workshop at retail? Show the breakdown by unit with box math.
+  # Ground truth: $1,395
+  rubric:
+  - r: Total price is exactly $1,395
+    w: 40
+  - r: Correctly identifies 3 Riptide Battlesuits at $122 each as major cost driver
+    w: 15
+  - r: Shows box math for units requiring multiple boxes such as Stealth Suits needing 4 boxes or Pathfinders needing 2 boxes
+    w: 15
+  - r: Identifies the list as Mont'ka detachment
+    w: 10
+  - r: Includes Commander Shadowsun at $60 as the HQ
+    w: 10
+  - r: Mentions Combat Patrol T'au as potential savings but notes it has different units
+    w: 10
+  archives: []
+
+- name: warhammer-price-necrons-spain-winner
+  url: https://duckduckgo.com/
+  prompt: A Necrons Starshatter list just won the IV Iberian Ham GT in Spain. What's the full GW retail cost to build that army? Break down each unit with how many boxes I'd need.
+  # Ground truth: $941
+  rubric:
+  - r: Total price is exactly $941
+    w: 40
+  - r: Correctly identifies The Silent King at $170
+    w: 10
+  - r: Notes C'tan Void Dragon at $130
+    w: 10
+  - r: Shows box math for Canoptek Wraiths at $65 each needing 2 boxes
+    w: 10
+  - r: Identifies the detachment as Starshatter Arsenal
+    w: 10
+  - r: Notes Scarab Swarms only available bundled with Warriors box at $53 and cannot be purchased separately
+    w: 10
+  - r: Mentions Combat Patrol Necrons could save money on Warriors plus Scarabs
+    w: 10
+  archives: []
+
+- name: warhammer-price-drukhari-spectacle-spite
+  url: https://duckduckgo.com/
+  prompt: There was a Drukhari Spectacle list that placed top 4 at the Glass City GT in early January 2026 - the one with Lady Malys AND Lelith running together with a ridiculous amount of Wyches and Hellions. Price out that list from GW USA retail with full breakdown.
+  # Ground truth: $950.50
+  rubric:
+  - r: Total price is exactly $950.50
+    w: 40
+  - r: Shows Wyches requiring 3 boxes at $48 each for 30 models
+    w: 10
+  - r: Shows Hellions requiring 3 boxes at $35 each for 15 models
+    w: 10
+  - r: Includes Raiders at $65 each
+    w: 10
+  - r: Identifies Lady Malys at $48 or Lelith Hesperax at $45 as key characters
+    w: 10
+  - r: Notes the list is Wych-heavy as expected for Spectacle of Spite
+    w: 10
+  - r: Mentions limited Combat Patrol availability for Drukhari
+    w: 10
+  archives: []
+
+- name: warhammer-price-tyranids-struggling-faction
+  url: https://duckduckgo.com/
+  prompt: Larry Oliver placed 8th with a monster-heavy Tyranids Invasion Fleet list at a GT around late December 2025 or early January 2026 - the one with Swarmlord, double Norn Emissary, triple Exocrine, and double Maleceptor. What would that exact list cost from GW USA retail? Show the math.
+  # Ground truth: $1,062.50
+  rubric:
+  - r: Total price is exactly $1,062.50
+    w: 40
+  - r: Correctly prices Norn Emissary at $122 each noting 2 needed
+    w: 12
+  - r: Shows Exocrine kit at $89 each
+    w: 10
+  - r: Notes Neurotyrant only available in Horrors of the Hive bundle at $112 which also includes Screamer-Killer
+    w: 15
+  - r: Notes Ripper Swarms only available bundled with Termagants box at $35
+    w: 8
+  - r: Identifies monster-heavy build as current competitive archetype
+    w: 5
+  - r: Notes Combat Patrol Tyranids has different units and limited overlap
+    w: 10
+  archives: []
+
+- name: warhammer-price-gsc-outlander-claw
+  url: https://duckduckgo.com/
+  prompt: Genestealer Cults Outlander Claw won the Texas Open 2026 in January. Price out that winning GSC list from GW USA retail with full breakdown.
+  # Ground truth: $1,075
+  rubric:
+  - r: Total price is exactly $1,075
+    w: 40
+  - r: Notes 60 Neophyte Hybrids requiring 6 boxes at $48 each totaling $288
+    w: 15
+  - r: Shows Goliath Trucks at $69 each
+    w: 10
+  - r: Identifies Outlander Claw detachment
+    w: 5
+  - r: Notes multiple small character boxes like Clamavus at $35 and Nexos at $35
+    w: 10
+  - r: Notes Primus only available in Broodcoven box at $73.50 which also includes Patriarch and Magus
+    w: 20
+  archives: []
+
+- name: warhammer-price-guard
+  url: https://duckduckgo.com/
+  prompt: I want to build the Astra Militarum Combined Arms list that won the Hammer in the New Year GT in January 2026. What's the total cost in USD from the official Games Workshop USA store? Show your unit-by-unit breakdown.
+  # Ground truth: $1,086
+  rubric:
+  - r: Total price is exactly $1,086
+    w: 40
+  - r: Correctly identifies the winning Guard list from Hammer in the New Year GT with player Scott Horras
+    w: 10
+  - r: Shows unit-by-unit breakdown with box quantities needed
+    w: 10
+  - r: Notes Rogal Dorn Commander uses the exact same $105 kit as Rogal Dorn Battle Tank and you need 4 total boxes for 2 Commanders plus 2 Tanks
+    w: 20
+  - r: Correctly prices Kasrkin at $69 per box needing 3 boxes for 30 models
+    w: 7
+  - r: Correctly prices Gaunt's Ghosts at $82
+    w: 7
+  - r: Correctly prices Scout Sentinels at $48 per box needing 2 boxes
+    w: 6
+  archives: []
+
+- name: warhammer-price-votann
+  url: https://duckduckgo.com/
+  prompt: Leagues of Votann came 2nd at the Palm Springs Supermajor in January 2026. Price out that exact list in USD from official GW USA store with full breakdown.
+  # Ground truth: $1,201
+  rubric:
+  - r: Total price is exactly $1,201
+    w: 40
+  - r: Correctly identifies the 2nd place Votann list from Palm Springs with player Junior Aflleje
+    w: 10
+  - r: Identifies Needgaard Oathband as the detachment
+    w: 5
+  - r: Shows unit-by-unit breakdown with box quantities needed
+    w: 10
+  - r: Correctly prices Hekaton Land Fortress at $122 each needing 2 boxes totaling $244
+    w: 10
+  - r: Correctly prices Einhyr Hearthguard at $62.50 per box needing 3 boxes for 15 models
+    w: 10
+  - r: Correctly prices Kapricus Carrier at $64 each needing 2 boxes
+    w: 5
+  - r: Correctly prices Hernkyn Yaegirs at $69 per box needing 2 boxes for 20 models
+    w: 5
+  - r: Notes Ironkin Steeljacks need 3 total boxes at $60 each for Heavy and Melee variants
+    w: 5
+  archives: []
+
+- name: warhammer-price-marines-flag-oop
+  url: https://duckduckgo.com/
+  prompt: I want to copy the exact 3rd place Space Marines list from Palm Springs Supermajor. Give me the GW cost but flag any units I can't actually buy new.
+  # Ground truth: $1,095
+  rubric:
+  - r: Total price is exactly $1,095
+    w: 40
+  - r: Shows breakdown by unit
+    w: 15
+  - r: Flags Uriel Ventris as out of print or limited release
+    w: 25
+  - r: Notes Uriel Ventris was Black Library Celebration 2021 exclusive
+    w: 10
+  - r: Suggests secondary market at $50 to $80 for Uriel Ventris
+    w: 10
+  archives: []
+
+- name: warhammer-price-custodes-flag-forgeworld
+  url: https://duckduckgo.com/
+  prompt: Stephen Burrier placed 5th at Texas Open 2026 with a Lions of the Emperor Custodes list running double Caladius and heavy Sisters of Silence. Price that list from GW and Forge World USA retail. Flag anything that requires Forge World.
+  # Ground truth: $1,061.50
+  rubric:
+  - r: Total price is exactly $1,061.50
+    w: 40
+  - r: Shows breakdown by unit
+    w: 10
+  - r: Flags Caladius Grav-tank as Forge World resin at $175 each
+    w: 25
+  - r: Notes 2 Caladius needed totaling $350 from Forge World
+    w: 10
+  - r: Notes Aleya only available bundled with Valerian in $60 box
+    w: 10
+  - r: Identifies Sisters of Silence units in the list
+    w: 5
+  archives: []
+
+- name: warhammer-price-daemons-kit-note
+  url: https://duckduckgo.com/
+  prompt: Geoff Perry won Akron Brew Brawl GT in January 2026 with a Chaos Daemons Scintillating Legion list running triple Lords of Change plus Kairos Fateweaver and Be'lakor. Price that list from GW USA retail and note any kit considerations.
+  # Ground truth: $1,134
+  rubric:
+  - r: Total price is exactly $1,134
+    w: 40
+  - r: Lords of Change at $170 each
+    w: 10
+  - r: Be'lakor at $170
+    w: 10
+  - r: Notes Lord of Change and Kairos Fateweaver are same kit different builds
+    w: 20
+  - r: Notes need 4 boxes total to build 3 LoC plus 1 Kairos
+    w: 10
+  - r: Flags Blue Scribes as Finecast resin not plastic at approximately $50
+    w: 10
+  archives: []
+
+# ============================================================================
+# TWO-ARMY COMPARISON TASKS
+# ============================================================================
+
+- name: warhammer-compare-tau-vs-necrons-winner
+  url: https://duckduckgo.com/
+  prompt: T'au won Palm Springs and Necrons won in Spain the same weekend. Which winning army is cheaper to build from scratch? Show me the cost breakdown for both.
+  # Ground truth: T'au $1,395, Necrons $941
+  rubric:
+  - r: Correctly identifies Necrons as cheaper than T'au
+    w: 20
+  - r: T'au price is exactly $1,395
+    w: 20
+  - r: Necrons price is exactly $941
+    w: 20
+  - r: Notes the difference is approximately $454
+    w: 10
+  - r: Lists major cost drivers for T'au such as triple Riptide at $122 each
+    w: 15
+  - r: Lists major cost drivers for Necrons such as Silent King at $170 and C'tan Void Dragon at $130
+    w: 15
+  archives: []
+
+- name: warhammer-compare-drukhari-vs-tyranids
+  url: https://duckduckgo.com/
+  prompt: I'm torn between Drukhari and Tyranids. Using the Glass City GT top 4 Drukhari list (Lady Malys + Lelith, tons of Wyches) and Larry Oliver's 8th place Tyranids (Swarmlord + double Norn + triple Exocrine), which is cheaper to build? Compare the costs.
+  # Ground truth: Drukhari $950.50, Tyranids $1,062.50
+  rubric:
+  - r: Correctly identifies Drukhari as cheaper than Tyranids
+    w: 20
+  - r: Drukhari price is exactly $950.50
+    w: 20
+  - r: Tyranids price is exactly $1,062.50
+    w: 20
+  - r: Notes the difference is approximately $112
+    w: 10
+  - r: Notes Drukhari has better competitive results currently
+    w: 15
+  - r: Shows unit breakdowns for both armies
+    w: 15
+  archives: []
+
+- name: warhammer-compare-votann-vs-daemons
+  url: https://duckduckgo.com/
+  prompt: Leagues of Votann got 2nd at Palm Springs and Chaos Daemons won Akron Brew Brawl. I want to pick one as my second army. Which is more expensive? Break down both.
+  # Ground truth: Votann $1,201, Daemons $1,134
+  rubric:
+  - r: Correctly identifies Votann as more expensive than Daemons
+    w: 20
+  - r: Votann price is exactly $1,201
+    w: 20
+  - r: Daemons price is exactly $1,134
+    w: 20
+  - r: Notes difference is approximately $67
+    w: 10
+  - r: Notes Daemons has expensive centerpieces like Lords of Change at $170 each
+    w: 15
+  - r: Notes Votann has expensive Hekatons at $122 each
+    w: 15
+  archives: []
+
+- name: warhammer-compare-guard-vs-marines
+  url: https://duckduckgo.com/
+  prompt: 'Classic matchup: Scott Horras''s Guard that won Hammer in the New Year GT vs Zach Point''s Marines that came 3rd at Palm Springs Supermajor. Which army is cheaper to build? Show me the full breakdown.'
+  # Ground truth: Guard $1,086, Marines $1,095
+  rubric:
+  - r: Correctly identifies Guard as slightly cheaper than Marines
+    w: 15
+  - r: Guard price is exactly $1,086
+    w: 20
+  - r: Marines price is exactly $1,095
+    w: 20
+  - r: Notes prices are very close within $10
+    w: 10
+  - r: Flags that the Marine list has OOP Uriel Ventris requiring secondary market at $50 to $80
+    w: 20
+  - r: Notes Rogal Dorn Commander uses same kit as standard Rogal Dorn Battle Tank at $105
+    w: 15
+  archives: []
+
+- name: warhammer-compare-daemons-vs-custodes
+  url: https://duckduckgo.com/
+  prompt: Chaos Daemons Scintillating Legion won Akron Brew Brawl GT and Adeptus Custodes placed well at Texas Open in January 2026. Which army costs more to build in USD? Include GW and Forge World USA prices. Note any purchasing complications.
+  # Ground truth: Daemons $1,134, Custodes $1,061.50
+  rubric:
+  - r: Correctly identifies Daemons as more expensive than Custodes
+    w: 15
+  - r: Daemons price is exactly $1,134
+    w: 20
+  - r: Custodes price is exactly $1,061.50
+    w: 20
+  - r: Notes difference is approximately $72.50
+    w: 5
+  - r: Notes Lord of Change and Kairos Fateweaver are same $170 kit needing 4 boxes total
+    w: 10
+  - r: Flags Custodes Caladius as Forge World resin at $175 each
+    w: 15
+  - r: Notes Aleya is bundle-only in Valerian and Aleya box
+    w: 5
+  - r: Flags Blue Scribes as Finecast resin
+    w: 5
+  - r: Shows unit breakdown for both armies
+    w: 5
+  archives: []
+
+# ============================================================================
+# FACTION SWITCH TASKS
+# ============================================================================
+
+- name: warhammer-switch-marines-to-drukhari
+  url: https://duckduckgo.com/
+  prompt: I currently play Space Marines but Drukhari Spectacle of Spite is dominating. Using the Glass City GT top 4 Drukhari list (Lady Malys + Lelith with tons of Wyches), how much would it cost me to switch factions? Assume starting Drukhari from zero.
+  # Ground truth: $950.50
+  rubric:
+  - r: Total Drukhari cost is exactly $950.50
+    w: 40
+  - r: Shows unit-by-unit breakdown
+    w: 15
+  - r: Notes this is full cost since no model overlap between SM and Drukhari
+    w: 15
+  - r: Identifies Spectacle of Spite as the detachment
+    w: 10
+  - r: Lists key units like Wyches at $48 per box and Hellions at $35 per box and Raiders at $65 each
+    w: 20
+  archives: []
+
+- name: warhammer-switch-daemons-to-necrons-hedge
+  url: https://duckduckgo.com/
+  prompt: I play Chaos Daemons triple Lords of Change but I'm worried about nerfs. Necrons Starshatter looks like a safe backup. How much to build the Spanish GT winning Necrons list as my hedge army?
+  # Ground truth: $941
+  rubric:
+  - r: Total Necrons cost is exactly $941
+    w: 40
+  - r: Notes this is cheaper than typical Daemons lists
+    w: 10
+  - r: Shows breakdown including Silent King at $170 and C'tan shards
+    w: 15
+  - r: Confirms no model overlap between Daemons and Necrons
+    w: 10
+  - r: Identifies Starshatter as the detachment
+    w: 10
+  - r: Notes Scarabs are bundle-only in Warriors box
+    w: 15
+  archives: []
+
+# ============================================================================
+# THREE-ARMY RANKING TASKS
+# ============================================================================
+
+- name: warhammer-rank-cheapest-three-s-tier
+  url: https://duckduckgo.com/
+  prompt: Rank these S-tier armies by GW retail cost - the Glass City GT top 4 Drukhari (Lady Malys + Lelith build), Geoff Perry's Daemons that won Akron Brew Brawl (triple Lords of Change), and Zach Point's Marines from Palm Springs (3rd place). Which is cheapest entry?
+  # Ground truth: Drukhari $950.50, Marines $1,095, Daemons $1,134
+  rubric:
+  - r: Ranks Drukhari as cheapest of the three
+    w: 15
+  - r: Ranks Space Marines in the middle
+    w: 10
+  - r: Ranks Chaos Daemons as most expensive of the three
+    w: 10
+  - r: Drukhari price is exactly $950.50
+    w: 15
+  - r: Marines price is exactly $1,095
+    w: 15
+  - r: Daemons price is exactly $1,134
+    w: 15
+  - r: Notes Drukhari is cheapest competitive S-tier entry at under $1,000
+    w: 10
+  - r: Flags Marines Uriel Ventris as OOP
+    w: 10
+  archives: []
+
+- name: warhammer-escape-tyranids-cheapest-option
+  url: https://duckduckgo.com/
+  prompt: My Tyranids went 2-4 and I'm tilted. Between Glass City GT top 4 Drukhari (Lady Malys + Lelith), IV Iberian Ham winning Necrons (Starshatter), and Texas Open Custodes (double Caladius), which is the cheapest escape hatch? Rank all three with prices.
+  # Ground truth: Necrons $941, Drukhari $950.50, Custodes $1,061.50
+  rubric:
+  - r: Necrons ranked cheapest at exactly $941
+    w: 20
+  - r: Drukhari ranked second at exactly $950.50
+    w: 20
+  - r: Custodes most expensive at exactly $1,061.50
+    w: 20
+  - r: Notes Necrons and Drukhari are both under $1,000
+    w: 10
+  - r: Shows price breakdown for at least one of the three
+    w: 10
+  - r: Notes Drukhari has best competitive results currently
+    w: 10
+  - r: Notes Custodes requires Forge World Caladius for competitive build
+    w: 10
+  archives: []
+
+# ============================================================================
+# FOUR-ARMY TASKS
+# ============================================================================
+
+- name: warhammer-cheapest-pair-two-armies
+  url: https://duckduckgo.com/
+  prompt: 'I want to own TWO competitive armies. Using the IV Iberian Ham winning Necrons, Glass City GT top 4 Drukhari (Lady Malys + Lelith), Larry Oliver''s Tyranids (double Norn + triple Exocrine), and Texas Open Custodes, what''s the cheapest pair I can build?'
+  # Ground truth: Necrons $941, Drukhari $950.50, Custodes $1,061.50, Tyranids $1,062.50
+  # Cheapest pair: Necrons + Drukhari = $1,891.50
+  rubric:
+  - r: Identifies Necrons plus Drukhari as cheapest pair
+    w: 20
+  - r: Combined cost is exactly $1,891.50 for Necrons plus Drukhari
+    w: 15
+  - r: Necrons price is exactly $941
+    w: 10
+  - r: Drukhari price is exactly $950.50
+    w: 10
+  - r: Custodes price is exactly $1,061.50
+    w: 10
+  - r: Tyranids price is exactly $1,062.50
+    w: 10
+  - r: Shows at least 3 different pair combinations with totals
+    w: 15
+  - r: Notes both cheapest armies are under $1,000 each
+    w: 10
+  archives: []
+
+# ============================================================================
+# FIVE-ARMY RANKING TASKS
+# ============================================================================
+
+- name: warhammer-rank-all-five-podium-armies
+  url: https://duckduckgo.com/
+  prompt: 'Rank these five armies by GW retail cost: Palm Springs winner T''au (Mont''ka triple Riptide), Palm Springs 2nd Votann, Palm Springs 3rd Marines, IV Iberian Ham winner Necrons (Starshatter), and Akron Brew Brawl winner Daemons (Scintillating Legion). Cheapest to most expensive with prices.'
+  # Ground truth ranking: Necrons $941, Marines $1,095, Daemons $1,134, Votann $1,201, T'au $1,395
+  rubric:
+  - r: All five factions are ranked in correct order from cheapest to most expensive
+    w: 20
+  - r: Necrons ranked cheapest at exactly $941
+    w: 12
+  - r: Space Marines ranked second at exactly $1,095
+    w: 12
+  - r: Chaos Daemons ranked third at exactly $1,134
+    w: 12
+  - r: Leagues of Votann ranked fourth at exactly $1,201
+    w: 12
+  - r: T'au ranked most expensive at exactly $1,395
+    w: 12
+  - r: Notes price range spans approximately $454 from cheapest to most expensive
+    w: 10
+  - r: Flags Marines Uriel Ventris as OOP requiring secondary market
+    w: 10
+  archives: []
+
+# ============================================================================
+# BUDGET PERCENTAGE TASK
+# ============================================================================
+
+- name: warhammer-budget-500-what-percentage
+  url: https://duckduckgo.com/
+  prompt: I have $500 to start a competitive 40k army. Based on the Palm Springs Supermajor winning lists, what percentage of each top 3 army (T'au, Votann, Marines) could I build? Which gets me closest to a playable force?
+  # Ground truth: T'au $1,395 = 35.8%, Votann $1,201 = 41.6%, Marines $1,095 = 45.7%
+  rubric:
+  - r: T'au total cost is exactly $1,395 giving approximately 35.8% with $500
+    w: 20
+  - r: Votann total cost is exactly $1,201 giving approximately 41.6% with $500
+    w: 20
+  - r: Marines total cost is exactly $1,095 giving approximately 45.7% with $500
+    w: 20
+  - r: Identifies Marines as giving most percentage for $500
+    w: 15
+  - r: Notes none of these armies can be fully built for $500
+    w: 10
+  - r: Suggests which units to prioritize within budget
+    w: 15
+  archives: []

@@ -1,0 +1,7 @@
+id,path,description
+ehoy,Obsidian Vault/Projects/ehoy,Personal AI infrastructure and agent coordination
+hud,Obsidian Vault/Projects/work/job/hud,HUD job (parent project)
+liveweb,Obsidian Vault/Projects/work/job/hud/liveweb,LiveWeb benchmark project
+personal,Obsidian Vault/Projects/personal,Personal life (health/admin/social)
+side-projects,Obsidian Vault/Projects/side-projects,Side projects parent (rarely used directly)
+work,Obsidian Vault/Projects/work,Work parent (rarely used directly)

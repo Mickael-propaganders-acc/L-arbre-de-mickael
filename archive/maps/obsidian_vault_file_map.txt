@@ -1,0 +1,216 @@
+# Obsidian Vault File Map
+# Last updated: 2026-01-22 22:45:47
+# Root: C:\Users\minh1\local\ehoy\Obsidian Vault
+# If stale/wrong, run: python toolkit/update_all_maps.py
+
+Obsidian Vault
+├── [DIR] .obsidian (9 files, 1 folders)
+│   ├── [DIR] plugins (0 files, 4 folders)
+│   │   ├── [DIR] calendar (3 files, 0 folders)
+│   │   │   ├── data.json
+│   │   │   ├── main.js
+│   │   │   └── manifest.json
+│   │   ├── [DIR] dataview (4 files, 0 folders)
+│   │   │   ├── data.json
+│   │   │   ├── main.js
+│   │   │   ├── manifest.json
+│   │   │   └── styles.css
+│   │   ├── [DIR] obsidian-tasks-plugin (4 files, 0 folders)
+│   │   │   ├── data.json
+│   │   │   ├── main.js
+│   │   │   ├── manifest.json
+│   │   │   └── styles.css
+│   │   └── [DIR] tag-wrangler (3 files, 0 folders)
+│   │       ├── main.js
+│   │       ├── manifest.json
+│   │       └── styles.css
+│   ├── app.json
+│   ├── appearance.json
+│   ├── community-plugins.json
+│   ├── core-plugins-migration.json
+│   ├── core-plugins.json
+│   ├── daily-notes.json
+│   ├── graph.json
+│   ├── hotkeys.json
+│   └── workspace.json
+├── [DIR] Archive (0 files, 0 folders)
+├── [DIR] Assets (4 files, 0 folders)
+│   ├── Pasted image 20240106031232.png
+│   ├── Pasted image 20240106031304.png
+│   ├── Pasted image 20240106031558.png
+│   └── Pasted image 20240429195015.png
+├── [DIR] Daily Notes (56 files, 0 folders)
+│   ├── 2023-10-24 and 25.md
+│   ├── 2023-10-26.md
+│   ├── 2023-10-27-29.md
+│   ├── 2023-12-30.md
+│   ├── 2023-12-31.md
+│   ├── 2024-01-01.md
+│   ├── 2024-01-04.md
+│   ├── 2024-01-06.md
+│   ├── 2024-01-09.md
+│   ├── 2024-01-13.md
+│   ├── 2024-01-14.md
+│   ├── 2024-01-15.md
+│   ├── 2024-01-16.md
+│   ├── 2024-01-23.md
+│   ├── 2024-01-24.md
+│   ├── 2024-02-10.md
+│   ├── 2024-02-13.md
+│   ├── 2024-02-14.md
+│   ├── 2024-02-18.md
+│   ├── 2024-02-28.md
+│   ├── 2024-07-11.md
+│   ├── 2024-07-28.md
+│   ├── 2024-12-18.md
+│   ├── 2025-12-29.md
+│   ├── 2025-12-30.md
+│   ├── 2025-12-31.md
+│   ├── 2026-01-01.md
+│   ├── 2026-01-02.md
+│   ├── 2026-01-03.md
+│   ├── 2026-01-04.md
+│   ├── 2026-01-05.md
+│   ├── 2026-01-06.md
+│   ├── 2026-01-07.md
+│   ├── 2026-01-08.md
+│   ├── 2026-01-09.md
+│   ├── 2026-01-10.md
+│   ├── 2026-01-11.md
+│   ├── 2026-01-12.md
+│   ├── 2026-01-13.md
+│   ├── 2026-01-14.md
+│   ├── 2026-01-15.md
+│   ├── 2026-01-16.md
+│   ├── 2026-01-17.md
+│   ├── 2026-01-18.md
+│   ├── 2026-01-19.md
+│   ├── 2026-01-20.md
+│   ├── 2026-01-21.md
+│   ├── 2026-01-22.md
+│   ├── 2026-02-01.md
+│   ├── 2026-02-04.md
+│   ├── 2026-02-28.md
+│   ├── book.md
+│   ├── gpt5 key real.md
+│   ├── October.md
+│   ├── Untitled 1.md
+│   └── Untitled.md
+├── [DIR] How To (0 files, 2 folders)
+│   ├── [DIR] Life (2 files, 0 folders)
+│   │   ├── Dating.md
+│   │   └── Obsidian.md
+│   └── [DIR] Work (8 files, 0 folders)
+│       ├── AI Tools.md
+│       ├── CS - Programming.md
+│       ├── LLM - Personalised finetuning.md
+│       ├── LLM - Prompts.md
+│       ├── Productivity.md
+│       ├── Random projects.md
+│       ├── StableDiffusion - Prompts.md
+│       └── waifus.md
+├── [DIR] Notes (0 files, 9 folders)
+│   ├── [DIR] fashion (1 files, 0 folders)
+│   │   └── README.md
+│   ├── [DIR] health (1 files, 0 folders)
+│   │   └── README.md
+│   ├── [DIR] Ideas (0 files, 0 folders)
+│   ├── [DIR] Media (0 files, 0 folders)
+│   ├── [DIR] People (0 files, 1 folders)
+│   │   └── [DIR] Asuka (1 files, 0 folders)
+│   │       └── README.md
+│   ├── [DIR] relationships (1 files, 0 folders)
+│   │   └── twitter-dm-contacts.md
+│   ├── [DIR] research (1 files, 0 folders)
+│   │   └── README.md
+│   ├── [DIR] specific-media (0 files, 0 folders)
+│   └── [DIR] startups-and-business (0 files, 0 folders)
+├── [DIR] Personal (0 files, 3 folders)
+│   ├── [DIR] about-me (2 files, 0 folders)
+│   │   ├── bio-skeleton-prompt.md
+│   │   └── README.md
+│   ├── [DIR] admin (1 files, 1 folders)
+│   │   ├── [DIR] paid-subscriptions (1 files, 0 folders)
+│   │   │   └── README.md
+│   │   └── README.md
+│   └── [DIR] irl (1 files, 1 folders)
+│       ├── [DIR] travel (1 files, 0 folders)
+│       │   └── 2026-schedule.md
+│       └── README.md
+├── [DIR] Projects (1 files, 3 folders)
+│   ├── [DIR] claude-preferences (1 files, 0 folders)
+│   │   └── README.md
+│   ├── [DIR] side-projects (0 files, 5 folders)
+│   │   ├── [DIR] ai-research (0 files, 3 folders)
+│   │   │   ├── [DIR] interp (1 files, 0 folders)
+│   │   │   │   └── README.md
+│   │   │   ├── [DIR] moondream (1 files, 0 folders)
+│   │   │   │   └── README.md
+│   │   │   └── [DIR] ragen (1 files, 0 folders)
+│   │   │       └── README.md
+│   │   ├── [DIR] claude-preferences (1 files, 0 folders)
+│   │   │   └── README.md
+│   │   ├── [DIR] effective-altruism (1 files, 1 folders)
+│   │   │   ├── [DIR] 2026-17-01-apart-hackathon (7 files, 0 folders)
+│   │   │   │   ├── 022d342e-e0a9-4f9b-bdad-d5e40a7f31fc-[Ardy]-AI-Manipulation-Hackathon.pdf
+│   │   │   │   ├── 0aba39e5-df07-4a51-b3b5-4a83cff17688-ConvoGraph-(1).pdf
+│   │   │   │   ├── 11be1e89-5a39-4fb8-abf6-a77a229f55f0-Shovon-Biswas,-Apart-Hackathon.pdf
+│   │   │   │   ├── 1a2ffee4-eca8-44bd-b230-f7c8d3274669-D-GAMM-A-Multi-Turn-Benchmark-for-Dark-Patterns-and-Gradual-Autonomy-Manipulation.pdf
+│   │   │   │   ├── 20e67f5d-de82-4f32-997a-ba3db42d8885-CommitCheck_-Measuring-and-Mitigating-Commitment-Violations-in-Tool-Using-AI-Agents.pdf
+│   │   │   │   ├── 6fd32a8e-ce1d-4635-a84e-14dddb5a3c8b-ThoughtGuards_-Real-Time-Chain-of-Thought-Monitoring-for-AI-Manipulation-Detection-(1).pdf
+│   │   │   │   └── f3877c7b-307c-44e8-9391-fdc0d062784d-Dangerous-Affirmation-or-Responsible-Correction.pdf
+│   │   │   └── AI Manipulation Hackathon 2026 - Reviewer Assignment B - Reviewer Assignment.csv
+│   │   ├── [DIR] ehoy (6 files, 1 folders)
+│   │   │   ├── [DIR] self-improving-agents (1 files, 0 folders)
+│   │   │   │   └── README.md
+│   │   │   ├── claude-connectors-extensions.md
+│   │   │   ├── new_tools_to_explore.md
+│   │   │   ├── README.md
+│   │   │   ├── retroactive-chat-discovery-prompt.md
+│   │   │   ├── retroactive-chat-recovery-prompt.md
+│   │   │   └── scheduled_automations.md
+│   │   └── [DIR] investing (5 files, 0 folders)
+│   │       ├── portfolio_2026-01-20_212910.md
+│   │       ├── portfolio_2026-01-20_213454.md
+│   │       ├── portfolio_2026-01-20_214606.md
+│   │       ├── portfolio_snapshot.py
+│   │       └── README.md
+│   ├── [DIR] work (0 files, 3 folders)
+│   │   ├── [DIR] applications (0 files, 0 folders)
+│   │   ├── [DIR] edu (0 files, 1 folders)
+│   │   │   └── [DIR] smu (1 files, 0 folders)
+│   │   │       └── README.md
+│   │   └── [DIR] job (0 files, 1 folders)
+│   │       └── [DIR] hud (1 files, 2 folders)
+│   │           ├── [DIR] liveweb (4 files, 1 folders)
+│   │           ├── [DIR] moneybench (3 files, 0 folders)
+│   │           └── README.md
+│   └── tasks.yaml
+├── [DIR] Reference (0 files, 0 folders)
+├── [DIR] What (1 files, 4 folders)
+│   ├── [DIR] AI Hub (4 files, 0 folders)
+│   │   ├── AI Hub.md
+│   │   ├── CivitAI.md
+│   │   ├── Huggingface.md
+│   │   └── RVC Chat.md
+│   ├── [DIR] Effective Altruism (2 files, 0 folders)
+│   │   ├── EA Global.md
+│   │   └── EA.md
+│   ├── [DIR] Misc (1 files, 0 folders)
+│   │   └── SMU.md
+│   ├── [DIR] Research (4 files, 0 folders)
+│   │   ├── Aurelian.md
+│   │   ├── EthicsNet.md
+│   │   ├── Min P.md
+│   │   └── Research.md
+│   └── Project List.md
+├── [DIR] Who To (3 files, 0 folders)
+│   ├── AI Hub - Contacts.md
+│   ├── EA - Contacts.md
+│   └── Misc - Contacts.md
+├── Tags summary.md
+├── Untitled.base
+├── Untitled.canvas
+└── Year In Review -2023.md
+
+# Total: 151 files, 57 folders

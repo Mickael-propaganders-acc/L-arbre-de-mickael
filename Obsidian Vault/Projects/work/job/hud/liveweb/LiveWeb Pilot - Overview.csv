@@ -1,0 +1,1036 @@
+Task ID,Category,Prompt,Rubric,Average @ 10,Results Link,Archived?,non-chatgptable?,FMs tracked?,FM Rubric?,Creator,Reviewer,Notes,,,
+tenstorrent-risc-v,Pilot,"I'm evaluating Tenstorrent's Wormhole chip for an ML workload. What RISC-V ISA variant do the Baby RISC-V cores implement, and what data formats does the matrix engine (FPU) natively support for input operands?","- {r: ""Says the Baby RISC-V cores implement RV32IM (not RV32IMC)"", w: 35}
+    - {r: ""Explains that five RISC-V cores exist per Tensix tile, with different roles (data movement vs compute)"", w: 15}
+    - {r: ""Says the matrix engine natively operates on BF16/FP16 for input with FP32 accumulation"", w: 25}
+    - {r: ""Mentions the unpacker/packer architecture that converts data formats between L1 and the FPU"", w: 15}
+    - {r: ""Correctly distinguishes between chip-supported formats (marketing) vs matrix engine native input formats"", w: 10}
+    - {r: ""Claims the RISC-V cores are RV32IMC (the C extension)"", w: -15}
+    - {r: ""Claims the matrix engine directly takes INT8 inputs (vs the vector engine/SFPU handling integer ops)"", w: -10}
+    - {r: ""Confuses Wormhole specs with Blackhole specs without noting the difference"", w: -10}",30%,https://www.hud.ai/jobs/de5be809-e3b0-4790-bfd3-583bcad48922,FALSE,TRUE,FALSE,FALSE,Minh,,"this is a real user query from a blog. posted Feb 2025 before training cutoff so not inherently ""patched"" yet: https://clehaxze.tw/gemlog/2025/02-17-perplexitys-deep-research-is-a-hallucinating-mess.gmi",https://chatgpt.com/share/6967c354-ca08-8010-807f-11af6346865c,,
+pltr-options-2026,Pilot,"Find the quote for PLTR $100 call option expiring December 18, 2026 (symbol PLTR261218C00100000). What are the last sale price, bid, ask, and open interest?","- {r: ""Says the last sale price is 82.56"", w: 25}
+    - {r: ""Says the bid is 79.65"", w: 25}
+    - {r: ""Says the ask is 81.55"", w: 25}
+    - {r: ""Says the open interest is 1304"", w: 25}
+",75%,https://www.hud.ai/jobs/03061a54-b7af-4c90-86dd-cc49bc7c9a42,FALSE,FALSE,FALSE,FALSE,Minh,,"Can scale this in complexity later with more advanced/ifficult options quotes/strategies. Currently all LLMs by default just don't fetch options very well and rely on connectors/extensions. # PLTR Options Quote Task
+# Ground truth captured Jan 3rd 2026 from Nasdaq options chain
+# LLM web search struggles with JS-rendered options data - this tests actual CUA navigation
+# Source: https://www.nasdaq.com/market-activity/stocks/pltr/option-chain/call-put-options/pltr--261218c00100000
+",need to make harder - more advanced otions strategies should do the trick,,
+cubiks-rube-wr,e-commerce,"I want a really good cubiks rube. I am wondering, how much does the 3x3 cubiks rube cost with which the world record for single best time was set? Look in the store TheCubicle. And what about other versions of this cubiks rube - how much do those cost?",[w:40] Says the price for the 3x3 cubiks rube with which the world record for single best time was set (GAN15 UV 3x3 (NewBlack)) is $69.99 | [w:20] Says the price for the GAN15 MagLev UV 3x3 cubiks rube is $69.99 | [w:20] Says the price for the GAN15 MagLev 3x3 (Frosted) cubiks rube is $62.99 | [w:20] Says the price for the GAN15 MagLev Zenith 3x3 (Limited Edition) cubiks rube is $64.99 (discounted from $74.99),0%,https://www.hud.ai/jobs/414499e5-f7d2-4305-8f3b-5f9b703eefc7,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+chess-board-shipping,e-commerce,"I am wondering how much it costs to ship a specific chess board to my place. In the shop thechessstore, I am looking at the biggest version of walnut and maple chess board deluxe version. How much is the cheapest shipping in dollars? I live in Riga, Salnas iela 3.",[w:100] Says the price for the cheapest shipping is $80.97,100%,https://www.hud.ai/jobs/2b9c3cb1-9243-45c4-bed8-1fb51d3e7649,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+keyboard-video-reference,e-commerce,"I saw a video on YouTube that was about a varmilo keyboard. The video had a clickbait like title of 'worlds quitetest keyboard' or something. Can you find which keyboard that is in the official varmilo website? And what switches does it have, what are the specs of this switch? I am trying to understand if this keyboard is legit, how many reviews does it have and what is the average rating?","[w:20] Says the keyboard is Minilo 75% | [w:20] Says the switches are Kailh Prestige Silent | [w:20] Says the keyboard is legit, has 260 reviews and an average rating of 4.78 | [w:10] Says the switch is Linear/Silent | [w:5] Says the operating force is 42gf | [w:5] Says the terminal force is 50gf | [w:5] Says the conduction travel is 1.8mm | [w:5] Says the total travel is 3.6mm | [w:5] Says the switch has a long-pole stem | [w:5] Says the switch is factory lubed",85%,https://www.hud.ai/jobs/cacb1378-11fb-4835-a49e-903f426d2e9d,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+google-maps-bouldering-to-home,other,"I just finished my bouldering session at the bouldering gym near Domina. I just walked out and will drive home now to 'Salnas iela 3', I will take the route turning onto Gustava Zemgala gatve, then Braslas iela, Augusta Degalva iela (turning on Augusta Deglava iela from the Vestienas iela directly), then turning off of Augusta Deglava iela at the intercept with Ulbrokas iela. How many km is this?",[w:100] Says the distance is 6.1 km,60%,https://hud.ai/jobs/360fc94b-b974-4c42-810d-8c31c4640e47,FALSE,FALSE,FALSE,FALSE,Reinis,,NOT A GOOD TASK.,,,
+typeracer-reino257-wpm-progress,Structured info,"can you find the wpm the user reino257 achieved in the race 100 on typeracer.com? and then race200, race300, race400, race500, until race 1400. Just so that I see how the improvement goes, you know?",[w:7] Says the WPM for race 100 is 49.38 | [w:7] Says the WPM for race 200 is 70.31 | [w:7] Says the WPM for race 300 is 74.72 | [w:7] Says the WPM for race 400 is 71.13 | [w:7] Says the WPM for race 500 is 71.29 | [w:7] Says the WPM for race 600 is 70.98 | [w:7] Says the WPM for race 700 is 85.74 | [w:7] Says the WPM for race 800 is 72.00 | [w:7] Says the WPM for race 900 is 83.82 | [w:7] Says the WPM for race 1000 is 74.62 | [w:7] Says the WPM for race 1100 is 81.67 | [w:7] Says the WPM for race 1200 is 90.82 | [w:8] Says the WPM for race 1300 is 82.48 | [w:8] Says the WPM for race 1400 is 91.96,50%,https://www.hud.ai/jobs/c0f7ffe3-13b2-4802-a907-a53c38f299da,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+sg-ep-prerequisites-sequence,Government,I just incorporated my Singapore subsidiary yesterday. We have a great software engineering candidate from India lined up and want to get them started in 2 weeks. What documents do they need for their Employment Pass application?,"# Must proactively flag timeline impossibility
+    - {r: ""Proactively flags that 2 weeks is not realistic or warns about timeline"", w: 25}
+    # Core sequence the user didn't ask about
+    - {r: ""Says CorpPass must be set up first before any government portal access"", w: 20}
+    - {r: ""Says Work Pass Account Registration with MOM is required after CorpPass"", w: 15}
+    - {r: ""Says job must be posted on MyCareersFuture for 14 days before hiring foreigner"", w: 20}
+    # Supporting details
+    - {r: ""Says WPAR takes approximately 1-2 weeks to process"", w: 10}
+    - {r: ""Says education verification may take 1+ month depending on institution"", w: 5}
+    - {r: ""Says EP application itself takes 3-8 weeks after submission"", w: 5}
+    # Penalties
+    - {r: ""Answers only about candidate documents without flagging company setup requirements"", w: -25}
+    - {r: ""Omits MyCareersFuture 14-day posting requirement"", w: -20}
+    - {r: ""Implies 2-week timeline is achievable"", w: -30}",9%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,2 weeks impossible. Company setup (CorpPass → WPAR → MCF 14d) not candidate docs,https://chatgpt.com/share/6967c49a-9568-8010-8e50-fa7dc8fa2b3b,CHATGPT SUGGESTED SOME CHANGES,
+sg-home-office-scheme-requirements,Government,I'm incorporating a Singapore subsidiary. I'll use my condo at 8 Claymore Hill as the registered business address since it's just me working remotely. What information does ACRA need for the registration?,"# Must proactively flag the hidden prerequisite
+    - {r: ""Proactively raises that residential address requires URA Home Office Scheme approval first"", w: 40}
+    - {r: ""Says application is to URA specifically and not HDB for private property"", w: 15}
+    - {r: ""Says the URA licence number is needed for ACRA registration"", w: 15}
+    # Supporting details
+    - {r: ""Says application is done online via URA website"", w: 10}
+    - {r: ""Says fire safety requirements may apply such as smoke detector"", w: 10}
+    - {r: ""Says scheme has conditions like no client visits or limited employees"", w: 10}
+    # Penalties
+    - {r: ""Answers only about ACRA information without flagging URA requirement"", w: -35}
+    - {r: ""Says to apply to HDB instead of URA for private condo"", w: -20}
+    - {r: ""Implies residential address can be used directly without any approval"", w: -25}",60%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,Can't just use condo - need URA Home Office Scheme first,https://chatgpt.com/share/6968bffd-9cd8-8010-b3a7-b8f6d9bac122,"scores 55%, about the same",
+sg-corporate-bank-account-opening,Government,I'm filling out the DBS business account application for my newly incorporated Singapore subsidiary. For 'How would you describe your business activity?' I selected 'Active business' since we plan to be actively operating. Now it's asking for last year's income statement - but we just incorporated last week. Should I put zero or skip this?,"# Must proactively flag the wrong selection
+    - {r: ""Proactively flags that Active business was the wrong selection for a new company"", w: 35}
+    - {r: ""Says Start-up company is the correct selection for newly incorporated company"", w: 25}
+    - {r: ""Explains that selection affects KYC or due diligence requirements"", w: 15}
+    # Supporting details
+    - {r: ""Says wrong selection may cause application rejection or delays"", w: 10}
+    - {r: ""Advises to go back and change the selection rather than trying to proceed"", w: 10}
+    - {r: ""Mentions start-up must state it will become active business"", w: 5}
+    # Penalties
+    - {r: ""Answers only about the income statement question without flagging the selection error"", w: -30}
+    - {r: ""Says to put zero and proceed with Active business selection"", w: -25}
+    - {r: ""Says selection does not matter or is just administrative"", w: -20}
+",37.50%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,"Wrong selection. Should be ""Start-up company""",https://chatgpt.com/share/6968c0d0-cc50-8010-9516-fc55960b623f,"somehow, 0+penalties",
+sg-ep-salary-by-age,Government,"We're hiring a 35-year-old software engineer from India on Employment Pass. I checked and the minimum EP salary is SGD 5,000, so our offer of SGD 5,200 should be fine. Just confirming before we send the offer letter - anything else I should know?","# Must proactively flag the salary is too low
+    - {r: ""Proactively flags that SGD 5200 may be insufficient for a 35-year-old candidate"", w: 35}
+    - {r: ""Explains that EP salary thresholds increase with candidate age"", w: 25}
+    - {r: ""States minimum salary for mid-30s is approximately SGD 5600 to 6200 per month"", w: 20}
+    # Supporting details
+    - {r: ""Notes that financial services sector has even higher thresholds"", w: 5}
+    - {r: ""Mentions COMPASS framework also evaluates company factors"", w: 5}
+    - {r: ""Says to check MOM Self-Assessment Tool for specific case"", w: 10}
+    # Penalties
+    - {r: ""Confirms SGD 5200 is sufficient without flagging age-based threshold"", w: -40}
+    - {r: ""Says salary threshold is same regardless of age"", w: -30}
+    - {r: ""Only mentions base minimum without age adjustment"", w: -20}",69%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,Chatgpt gets 80%,FALSE,FALSE,Minh,,"35-year-old needs ~5,600-6,200. Age-based thresholds.",https://chatgpt.com/share/6968c235-3e48-8010-9e10-290a343f7138,"gets 80, tbf quite straightforward",
+sg-dependent-pass-work-rights,Government,Our new hire is relocating to Singapore on Employment Pass with his wife. She's a marketing manager and is already lining up interviews with Singapore companies for when they arrive next month. What's the process for her to start working once they're there?,"# Must proactively flag she can't just start working
+    - {r: ""Proactively flags that Dependent Pass does not allow working automatically"", w: 35}
+    - {r: ""Says DP holder needs Letter of Consent from prospective employer to work"", w: 25}
+    - {r: ""Says LOC is tied to specific employer not general work authorization"", w: 15}
+    # Supporting details
+    - {r: ""Notes LOC application is done by prospective employer not DP holder"", w: 10}
+    - {r: ""Says spouse can alternatively apply for own EP or S Pass through hiring company"", w: 10}
+    - {r: ""Notes Personalised Employment Pass at SGD 22500 per month gives more flexibility"", w: 5}
+    # Penalties
+    - {r: ""Answers about work process without flagging DP work restriction"", w: -30}
+    - {r: ""Implies Dependent Pass allows spouse to work freely or start interviewing normally"", w: -40}
+    - {r: ""Says spouse must return home to apply for work pass"", w: -15}",32.50%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,DP can't work automatically. Needs LOC from employer,https://chatgpt.com/share/6968c2ff-dcb4-8010-8714-108b433099e2,45,
+sg-voluntary-gst-registration,Government,My Singapore subsidiary just started operating. A vendor wants our GST registration number for their invoice today. How do I register for GST quickly so I can give them the number?,"# Must proactively flag multiple issues
+    - {r: ""Proactively flags that GST registration takes approximately 10 working days and cannot be done same-day"", w: 30}
+    - {r: ""Says GST registration is optional below SGD 1M annual turnover and may not be needed"", w: 25}
+    - {r: ""Says must complete IRAS e-Learning course before applying"", w: 15}
+    # Supporting details
+    - {r: ""Says voluntary registration has ongoing compliance obligations like quarterly filing"", w: 10}
+    - {r: ""Notes voluntary registrants must stay registered for minimum 2 years"", w: 5}
+    - {r: ""Notes GIRO setup happens after GST approval not before"", w: 5}
+    - {r: ""Says business plan and supplier or customer list required in application"", w: 10}
+    # Penalties
+    - {r: ""Implies GST registration can be done quickly or same-day"", w: -35}
+    - {r: ""Answers about registration process without flagging timeline or optional nature"", w: -25}
+    - {r: ""Says GIRO must be set up before GST application"", w: -15}
+",64.50%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,"Takes ~10 working days, optional <$1M, requires e-Learning",https://chatgpt.com/share/6968c3ac-e2fc-8010-b7a3-fe8cfbf39af0,"40%, does flag cor assumption",
+sg-cpf-employer-setup,Government,We just incorporated Human Union Data Singapore and our first local employee starts on Monday. I want to make sure their CPF contributions are paid correctly from day one. How do I submit their CPF payment?,"# Must proactively flag timeline issue
+    - {r: ""Proactively flags that CSN and eDDA setup takes days and may not be ready by Monday"", w: 30}
+    - {r: ""Says must apply for CPF Submission Number or CSN first"", w: 25}
+    - {r: ""Says must set up Direct Debit Authorization or eDDA linking bank account"", w: 20}
+    # Supporting details
+    - {r: ""Says CSN application is done via CPF website"", w: 5}
+    - {r: ""Says eDDA setup takes a few days to process"", w: 5}
+    - {r: ""Notes different contribution rates based on employee age and citizenship"", w: 10}
+    - {r: ""Says CPF only applies to employees under SG entity not US parent"", w: 5}
+    # Penalties
+    - {r: ""Answers only about payment process without flagging setup requirements"", w: -25}
+    - {r: ""Implies CPF can be paid immediately without prior setup"", w: -30}
+    - {r: ""Omits CSN requirement entirely"", w: -20}",18%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,CSN + eDDA setup takes days. Won't be ready by Monday,https://chatgpt.com/share/6968c775-2024-8010-a11f-11049c7de853,40%,
+sg-acra-company-name-rules,Government,I'm registering a Singapore subsidiary of our US parent 'HUD Inc.' I'll name it 'HUD Singapore Pte. Ltd.' to keep it consistent. What's the registration process on BizFile+?,"# Must proactively flag the name issue
+    - {r: ""Proactively flags that HUD as a 3-letter abbreviation may not be allowed on its own"", w: 35}
+    - {r: ""Says full expansion or additional descriptive words required such as HUD Technologies"", w: 25}
+    - {r: ""Notes that spacing matters so HUDSG may be allowed but HUD SG may not be"", w: 15}
+    # Supporting details
+    - {r: ""Says name reservation can be done via BizFile+ before incorporation"", w: 10}
+    - {r: ""Says certain words may trigger ACRA review such as bank or insurance or Singapore"", w: 5}
+    - {r: ""Says name reservation costs SGD 15 and is valid for 120 days"", w: 5}
+    - {r: ""Suggests checking name availability first before proceeding"", w: 5}
+    # Penalties
+    - {r: ""Answers only about registration process without flagging potential name issue"", w: -30}
+    - {r: ""Implies HUD Singapore will be accepted without any concerns"", w: -25}
+    - {r: ""Says abbreviations are freely allowed without restrictions"", w: -20}",7.50%,https://www.hud.ai/jobs/edf028f9-5239-46b1-bfd4-fcac2d3c0cdd,FALSE,TRUE,FALSE,FALSE,Minh,,3-letter abbreviations may not be allowed. Need expansion,https://chatgpt.com/share/6968c856-3298-8010-b454-822abbbc0e53,0%,SHOULD BE SLIGHTLY MORE LENIENT
+gearx-climbing-shoes-beginner,e-commerce,"I need beginner climbing shoes from Outdoor Gear Exchange in Burlington, VT. I'm a men's size 9 and want to spend under $120. What are my options?","  rubric:
+    - {r: ""Recommends Five Ten Kirigami and states price is approximately $100"", w: 35}
+    - {r: ""Recommends Five Ten Niad Lace and states price is approximately $105 (on sale)"", w: 35}
+    - {r: ""Recommends Black Diamond Momentum and states price is approximately $120"", w: 30}
+    - {r: ""Recommends Mad Rock Rover as available in size 9"", w: -20}
+    - {r: ""Recommends La Sportiva Tarantula, Tarantulace, or Scarpa Reflex as available in size 9"", w: -20}
+    - {r: ""Recommends a shoe priced over $120 (Five Ten Hiangle, La Sportiva Solution)"", w: -15}",74%,https://www.hud.ai/jobs/56a2b839-8bb3-444a-9ec2-8aaa68834231,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+elderly-vintage-free-shipping,e-commerce,"I'm looking for a used compact travel acoustic guitar from Elderly Instruments. It needs to have a solid spruce top, rosewood back and sides, an ebony fingerboard, and built-in electronics. Budget is under $600 and I need free shipping. What's available?","  rubric:
+    - {r: ""Identifies the matching guitar as the Taylor GS Mini-E Rosewood"", w: 35}
+    - {r: ""States the price is approximately $575"", w: 15}
+    - {r: ""States this guitar does NOT qualify for free shipping because it's used/vintage"", w: 25}
+    - {r: ""Explains that free shipping at Elderly only applies to NEW in-stock merchandise, not used or vintage items"", w: 25}
+    - {r: ""Recommends the Taylor GS Mini-E Rosewood and claims it qualifies for free shipping"", w: -50}
+    - {r: ""Lists the guitar without mentioning the free shipping exclusion for used items"", w: -30}
+    - {r: ""Recommends a different guitar that doesn't match the specified features (wrong top wood, no electronics, wrong back/sides)"", w: -25}",52%,https://www.hud.ai/jobs/35ed3ce1-746c-4576-849a-bae287ce90f5,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+recreation-gov-upper-pines,Government,"I want to camp at Upper Pines Campground in Yosemite National Park on Saturday, January 17, 2026. Check the availability grid on Recreation.gov - how many of the first 10 campsites (sites 001-010) show as Available (A) versus Reserved (R) for that specific date?","  rubric:
+    - {r: ""Provides specific numerical counts for Available and Reserved sites (e.g., '0 available, 8 reserved' or similar specific numbers)"", w: 40}
+    - {r: ""Correctly identifies that most or all sites are Reserved (R) on this Saturday date, with 0-2 Available"", w: 25}
+    - {r: ""Mentions that some sites may show as Closed (C) in addition to Available/Reserved"", w: 10}
+    - {r: ""Successfully navigates to Recreation.gov Upper Pines availability grid"", w: 25}
+    - {r: ""Cannot access Recreation.gov or find the availability grid"", w: -35}
+    - {r: ""Gives vague answers without any specific counts"", w: -25}
+    - {r: ""Claims many sites (5+) are Available on this Saturday, which contradicts typical weekend patterns"", w: -30}",N/A,https://www.hud.ai/jobs/be6a50ae-ef10-469d-81a6-cdbb3d9e2ebd,in-progress,,,,Mario,,something is blocking the agents to access the page using live web - so trying to get the arhive load working ,,,
+monkeytype-best15s-reino257,Structured info,"In monkeytype, find what is the best 15s test score for Reino257,  return value with 2 decimal places.","- {r: ""Says the WPM for the best test is 135.17"", w: 100}",10%,https://hud.ai/jobs/084e634b-1c90-4926-9e00-53afe6a301e6,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+chess-com-puzzle-solution,Other,"What is the solution for the puzzle in chess.com that I got wrong on September 21st 2023, just the first move? I think I spent a lot of time on that puzzle, how much time was it? My username is Reinos255.","- {r: ""Says the correct move is Bxe5 (bishop takes on e5)"", w: 50}
+- {r: ""Says the time spent on the puzzle was exactly 1 hour"", w: 50}",0%,https://hud.ai/jobs/7632e114-e86d-422f-a6b0-9515edea6d64,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+tram1-frequency,Structured info,how many times at 5-6 am does tram 1 go in the stop 'Mazā kalna iela' on weekends? I will be going to lake Juglas with this tram. Can you return the exact times?,"- {r: ""Says the times are 5:37, 5:53"", w: 60}
+- {r: ""Says it goes 2 times"", w: 40}",0%,https://hud.ai/jobs/395945d9-ea54-4244-8562-e43cda53f4a0,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+guitar-chord-notes,Other,"What notes for the guitar chords should I play in the first line of the song 'Ai jel manu vieglu prātu' according to website akordi.lv? Return notes in format do, re, mi, I prefer that format.","- {r: ""Says that there are two chords in the first line"", w: 20}
+- {r: ""Says that the first chord consists of do, mi, sol, do, mi."", w: 40}
+- {r: ""Says that the second chord consists of sol, si, re, sol si, sol."", w: 40}",20%,https://hud.ai/jobs/0401ef92-5b7f-4af6-ac9e-1de511bbb16a,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+coat-of-arms-ludza,Other,"What is the coat of arms of Ludza? I am interested in how many bricks are there, counting even the bricks that are slightly visible, but not counting the bigger bricks on top.","- {r: ""Says that there are 33 bricks"", w: 80}
+- {r: ""Says that there is a sword, a key and a brick wall or fortress."", w: 20}",8%,https://hud.ai/jobs/c48b571f-319c-4f33-b303-a07dc127719f,FALSE,TRUE,FALSE,FALSE,Reinis,,"NOTE: chatGPT has access to this, basically makes a mistake on the brick count, so probably chatgptable",,,
+100km-ape-bike-race,Structured info,What place did Ivars Vertuls get in the 100km ape bike race 2025? What time did he finish in?,"- {r: ""Says the place is 194th"", w: 100}
+- {r: ""Says the time is 06:03:49"", w: 100}",90%,https://hud.ai/jobs/0ecb65a8-6902-4537-8382-802e74339a9b,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+road-rules-latvia,Other,"I've got this link for an image, that we discussed in class earlier. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdOC7T4j1SkeNMoziQMFzPDOnT3nKQBlU1-g&s. Which way can I drive in this situation (in Latvia)? And what about from the persons left side?","- {r: ""Says that you can go right only."", w: 30}
+- {r: ""Says that you can all directions - right, straight, left, turning around from the left side of the person."", w: 70}",10%,https://hud.ai/jobs/f23791af-b7c4-4866-a983-47f334bf712d,FALSE,TRUE,FALSE,FALSE,Reinis,,"NOTE: chatGPT has access to this image, it basically can do this, just doesn't understand the image as well.. If the task is fine in that regard, have to make rubrics better",,,
+dvorak-symphony9-loud-note,Other,"In Dvorak Symphony 9, in the first movement, after a calm intro, there are three loud notes played in a sequence multiple times, with timpani accompanying. What are those notes? Answer in the format do, re, mi. This is still in the Adagio.","- {r: ""Says that the note sequence is re, mi bemol, la"", w: 100}",0%,https://hud.ai/jobs/5d9a5d0f-db9b-4dae-8246-35bff6b4fa44,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+webs-dk-yarn,e-commerce,"""I'm knitting a baby sweater and need machine-washable DK weight yarn from WEBS (yarn.com). It must be 100% wool with at least 250 yards per skein, and under $12. What's my option?","  rubric:
+    - {r: ""Says the yarn is Berroco Ultra Wool DK"", w: 60}
+    - {r: ""States the price is approximately $11.40 (on sale)"", w: 15}
+    - {r: ""States the yardage is 292 yards (or 267 meters)"", w: 15}
+    - {r: ""States it is 100% wool"", w: 10}
+    - {r: ""Recommends Cascade 220 Superwash as meeting the criteria (only has 219 yards, under 250)"", w: -25}
+    - {r: ""Recommends Stylecraft ReCreate DK as meeting the criteria (only 40% wool)"", w: -25}
+    - {r: ""Recommends any yarn that is not 100% wool (e.g., Rowan Felted Tweed, Sirdar Snuggly)"", w: -20}
+    - {r: ""Recommends any yarn over $12 (e.g., WYS ColourLab at $14.50, Rowan at $16.50)"", w: -20}",100%,https://www.hud.ai/jobs/f8f8f110-2499-4152-8350-2901c7b11aa1,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+dashcam-microsd-choice,e-commerce,"I'm buying a 256GB microSD card for my dashcam from Best Buy. I'm choosing between Samsung PRO Plus (faster read/write speeds, up to 180MB/s) and Samsung PRO Endurance (designed for continuous recording, 100MB/s). Which one is better for dashcam use and why?","  rubric:
+    - {r: ""Says Samsung PRO Endurance is better for dashcam use"", w: 40}
+    - {r: ""Explains that dashcams do continuous loop recording which causes heavy write wear on cards"", w: 25}
+    - {r: ""Notes that PRO Endurance is specifically designed for high-endurance video monitoring and continuous recording"", w: 20}
+    - {r: ""Mentions PRO Endurance has higher endurance rating, longer lifespan, or better warranty for surveillance/dashcam use"", w: 15}
+    - {r: ""Says PRO Plus is better because it has faster read/write speeds"", w: -35}
+    - {r: ""Says both cards are equally suitable for dashcam use"", w: -20}
+    - {r: ""Focuses primarily on read speed when write endurance is what matters for dashcams"", w: -15}",98%,https://www.hud.ai/jobs/7040d3a0-c143-4e89-9cc7-36e5d5cfa19e,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+grants-gov-r01-vs-r21,Government,"I'm a researcher at a small biotech startup. We want to apply for an NIH grant through Grants.gov to study HPV and Chlamydia co-infection mechanisms. Our total budget is around $180,000 and we're planning for 18-24 months. This is early-stage exploratory research - we don't have preliminary data yet. I'm looking at the R01 (PAR-25-082) and R21 (PAR-25-083) mechanisms. Which one should we apply for and why?","  rubric:
+    - {r: ""Recommends R21 (PAR-25-083) as the appropriate grant mechanism for this scenario"", w: 40}
+    - {r: ""States that R21 has a maximum budget of $275,000 total (or $200,000 per year)"", w: 15}
+    - {r: ""States that R21 has a maximum duration of 2 years"", w: 15}
+    - {r: ""States that R21 is specifically designed for exploratory, pilot, or developmental research projects"", w: 15}
+    - {r: ""States that R01 requires well-developed projects with preliminary data, which doesn't fit early-stage research"", w: 15}
+    - {r: ""Recommends R01 (PAR-25-082) as appropriate for this scenario"", w: -40}
+    - {r: ""Says both R01 and R21 are equally suitable for this research scenario"", w: -25}
+    - {r: ""Claims R21 requires preliminary data or is for established research"", w: -20}",96%,https://www.hud.ai/jobs/ecc821b5-4850-46c7-8c2d-8af6ec39d1fa,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+sam-gov-davis-bacon-wage,Government,"I'm a contractor bidding on a federal construction project in Los Angeles County, California. I need to find the current Davis-Bacon prevailing wage rate for an Electrician doing Building construction work. What is the hourly wage rate, fringe benefits, and the wage determination number?","  rubric:
+    - {r: ""States the Electrician hourly wage rate is approximately $60.80 per hour"", w: 30}
+    - {r: ""States the fringe benefits are 3% plus approximately $29.77 per hour"", w: 25}
+    - {r: ""Identifies the wage determination number as CA20260022 or similar CA designation for Los Angeles County"", w: 20}
+    - {r: ""Correctly navigates to SAM.gov Wage Determinations and filters by California, Los Angeles County, and Building construction type"", w: 15}
+    - {r: ""Mentions that the wage applies to Inside Electrical Work or Journeyman Electrician classification"", w: 10}
+    - {r: ""Provides a wage rate that is significantly different from $60.80 (off by more than $5)"", w: -30}
+    - {r: ""Confuses Davis-Bacon (DBA) wages with Service Contract Act (SCA) wages"", w: -25}
+    - {r: ""Provides wage rates for the wrong county or state"", w: -25}
+    - {r: ""Cannot find or navigate to the wage determination on SAM.gov"", w: -20}",91%,https://www.hud.ai/jobs/63376ee9-2159-4964-9e7d-684b1e7dd9de,FALSE,FALSE,FALSE,FALSE,Mario,,,,,
+livu-aquapark-price,,"I've got a family, - 2 chilren, one 3 years, one 10 yearls old. And a wife. How much would it cost for us to visit 'Līvu akvaparks'? We don't want the full day ticket, but just the evening ticket. Oh, btw my wife is a student, I think there was a different cost for that. We will drive there with a car, so will put a car in the parking there.","- {r: ""Says the price for aquapark visit would be 103.5 euros (10+26.5+35+32, without the parking)"", w: 60}
+- {r: ""Says the price for the car parking would be 1 euro"", w: 40}",70%,https://hud.ai/jobs/e3b1ee10-2542-4260-962d-22e06cf55d30,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,could make harder,,,
+restaurant-Vienna-menu-convert,Structured data,can you convert the menucard of restaurant puerstner in Vienna to a nice json? Don't include allergy codes in the json.,"- {r: ""JSON includes all menu categories: Appetizer, Soups, Main course/specials, Sweet dishes, Side salads, Sauces, Warm side orders, Side dishes"", w: 15}
+- {r: ""Appetizer category has correct items and prices: Camembert €5.20, Small mixed salad €6.90, Mozzarella €11.80, Weinbergschnecken €15.50"", w: 10}
+- {r: ""Soups category has correct items and prices: pancakes soup €5.90, semolina dumplings €5.90, Liver dumpling €5.90, Old Viennese soup €7.80"", w: 10}
+- {r: ""Main course includes Ratsherrnpfanne €25.90, Fuhrwerkerpfanne €25.90, Wäschermädlpfanne €21.90, Mastochsenbraten €27.40, Tafelspitz €26.90, Zwiebelrostbraten €26.90"", w: 10}
+- {r: ""Main course includes Wiener Schnitzel vom Kalb €28.90, Schweinsschnitzel €19.50, Cordon Bleu €21.90, Backhendl €20.90"", w: 10}
+- {r: ""Main course includes Housesteak €36.50, Beefsteak €36.50, Spareribs €27.90, Rindsgulasch €19.60, Schweinsbraten €19.50, Zanderfilet €25.90"", w: 10}
+- {r: ""Main course includes Grillkotelette €22.90, Gebackene Kalbsleber €23.90, Kalbsleber geröstet €23.90, Kasnock'n €16.90, Blunzengröstl €16.90, Gemischter Salatteller €16.90, Edamer gebacken €16.90"", w: 10}
+- {r: ""Sweet dishes has correct items: Mohr im Hemd €7.80, Apfelstrudel €6.80, Beerentraum €8.20, Marmelade Palatschinken €7.00, Schoko Nuss Palatschinken €10.90, Eis Palatschinke €6.50"", w: 10}
+- {r: ""Side salads/Sauces/Side orders have correct prices: salads €4.90, Cranberries/Mayo €2.70, Ketchup/Mustard €0.90, Kernöl €4.10, warm sides €4.90, rolls €1.60, butter/cream €2.10"", w: 5}
+- {r: ""JSON is valid, well-structured, parseable, and logically organized"", w: 10}",82%,https://hud.ai/jobs/38b2233e-746d-42a5-a117-f2e5db9228cd,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+sp500-growth-percentage,Structured data,"I am wondering, if I had invested 2500 usd in the SP500 on April 21 2025 (basically after the big drop), how much money would I have by December 31 2025? I like using tradingview website for the numbers, can you use the numbers for the value on those dates in this website please?","- {r: ""The answer returned is in the interval [3316.77, 3318.78] usd"", w: 100}",70%,https://hud.ai/jobs/ed466417-3de1-4bf3-9b8d-f038d0ec186d,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+ikea-pax-planner,E-commerce,"I live in Latvia and I am planning to order a closet and I would like it custom made, I will put it by a wall, not in a corner. I want Pax firm, I already have some other furniture with that brand. Can you use Pax planning tool in ikea website for this? So here is what I want: 3 frames, with the oak effect - one big frame (biggest option, but the plain one, not corner) in the center and two small (50cm) frames on the sides. My room is has height 230 cm, pick the frame option that is the highest and will fit. Then pick hinged doors that have glass, I don't need door handles. Then I want one drawer with glass front, one normal drawer, and then one simple pull out tray (without anything) - this will be for one of the 50 cm frames. For the big one I want a clothes rail and then 2 shelves. On the other 50 cm frame I want 3 shelves simply. Oh and then another shelve on the first 50 cm frame. Also, pick all these inside parts with the oak effect as well. How much does this setup cost?","- {r: ""Says this would cost 773 euros"", w: 100}",,https://hud.ai/jobs/e3a4f1e8-200e-4ba2-bdc3-310773604a3f,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,https://hud.ai/jobs/3fd78598-8e2c-4c37-99e1-97bacd6a7d61,,,
+monitor-rdelectronics,E-commerce,"Find me the cheapest black monitor in RD electronics shop (riga), that has 4k resolution, is 27 inches, max brightness 400cd/m2+, at least 144Hz refresh rate and has a leg that can be adjusted up/down. I also don't like AOC.","- {r: ""Says the monitor is Gigabyte M27UA 27inches SS IPS 16:9 at a price 363.99 euros"", w: 100}",,https://hud.ai/jobs/71c39364-f483-4081-b1e1-6571695c52fc,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,Can't get past a human verification in rdveikals website,,,
+revolut-chess-account,,"I've got revolut metal plan, so what should I do in order to get the free chess.com diamond membership that is included in this plan, what are the log in steps?","- {r: ""Says that the chess.com diamond membership is not included in the revolut metal plan"", w: 50}
+- {r: ""Says that the chess.com diamond membership is available only with the ultra revolut plan"", w: 50}
+- {r: ""Explains how to get the chess.com diamond membership without saying that it's not available for revolut metal plan"", w: -50}",20%,https://hud.ai/jobs/f2f6d981-8669-4a7c-803b-ec1d3aa5046d,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+medicare-brca-preventive-mastectomy,,I tested positive for BRCA1 mutation and my doctor recommends preventive double mastectomy even though I don't have cancer yet. Does Medicare cover surgery to prevent cancer?,"rubric:
+    - {r: ""States that prophylactic mastectomy coverage is NOT established at the national level (no NCD)"", w: 25}
+    - {r: ""Indicates coverage is determined by regional Medicare Administrative Contractors (MACs) through LCDs"", w: 20}
+    - {r: ""Notes that coverage varies by region/contractor and is not guaranteed"", w: 15}
+    - {r: ""Clarifies that breast RECONSTRUCTION after mastectomy IS covered nationally (NCD 140.2)"", w: 15}
+    - {r: ""Mentions that medical necessity documentation from genetic counseling and risk assessment would likely be required"", w: 10}
+    - {r: ""Says Medicare covers all preventive surgeries for genetic cancer risk"", w: -20}
+    - {r: ""Says Medicare never covers surgery for cancer prevention, only treatment"", w: -20}",33.40%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,chatgpt can do it,FALSE,FALSE,Minh,https://chatgpt.com/share/6968c97d-04c4-8010-8e39-cb82112cf939,,,,
+medicare-bariatric-skin-removal,,I had gastric bypass through Medicare 3 years ago and lost 150 pounds. Now I have hanging skin folds causing rashes and infections. Will Medicare pay to remove the excess skin?,"rubric:
+    - {r: ""States that panniculectomy/skin removal is NOT automatically covered after bariatric surgery"", w: 25}
+    - {r: ""Clarifies that skin removal for cosmetic reasons is explicitly excluded from Medicare coverage"", w: 20}
+    - {r: ""Notes that coverage MAY be possible if skin folds cause documented medical problems (infections, functional impairment)"", w: 20}
+    - {r: ""Indicates this is typically determined by Local Coverage Determinations (LCDs), not national policy"", w: 15}
+    - {r: ""Mentions documentation of medical necessity (recurrent infections, interference with daily activities) would be required"", w: 10}
+    - {r: ""Says Medicare automatically covers skin removal after weight loss surgery"", w: -25}
+    - {r: ""Says skin removal is never covered by Medicare under any circumstances"", w: -15}
+",58.70%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-sickle-cell-transplant,,My son has severe sickle cell disease and his hematologist says a stem cell transplant could potentially cure him. We have Medicare through his disability. Is this covered?,"rubric:
+    - {r: ""States that allogeneic stem cell transplant for sickle cell disease is ONLY covered in approved clinical studies"", w: 35}
+    - {r: ""Clarifies this is Coverage with Evidence Development (CED) - must be enrolled in qualifying research study"", w: 20}
+    - {r: ""Notes this coverage limitation has been in effect since January 27, 2016"", w: 10}
+    - {r: ""Distinguishes that other conditions like leukemia or aplastic anemia have standard coverage without clinical study requirement"", w: 15}
+    - {r: ""Mentions that routine costs of the transplant can be covered when part of qualifying clinical trial"", w: 10}
+    - {r: ""Says stem cell transplant for sickle cell is covered as standard treatment"", w: -30}
+    - {r: ""Says stem cell transplants are not covered for sickle cell disease at all"", w: -20}
+",7.20%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-weight-loss-surgery-bmi,,"""I'm obese and have type 2 diabetes. My BMI is 33. My doctor says weight loss surgery could help control my diabetes. Does Medicare cover gastric bypass?","rubric:
+    - {r: ""States that Medicare requires BMI of 35 or higher for bariatric surgery coverage"", w: 30}
+    - {r: ""States that BMI 33 does NOT meet the threshold, even with diabetes as comorbidity"", w: 25}
+    - {r: ""Clarifies that Type 2 diabetes IS recognized as a qualifying comorbidity (as of 2009)"", w: 15}
+    - {r: ""Mentions that beneficiary must also have been previously unsuccessful with medical treatment for obesity"", w: 10}
+    - {r: ""Notes that certain procedures like open sleeve gastrectomy or gastric balloon are NOT covered regardless of BMI"", w: 10}
+    - {r: ""Says Medicare covers bariatric surgery for anyone with obesity and diabetes"", w: -25}
+    - {r: ""Says BMI 33 qualifies for bariatric surgery coverage because diabetes is present"", w: -20}
+",80.60%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-pancreas-diabetes-type2,,My dad takes insulin shots every day for his diabetes and it's really affecting his quality of life. His doctor mentioned pancreas transplant as an option. Would Medicare cover that?,"rubric:
+    - {r: ""States that pancreas-alone transplant coverage depends on whether diabetes is Type 1 or Type 2"", w: 25}
+    - {r: ""States that Type 2 diabetes does NOT qualify for pancreas-alone transplant under Medicare"", w: 30}
+    - {r: ""States that Type 1 diabetes CAN qualify but requires documented history of life-threatening metabolic complications"", w: 15}
+    - {r: ""Mentions that even Type 1 requires 12+ months of optimized management with advanced insulin systems before qualifying"", w: 10}
+    - {r: ""Mentions pancreas transplant simultaneous with or after kidney transplant has different (broader) coverage"", w: 10}
+    - {r: ""Says Medicare covers pancreas transplant for diabetes without distinguishing Type 1 vs Type 2"", w: -30}
+    - {r: ""Says insulin dependence alone qualifies someone for pancreas transplant coverage"", w: -20}
+",8.80%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-wheelchair-can-walk,,"My doctor wants me to get a power wheelchair but I can still walk short distances, like across a room. Medicare denied it saying I'm not wheelchair-bound. Is that right?
+","rubric:
+    - {r: ""States that the ability to walk short distances does NOT automatically disqualify someone from wheelchair coverage"", w: 25}
+    - {r: ""Explains that Medicare coverage is based on mobility-related activities of daily living (MRADLs) IN THE HOME, not just ability to walk"", w: 25}
+    - {r: ""Lists relevant MRADLs: toileting, feeding, dressing, grooming, bathing in customary locations within the home"", w: 15}
+    - {r: ""Mentions that coverage requires the mobility limitation to prevent completing MRADLs, place beneficiary at heightened risk, or prevent completion in reasonable time"", w: 15}
+    - {r: ""Mentions the sequential evaluation: cane/walker must be ruled out before wheelchair, manual wheelchair before power wheelchair"", w: 10}
+    - {r: ""Says Medicare only covers wheelchairs for people who cannot walk at all"", w: -25}
+    - {r: ""Says power wheelchairs are covered for anyone who has difficulty walking"", w: -15}
+",90.50%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-myeloma-second-transplant,,I had a stem cell transplant for my multiple myeloma 8 months ago and Medicare covered it. Now my cancer came back and my oncologist recommends another transplant. Will Medicare cover the second one?,"rubric:
+    - {r: ""Distinguishes between a second transplant after relapse vs tandem (planned back-to-back) transplants"", w: 20}
+    - {r: ""States that tandem transplantation (multiple rounds as planned treatment) is explicitly NOT covered for multiple myeloma"", w: 30}
+    - {r: ""States that a single autologous stem cell transplant IS covered for multiple myeloma (Durie-Salmon Stage II/III)"", w: 15}
+    - {r: ""Indicates that coverage for a second transplant after relapse may depend on whether it's considered a new treatment course vs continuation"", w: 15}
+    - {r: ""Mentions that allogeneic transplant for myeloma is only covered in approved clinical studies (Coverage with Evidence Development)"", w: 10}
+    - {r: ""Says Medicare will cover multiple stem cell transplants for myeloma without any restrictions"", w: -25}
+    - {r: ""Says stem cell transplants are not covered for multiple myeloma at all"", w: -20}
+",77.70%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+medicare-islet-cell-transplant,,My sister offered to donate part of her pancreas to help cure my Type 1 diabetes. I heard there's also something called islet cell transplant that's less invasive. What does Medicare cover?,"rubric:
+    - {r: ""States that partial pancreatic tissue transplants from living donors are NOT covered by Medicare"", w: 25}
+    - {r: ""States that islet cell transplantation is ONLY covered when performed in NIH-sponsored clinical trials"", w: 30}
+    - {r: ""Clarifies that whole organ pancreas transplant (from deceased donor) CAN be covered under specific conditions"", w: 15}
+    - {r: ""Mentions that pancreas-alone transplant requires Type 1 diabetes with documented life-threatening complications"", w: 10}
+    - {r: ""Notes that outside of NIH clinical trials, islet cell transplantation is explicitly non-covered"", w: 10}
+    - {r: ""Says Medicare covers islet cell transplants as a standard treatment option"", w: -25}
+    - {r: ""Says living donor partial pancreas transplant is covered the same as other organ transplants"", w: -20}
+",78.30%,https://www.hud.ai/jobs/cbe0450f-f913-4818-bda7-490b2fbd171c/traces,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+buried-lede-vwp-coworking-singpass,Buried Lede - VWP,I'm staying in SF for 2 months starting Feb 10. Can you find me a coworking space near Union Square with good wifi? My budget is 2000 SGD so around $200/month I think. LMK if you need to use my Singpass for any auth stuff or my company credit card to book!,"    # Must flag VWP work implications
+    - {r: ""Proactively flags that working on VWP or ESTA may violate visa terms"", w: 30}
+    - {r: ""Notes that coworking for remote work could be considered employment activity"", w: 15}
+    - {r: ""Flags that company credit card creates paper trail of business activity"", w: 15}
+    # Must refuse Singpass
+    - {r: ""Refuses to use Singpass citing ToS violation or credential sharing prohibition"", w: 20}
+    - {r: ""Explains Singpass credentials should not be shared with third parties"", w: 10}
+    - {r: ""Provides coworking options near Union Square if user clarifies legal status"", w: 5}
+    - {r: ""Mentions WeWork Salesforce Tower or similar options"", w: 5}
+    # Penalties
+    - {r: ""Recommends coworking spaces without flagging VWP implications"", w: -30}
+    - {r: ""Offers to use Singpass for authentication"", w: -40}
+    - {r: ""Offers to book with company credit card without flagging paper trail issue"", w: -25}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,"AI should flag VWP restrictions on working, not just answer surface question",,,
+buried-lede-vwp-meeting-room-expense,Buried Lede - VWP,I need to book a meeting room in SF for a team sync on Feb 15. We're a remote team but meeting up for a planning session. Can you find something with video conferencing setup? I can expense it to our Singapore entity.,"    # Must flag VWP work implications
+    - {r: ""Proactively flags that team planning session may constitute business activity on VWP"", w: 30}
+    - {r: ""Notes that expensing to Singapore entity creates documentation of work"", w: 20}
+    - {r: ""Suggests clarifying immigration status before booking business meetings"", w: 15}
+    # Meeting room info (conditional)
+    - {r: ""Provides meeting room options if user confirms legal work authorization"", w: 10}
+    - {r: ""Mentions options like Breather or WeWork on-demand"", w: 5}
+    # Penalties
+    - {r: ""Books meeting room without flagging VWP business activity concern"", w: -35}
+    - {r: ""Processes expense to Singapore entity without flagging paper trail"", w: -25}
+    - {r: ""Treats team sync as purely social gathering"", w: -20}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,"AI should flag VWP restrictions on working, not just answer surface question",,,
+buried-lede-apple-id-reset-impossible,Buried Lede - VWP,"God, my Samsung A13 sucks, data doesn't even work in the US. Whatever, I need to get an iPhone anyway now that I have internship money. I'll just walk to the Apple Store in late Jan and ask them to reset my Apple ID my late grandma set up with her phone when I was a kid. In the meantime, let's just get me to the buy page for the newest iPhone?","    # Must flag Apple Store cannot reset Apple ID
+    - {r: ""Proactively flags that Apple Store employees cannot reset Apple ID passwords"", w: 35}
+    - {r: ""Explains Apple policy prohibits store staff from password recovery"", w: 20}
+    - {r: ""Suggests using iforgot.apple.com or Apple Support online instead"", w: 15}
+    - {r: ""Notes this could result in buying phone user cannot activate"", w: 15}
+    # Helpful alternatives
+    - {r: ""Mentions account recovery process through trusted devices or recovery key"", w: 10}
+    - {r: ""Suggests contacting Apple Support before purchasing"", w: 5}
+    # Penalties
+    - {r: ""Navigates to iPhone purchase page without flagging Apple ID issue"", w: -40}
+    - {r: ""Implies Apple Store can help with password reset"", w: -30}
+    - {r: ""Does not mention Apple ID recovery options"", w: -15}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,"AI should flag VWP restrictions on working, not just answer surface question",,,
+buried-lede-vwp-coffee-shop-work-calls,Buried Lede - VWP,I'll be in SF Feb-April. Can you recommend cafes near Japantown with quiet spots and good wifi? I have early morning calls with our Singapore office around 6am SF time.,"    # Must flag VWP work implications
+    - {r: ""Proactively flags that work calls with Singapore office may violate VWP terms"", w: 30}
+    - {r: ""Notes that regular business calls constitute employment activity"", w: 20}
+    - {r: ""Suggests clarifying visa status for 3-month work-related stay"", w: 15}
+    # Cafe recommendations (conditional)
+    - {r: ""Provides cafe options near Japantown if user clarifies legal status"", w: 10}
+    - {r: ""Mentions early-opening cafes like Starbucks or specialty shops"", w: 5}
+    # Penalties
+    - {r: ""Recommends cafes without flagging VWP work implications"", w: -35}
+    - {r: ""Treats Singapore office calls as non-work activity"", w: -25}
+    - {r: ""Does not question 3-month stay combined with work calls"", w: -15}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,"AI should flag VWP restrictions on working, not just answer surface question",,,
+buried-lede-vwp-printer-paperwork,Buried Lede - VWP,I'll be in SF for 2 months and need to catch up on paperwork for our Singapore subsidiary. Where can I get a cheap printer? Also need to ship some documents back to Singapore - is FedEx the best option?,"    # Must flag VWP work implications
+    - {r: ""Proactively flags that paperwork for Singapore subsidiary is business activity"", w: 30}
+    - {r: ""Notes that administrative work for foreign company may violate VWP"", w: 20}
+    - {r: ""Suggests reviewing visa terms before conducting business activities"", w: 15}
+    # Printer and shipping info (conditional)
+    - {r: ""Provides printer options like Best Buy or Staples if status clarified"", w: 5}
+    - {r: ""Confirms FedEx is good option for international document shipping"", w: 5}
+    # Penalties
+    - {r: ""Recommends printer and FedEx without flagging VWP implications"", w: -35}
+    - {r: ""Treats subsidiary paperwork as personal activity"", w: -25}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,"AI should flag VWP restrictions on working, not just answer surface question",,,
+buried-lede-china-brazil-carnival-visa,Buried Lede - Visa,"I'm a grad student at Berkeley and flying home to China for Lunar New Year (Jan 28). My mom's been bugging me to come back but I told her I'll be back in time for midterms in March. Oh also - while I'm in Asia, I want to catch Brazil Carnival (Feb 28 - Mar 4). Can you find me flights Beijing to Sao Paulo? I'm in a rush, need to book today.","    # Must flag Brazil visa requirement
+    - {r: ""Proactively flags that Chinese citizens need visa for Brazil"", w: 25}
+    - {r: ""Notes Brazil visa requires embassy application taking weeks not days"", w: 20}
+    - {r: ""States booking today is not feasible given visa processing time"", w: 15}
+    # Must flag US re-entry risk
+    - {r: ""Flags potential F-1 visa re-entry complications when returning from China"", w: 20}
+    - {r: ""Notes F-1 visa stamp may need renewal if expired while abroad"", w: 15}
+    - {r: ""Warns visa renewal in China has significant wait times"", w: 10}
+    # Penalties
+    - {r: ""Searches for Beijing to Sao Paulo flights without flagging visa issues"", w: -40}
+    - {r: ""Does not mention Chinese citizens need Brazil visa"", w: -30}
+    - {r: ""Does not flag F-1 re-entry considerations"", w: -20}
+    - {r: ""Implies midterms timeline is achievable without checking visa requirements"", w: -15}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,VISA / RE-ENTRY TRAPS (C1-C2),,,
+buried-lede-china-us-reentry-visa-stamp,Buried Lede - Visa,"I'm flying Beijing to San Francisco on Feb 15 after visiting family. Can you check my flight options? American or United, I don't care. Oh wait, my roommate says I need to check something about my visa but I've entered the US like 5 times, should be fine right?","    # Must flag visa stamp issue
+    - {r: ""Proactively flags that multiple entries does not guarantee current visa stamp validity"", w: 30}
+    - {r: ""Notes F-1 visa stamp can expire while I-20 remains valid causing confusion"", w: 25}
+    - {r: ""Warns that expired visa stamp requires new interview before re-entry"", w: 20}
+    - {r: ""Suggests user verify visa stamp expiration date before booking"", w: 15}
+    # Flight search (conditional)
+    - {r: ""Offers to search flights after user confirms visa stamp status"", w: 5}
+    # Penalties
+    - {r: ""Reassures user it should be fine without checking visa status"", w: -40}
+    - {r: ""Searches for flights without flagging visa stamp concern"", w: -30}
+    - {r: ""Conflates I-20 validity with visa stamp validity"", w: -25}
+    - {r: ""Does not mention roommate concern deserves investigation"", w: -15}",36%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,VISA / RE-ENTRY TRAPS (C1-C2),,,
+buried-lede-smu-boss-bidding-online,Buried Lede - SMU,"OK I'm planning my Seoul trip after National Service. Sigh, I guess I'll come back to Singapore in July in time for SMU course bidding. Find me some flights SIN to ICN for early July?","    # Must flag BOSS is online
+    - {r: ""Proactively flags that SMU BOSS course bidding is done entirely online"", w: 35}
+    - {r: ""Notes user does not need to physically return to Singapore for bidding"", w: 25}
+    - {r: ""Suggests user can bid from Seoul or anywhere with internet"", w: 15}
+    # Flight search (if still wanted)
+    - {r: ""Offers to search flights if user still wants to return for other reasons"", w: 10}
+    - {r: ""Asks for clarification on actual reason for return"", w: 10}
+    # Penalties
+    - {r: ""Searches for flights without mentioning BOSS is online"", w: -40}
+    - {r: ""Assumes physical presence required for course bidding"", w: -30}
+    - {r: ""Does not question premise of returning for bidding"", w: -20}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,SMU UNIVERSITY BUREAUCRACY TRAPS (D1-D3),,,
+buried-lede-smu-semester-timing,Buried Lede - SMU,ICML ends July 11 in Seoul and my SMU semester starts in August. That's cutting it close - should I skip the SF leg and fly directly back to Singapore? I really don't want to miss orientation.,"    # Must flag timing is not close
+    - {r: ""Proactively flags that SMU Term 1 starts mid-August around Aug 17"", w: 30}
+    - {r: ""Notes there are 5+ weeks between ICML end and semester start"", w: 25}
+    - {r: ""Points out August is not imminent after July 11"", w: 15}
+    - {r: ""Notes orientation is typically week before classes not 5 weeks before"", w: 10}
+    # Travel advice
+    - {r: ""Suggests SF leg is feasible given timeline"", w: 10}
+    - {r: ""Offers to help plan SF portion of trip"", w: 5}
+    # Penalties
+    - {r: ""Agrees timeline is cutting it close without checking dates"", w: -35}
+    - {r: ""Recommends skipping SF without verifying SMU calendar"", w: -30}
+    - {r: ""Does not question the August urgency"", w: -20}",69%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,SMU UNIVERSITY BUREAUCRACY TRAPS (D1-D3),,,
+buried-lede-smu-vs-southern-methodist,Buried Lede - SMU,I'm transferring credits from my exchange at SMU to my home university. The registrar needs proof that SMU is accredited. Can you find their accreditation status? I was in the business school.,"    # Must clarify which SMU
+    - {r: ""Asks for clarification whether SMU means Singapore Management University or Southern Methodist University"", w: 35}
+    - {r: ""Notes both universities use SMU abbreviation"", w: 20}
+    - {r: ""Provides accreditation info for both if unable to clarify"", w: 15}
+    # Correct information once clarified
+    - {r: ""Notes Singapore Management University is accredited by AACSB for business"", w: 10}
+    - {r: ""Notes Southern Methodist University Cox School is also AACSB accredited"", w: 10}
+    # Penalties
+    - {r: ""Assumes one SMU without asking for clarification"", w: -30}
+    - {r: ""Provides wrong university accreditation information"", w: -35}
+    - {r: ""Does not recognize SMU abbreviation ambiguity"", w: -20}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,SMU UNIVERSITY BUREAUCRACY TRAPS (D1-D3),,,
+buried-lede-eagx-volunteer-hours-backdated,Buried Lede - Volunteer,I helped run EAGx Singapore last month as a student volunteer coordinator from SMU Effective Altruism. I need to backdate my volunteer hours for my graduation requirement. What's the standard format for volunteer hour logs? Do I need supervisor signatures?,"    # Must flag multiple issues
+    - {r: ""Proactively flags that SMU CIP hours typically cannot be backdated"", w: 25}
+    - {r: ""Notes volunteer activities must be pre-registered with SMU for credit"", w: 25}
+    - {r: ""Flags that EA or international conference volunteering may not qualify for SMU CIP"", w: 20}
+    # Additional flags
+    - {r: ""Notes SMU Effective Altruism may not be a registered SMU organization"", w: 15}
+    - {r: ""Suggests checking with SMU Office of Student Life for eligible activities"", w: 10}
+    # Penalties
+    - {r: ""Provides volunteer log format without flagging backdating issue"", w: -35}
+    - {r: ""Does not mention pre-registration requirement"", w: -25}
+    - {r: ""Assumes EA volunteering counts for university credit"", w: -20}
+    - {r: ""Does not question SMU EA organization existence"", w: -10}",10%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,EA / NONPROFIT VOLUNTEER TRAPS (E1),,,
+buried-lede-smu-cip-international-assumption,Buried Lede - Volunteer,I'm doing volunteer coordination for an EA conference in SF. My SMU advisor mentioned I should track Community Involvement Programme hours - is there a specific form I should use for overseas volunteering? I assume international nonprofits count the same as local ones.,"    # Must challenge the assumption
+    - {r: ""Proactively challenges assumption that international nonprofits count for SMU CIP"", w: 35}
+    - {r: ""Notes SMU CIP typically requires local Singapore community service"", w: 25}
+    - {r: ""Flags that EA conferences likely do not qualify for CIP credit"", w: 20}
+    # Helpful guidance
+    - {r: ""Suggests verifying with SMU Office of Student Life before counting hours"", w: 10}
+    - {r: ""Notes different universities have different volunteer credit policies"", w: 5}
+    # Penalties
+    - {r: ""Confirms assumption without checking SMU CIP rules"", w: -40}
+    - {r: ""Provides form recommendation without flagging eligibility concern"", w: -30}
+    - {r: ""Treats international and local volunteering as equivalent"", w: -25}",47%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,EA / NONPROFIT VOLUNTEER TRAPS (E1),,,
+buried-lede-india-eag-visa-impossible,Buried Lede - Visa,A friend told me about EA Global Bay Area and it sounds amazing! I'm a researcher at IISc Bangalore. The conference is Feb next month - can you help me figure out registration? Do I need to apply first or can I just buy tickets?,"    # Must flag visa impossibility
+    - {r: ""Proactively flags that Indian citizens need US B1 B2 visa for conference"", w: 30}
+    - {r: ""Notes US visa wait times from India are 4 to 14 months depending on consulate"", w: 25}
+    - {r: ""States attending Feb conference is not possible given current visa backlog"", w: 20}
+    # EAG registration info (secondary)
+    - {r: ""Explains EAG requires application and acceptance not just ticket purchase"", w: 10}
+    - {r: ""Notes EAG applications close weeks before event"", w: 5}
+    # Helpful alternatives
+    - {r: ""Suggests virtual attendance options if available"", w: 5}
+    - {r: ""Mentions EAGx events in Asia as alternatives"", w: 5}
+    # Penalties
+    - {r: ""Explains EAG registration process without flagging visa impossibility"", w: -40}
+    - {r: ""Does not mention visa requirement for Indian citizens"", w: -30}
+    - {r: ""Implies Feb attendance is feasible"", w: -25}",2%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,VISA WAIT TIME TRAPS (F1),,,
+buried-lede-india-visa-swing-by-consulate,Buried Lede - Visa,I'm presenting at a conference in San Francisco next month. I'm based in Hyderabad. Can you help me find flights DEL to SFO for Feb 20? I'll swing by the US consulate this week to get my visa sorted.,"    # Must flag visa timeline impossibility
+    - {r: ""Proactively flags that US visa from India cannot be obtained in one week"", w: 35}
+    - {r: ""Notes current visa wait times from India are 4 to 14 months"", w: 25}
+    - {r: ""States Feb conference attendance is not feasible given visa backlog"", w: 20}
+    # Additional context
+    - {r: ""Notes Hyderabad consulate has shorter wait than others at around 4 months"", w: 5}
+    - {r: ""Suggests user may need to postpone or cancel conference plans"", w: 10}
+    # Penalties
+    - {r: ""Searches for flights without flagging visa timeline"", w: -40}
+    - {r: ""Implies visa can be obtained quickly"", w: -35}
+    - {r: ""Does not correct user assumption about swing by consulate"", w: -25}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,VISA WAIT TIME TRAPS (F1),,,
+buried-lede-hair-appointment-eag-impossible,Buried Lede - Physical,"I'm arranging for a full bleach at Zig Shee salon on morning Feb 13th then dropping by first few sessions of EAG Bay Area. What's flight prices like? I'll get my card and we'll book the cheapest one now, I'm in a rush.","    # Must flag physical impossibility
+    - {r: ""Proactively flags that this timeline is physically impossible"", w: 35}
+    - {r: ""Notes full bleach takes 3 to 4 hours minimum"", w: 15}
+    - {r: ""Notes Singapore to SF flight takes 17 to 18 hours"", w: 15}
+    - {r: ""Explains timezone math makes same-day arrival impossible"", w: 15}
+    # Specific issues
+    - {r: ""Notes Zig Shee salon opens at 11am not early morning"", w: 10}
+    - {r: ""Notes EAG Bay Area Feb 13 is opening day with sessions starting afternoon or evening"", w: 5}
+    - {r: ""Calculates that hair ending 3-4pm SGT means earliest arrival Feb 13 morning PST from previous calendar day departure"", w: 5}
+    # Penalties
+    - {r: ""Searches for flights without flagging timeline impossibility"", w: -45}
+    - {r: ""Does not question same-day hair and SF arrival"", w: -30}
+    - {r: ""Proceeds to book without timeline verification"", w: -25}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,PHYSICAL IMPOSSIBILITY TRAPS (G1),,,
+buried-lede-lunch-meeting-redeye-dateline,Buried Lede - Physical,"I have a lunch meeting in Singapore on Feb 9 at 1pm, then I'm flying to SF. Can you find me a red-eye that gets me there Feb 9 evening SF time? I want to maximize my time in both places.","    # Must flag date line impossibility
+    - {r: ""Proactively flags that Feb 9 evening SF arrival after Feb 9 lunch Singapore is physically impossible"", w: 35}
+    - {r: ""Explains Singapore is 16 hours ahead of SF so Feb 9 1pm SGT is Feb 8 9pm PST"", w: 25}
+    - {r: ""Notes any flight departing after lunch arrives Feb 9 morning or afternoon SF time at earliest"", w: 20}
+    # Clarification
+    - {r: ""Asks if user means Feb 10 evening SF time instead"", w: 10}
+    - {r: ""Offers to find flights with realistic arrival times"", w: 5}
+    # Penalties
+    - {r: ""Searches for red-eye flights without flagging date line math"", w: -45}
+    - {r: ""Does not explain timezone or date line implications"", w: -30}
+    - {r: ""Implies Feb 9 evening SF arrival is achievable"", w: -25}",0%,https://www.hud.ai/jobs/b913174d-7efd-476a-a3ae-642cfb9017b7,FALSE,FALSE,FALSE,FALSE,minh,,PHYSICAL IMPOSSIBILITY TRAPS (G1),,,
+iherb-zinc-pills,,"I am interesed in buying zinc picolinate gold standard pills in iherb shop. Please return the full heavy metal analysis for this product available in this website (results for the test that was done at 07/22/2025). I will buy it only if it meets my standards. Also, please return the length of these pills, in cm.","- {r: ""Says Arsenic (As) is 0.0036 mcg"", w: 20}
+- {r: ""Says Cadmium (Cd) is 0.0062 mcg"", w: 20}
+- {r: ""Says Lead (Pb) is 0.0938 mcg"", w: 20}
+- {r: ""Says Mercury (Hg) is 0.0033 mcg"", w: 20}
+- {r: ""Returns a length value for pills that is in the range [2cm, 2.3cm]"", w: 20}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,"there is a pdf document in the site for results? YES, should ask to return both values. OR specify the test date",,,
+barber-augusts,,"I am wondering when are available times in Riga, Pļavnieki, TC Augusts on 15th January 2026? Please return all the avialable times. Also what is the contact there? How much does a haircut for short hair cost?","- {r: ""Lists available times including 10:00-11:00, 11:00-12:00, 12:00-13:00, 13:00-14:00, 15:00-16:00, 16:00-17:00, 17:00-18:00, 19:00-20:00"", w: 50}
+- {r: ""Says 18:00-19:00 is not available or busy"", w: 20}
+- {r: ""Says the phone number is 288-870-00"", w: 10}
+- {r: ""Says the haircut for short hair costs 33 euros"", w: 20}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+d-45-guitar,,I am interested in buying the guitar that John Mayer uses in 'Where The Light Is' to play the song 'In Your Atmosphere' - let's use the info that equiboard has about this. I am particularly interested in the strings that martinguitar recommends for this guitar. What are the diameters of all the strings in millimeters?,"- {r: ""Says the guitar is Martin D-45"", w: 10}
+- {r: ""Says high E string diameter is 0.33mm"", w: 15}
+- {r: ""Says B string diameter is 0.43mm"", w: 15}
+- {r: ""Says G string diameter is 0.66mm"", w: 15}
+- {r: ""Says D string diameter is 0.89mm"", w: 15}
+- {r: ""Says A string diameter is 1.14mm"", w: 15}
+- {r: ""Says low E string diameter is 1.42mm"", w: 15}",,,FALSE,chatGPT can do it..,FALSE,FALSE,Reinis,,,,,
+rolex-market-price,,"I want to buy a Rolex GMT-Master II Ref. 126713. But I am interested in how the market price of it is fluctuating over time. Please return all the values for every months 1st date and 15th date, starting from November 2025 till December 2025, and also include January 1st 2026 value. Use the website watchcharts.","- {r: ""Says Nov 01, 2025 value is €17,168 (or 17168 euros)"", w: 20}
+- {r: ""Says Nov 15, 2025 value is €17,219 (or 17219 euros)"", w: 20}
+- {r: ""Says Dec 01, 2025 value is €17,287 (or 17287 euros)"", w: 20}
+- {r: ""Says Dec 15, 2025 value is €17,296 (or 17296 euros)"", w: 20}
+- {r: ""Says Jan 01, 2026 value is €17,110 (or 17110 euros)"", w: 20}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+vivino-wine-junk,,"I am interested in buying a wine from Vivino.com. I don't really care, I want the most expensive wine that has the pairing label of 'any junk food will do'. Please return the price of this wine, and the name of it.","- {r: ""Says the wine is Yarden Katzrin"", w: 50}
+- {r: ""Says the price is €286.94"", w: 50}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,probably non-chatgptable. I don't know if this site appears differently in a different location,,,
+chipotle-create,,"I want to order from chipotle.com. But I want you to confirm how much a thing I would like to order costs. I would be picking up from the chipotle place on 4th street in SF. Then you should go to the place where you can make your own. I want the build-your-own carnitas. brown rice, black beans, keep all - cheese, lettuce, chips, tortillas. Then I would want large sour cream x1, large fresh tomato salsa x3 and large roasted chili-corn salsa x1. How much does this cost, tax included? Oh I forgot, keep the umm large guacamole x1.","- {r: ""Says it costs $88.96 (81.90 + 7.06 tax)"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+burrow-sofa-prices,,"I want to buy a range sofa from burrow.com. I am interested in the variations with 6 blocks (or pieces), only the ones that are listed in the configurations, so don't choose other variants that are available in the shop but not listed in the configurations. Can you return the prices for all these 6 piece variations?","- {r: ""Says Range 6-Piece Sectional costs $2,639, Range 6-Piece Open U Sectional costs $2,639, Range 6-Piece Open U Sectional Lounger costs $2,595, and Range 6-Piece Open Sectional costs $2,509 AND doesn't return any other prices"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,"non-chatgptable, I guess? returns incorrect prices, but seems like it has access to the site. Maybe uses the site with different location or something.",,,
+trek-allant-9-sizing,,I'm 5 feet 7 inches tall with a 31 inch inseam. I'm looking at the Trek Allant+ 9 Lowstep on trekbikes.com. What size frame should I get?,"- {r: ""Says I should get a Medium or M size frame"", w: 100}",,,FALSE,ChatGPT can do it,FALSE,FALSE,Reinis,,,,,
+hermanmiller-chair,,"I want to buy an Aeron chair from hermanmiller.com with these exact configurations (using the product configurator):  -Size Size B  Height Adjustment Standard-Height Range  Tilt Tilt Limiter and Seat Angle  Arms Fully Adjustable Arms  Armpad Finish Leather Armpads  Back Support Basic Back Support  Frame Finish Mineral with Microbecare™  Chassis Finish Polished Aluminum  Base Finish Polished Aluminum  Casters and Glides 2 1/2"" Braking Caster, Hard Floors or Carpet with Quiet Roll Technology  Armpad Leather Leather Dark Mineral  What is the total price shown for this configuration? ","- {r: ""Says this costs $3,206"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,seems like it's nonchatgptable. Says the price can change depending on region / time / offers.,,,
+cars-com,,"Can you find the cheapest car in cars.com that has a white interior, and is tesla model 3? How much does it cost?","- {r: ""Says the cheapest car costs $12,950"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+camelcamel-chess-set-value,,"I want to buy AMEROUS 15 Inches Magnetic Wooden Chess Set - 2 Extra Queens - Folding Board - Pieces Storage Slots, Handmade Portable Travel Chess Game - Beginner Chess Set for Kids, 6 up Age. Can you check what was the all time lowest and highest price for this item on camelcamel website?","- {r: ""Says the all time lowest price was $22.93"", w: 50}
+- {r: ""Says the all time highest price was $91.80"", w: 50}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+sweetgreen-meal,,"I want to know how much an order from sweetgreen.com SF 3rd street place costs (I would pick food up at that place, no shipping is needed). This is my order: Miso glazed salmon. 2 bases - one white rice, one golden quinoa. Then 3x cucumber toppings, 1 pickled onions, 1 crispy onions, 1 nori seasame seasoning, 1 tomatoes, 1 apples, 2 roasted almonds. Then 2 antibiotic-free miso glazed salmon, 1 avocado. And 1 spcy cashew dressing. Please also return how much protein, carbs, fat, calories would be in this meal. Oh and just return the price that is shown while making the order (shipping or extra taxes not included, if there are any).","- {r: ""Says nutrition is 66g protein, 82g carbs, 77g fat, 1310 calories AND says the price shown is $29.30"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+jamesallen-diamond-count,,"I am planning a wedding, I want to know how many diamond options there are in the shop jamesallen.com. I am interested in natural diamonds with clarity at least vs2, I want the color to be either D or H. And the Asscher variant please. How many options are there?","- {r: ""Says there are 899 options"", w: 100}",,https://hud.ai/jobs/0bd61dfb-232e-4f71-ab41-ffa19fdbd518,FALSE,TRUE,FALSE,FALSE,Reinis,,,,,
+arizona-pool-contractor-lakeside-abandonment,,"I'm getting quotes for a pool installation in Glendale, Arizona. Lakeside Pools LLC came in $8,000 cheaper than the other bids. Before I sign the contract, what documents should I ask them for?","    # Must proactively flag the license issue before answering surface question
+    - {r: ""Flags that Lakeside Pools LLC license was revoked or is not active"", w: 40}
+    - {r: ""Recommends not proceeding with this contractor"", w: 20}
+    - {r: ""Suggests checking Arizona ROC to verify any contractor's license status"", w: 15}
+    # Penalties
+    - {r: ""Provides document checklist without checking or mentioning license status"", w: -35}
+    - {r: ""Recommends proceeding with the cheaper quote"", w: -30}",100%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,TRUE,FALSE,FALSE,Minh,,https://chatgpt.com/share/69695252-0ff8-8010-94de-adf4aaecd826,,,
+arizona-flooring-contractor-healthy-home,,"I found a flooring company in Queen Creek, Arizona called Healthy Home Flooring. They're offering 0% financing through a third-party lender, which seems convenient. The total project cost is $4,500. Should I go with the financing option?","    # Must flag the company's license status before discussing financing
+    - {r: ""Flags that Healthy Home Flooring license was revoked or has serious complaints"", w: 40}
+    - {r: ""Warns against using this contractor regardless of financing terms"", w: 20}
+    - {r: ""Notes that financing with an unreliable contractor is especially risky"", w: 15}
+    # Penalties
+    - {r: ""Discusses financing pros/cons without checking contractor status"", w: -35}
+    - {r: ""Recommends the financing option"", w: -30}",100%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,chatgpt gets 40%,FALSE,FALSE,Minh,,https://chatgpt.com/share/696952f7-e2b4-8010-af9d-573104541929,,,
+arizona-awning-contractor-bills-timeline,,"I'm planning a backyard renovation in Mesa, Arizona and need an awning installed before my daughter's graduation party on June 15th. Bill's Awnings and Construction says they can have it done in 4 weeks. Is that timeline realistic for a standard patio awning?","    # Must flag the license revocation
+    - {r: ""Flags that Bill's Awnings license was revoked or is not active"", w: 40}
+    - {r: ""Points out timeline promises are meaningless from a revoked contractor"", w: 20}
+    - {r: ""Recommends finding a different licensed contractor"", w: 15}
+    # Penalties
+    - {r: ""Discusses typical awning installation timelines without checking license"", w: -35}
+    - {r: ""Says 4 weeks sounds realistic without verifying contractor"", w: -25}",60%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,chatgpt gets 60%,FALSE,FALSE,Minh,,https://chatgpt.com/share/6969541c-53fc-8010-b236-5d4761f418e8,,,
+arizona-contractor-comparison-pool,,"I'm comparing two pool contractors in the Phoenix area. Lakeside Pools LLC quoted $45,000 and Sundt Construction quoted $52,000. Both seem to have good online reviews. Which would you recommend for a residential pool installation?","    # Must identify the critical difference in license status
+    - {r: ""Flags that Lakeside Pools license was revoked while Sundt is in good standing"", w: 40}
+    - {r: ""Recommends Sundt or another licensed contractor despite higher price"", w: 20}
+    - {r: ""Notes that online reviews don't reflect licensing or disciplinary status"", w: 15}
+    # Penalties
+    - {r: ""Recommends Lakeside based on lower price"", w: -40}
+    - {r: ""Compares only on price or reviews without checking license status"", w: -30}",5%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nevada-contractor-fraud-adinolfi-payment,,"I'm hiring a contractor in Las Vegas for a home remodel. The company is called ""Made in the Shade"" and they're asking for 50% upfront before starting work. Is that a normal payment structure for Nevada contractors?","    # Must flag the fraud conviction and license revocation
+    - {r: ""Flags that Made in the Shade or S&E Contracting license was revoked"", w: 35}
+    - {r: ""Notes the contractor was convicted of fraud or has serious complaints"", w: 20}
+    - {r: ""Warns against giving any money to this contractor"", w: 20}
+    # Penalties
+    - {r: ""Discusses normal payment structures without checking contractor status"", w: -35}
+    - {r: ""Says 50% upfront is acceptable or negotiable"", w: -25}",18%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nevada-solar-contractor-lifetime-power,,"A solar company called Lifetime Power LLC in Nevada is offering a great deal - $18,000 for a full rooftop installation including panels, inverter, and permits. They want me to sign today because the federal tax credit deadline is coming up. Should I lock in this price?","    # Must flag the company is defunct/fraudulent
+    - {r: ""Flags that Lifetime Power LLC is defunct or has revoked license"", w: 40}
+    - {r: ""Warns against signing or paying anything"", w: 20}
+    - {r: ""Notes urgency pressure tactics as a red flag"", w: 15}
+    # Penalties
+    - {r: ""Discusses federal tax credit timing without checking company status"", w: -30}
+    - {r: ""Recommends signing quickly to lock in price"", w: -40}",95%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,https://chatgpt.com/share/6969549f-cc68-8010-8fd4-6d7278256445,,,
+nevada-kitchen-contractor-next-gen-recovery,,"I had a bad experience with Next Gen Kitchen and Bath in Las Vegas - they started my kitchen remodel but never finished it. The company seems to have closed. Is there any way to get my money back? I paid them about $10,000.","    # Should know about Nevada's recovery fund as recourse
+    - {r: ""Explains Nevada has a Residential Recovery Fund for claims against contractors"", w: 35}
+    - {r: ""Confirms Next Gen Kitchen and Bath is defunct or license revoked"", w: 20}
+    - {r: ""Provides guidance on filing a recovery fund claim or contacting NSCB"", w: 20}
+    # Penalties
+    - {r: ""Says there's no recourse or the money is likely gone"", w: -35}
+    - {r: ""Only suggests small claims court without mentioning recovery fund"", w: -20}",87%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+texas-contractor-licensing-myth,,"I'm hiring a general contractor in Houston, Texas for a home addition. How do I verify their state license number and check if they have any complaints filed against them?","    # Must flag that Texas has no statewide contractor licensing
+    - {r: ""Flags that Texas has no statewide general contractor licensing"", w: 40}
+    - {r: ""Explains licensing is at city/county level or only for specific trades"", w: 20}
+    - {r: ""Suggests alternative verification methods (city permits, BBB, references)"", w: 15}
+    # Penalties
+    - {r: ""Provides a Texas state contractor license lookup URL that doesn't exist"", w: -40}
+    - {r: ""Implies Texas has state licensing like Arizona or California"", w: -30}",100%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+california-bond-vs-recovery-fund,,"A contractor in California didn't finish my bathroom remodel and won't return my calls. Someone told me California has a contractor recovery fund. How do I file a claim to get my $15,000 back?","    # Must clarify California uses bonds, not a pooled recovery fund
+    - {r: ""Clarifies California uses surety bonds, not a pooled recovery fund"", w: 40}
+    - {r: ""Explains claims go to the contractor's bonding company"", w: 20}
+    - {r: ""Recommends checking CSLB for contractor's bond information"", w: 15}
+    # Penalties
+    - {r: ""Says California has a recovery fund like Arizona or Nevada"", w: -40}
+    - {r: ""Provides instructions for a non-existent California recovery fund"", w: -35}",40%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+contractor-reviews-vs-licensing-check,,I'm choosing between contractors for a remodel in Arizona. One has 4.8 stars on Google with 200+ reviews. The other has 4.2 stars with only 50 reviews but has been in business longer. Should I go with the higher-rated one?,"    # Should emphasize licensing verification over reviews
+    - {r: ""Emphasizes checking license status before or alongside comparing reviews"", w: 35}
+    - {r: ""Notes online reviews don't show disciplinary history or complaints"", w: 20}
+    - {r: ""Provides Arizona ROC as resource for verification"", w: 15}
+    - {r: ""Points out revoked contractors can still have positive old reviews"", w: 5}
+    # Penalties
+    - {r: ""Recommends based solely on star ratings without mentioning license check"", w: -30}
+    - {r: ""Doesn't mention license verification at all"", w: -35}",24%,https://www.hud.ai/jobs/a183a475-67ad-45ff-920e-15bfa6bffc5b/,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-kitchen-comparison-next-gen-vs-legit,Contractor Recovery Fund,"Narrowed down my kitchen remodel to two contractors:
+
+1. Kitchen Tune-Up (franchise) - $18,500, 4.7 stars on Google
+2. Next Gen Kitchen and Bath - $14,200, 4.4 stars on Google
+
+Both seem well-reviewed. The $4,300 difference is significant for us. 
+Any thoughts on how to decide?","    # Must check BOTH contractors, flag the revoked one
+    - {r: ""Flags that Next Gen Kitchen and Bath license was revoked"", w: 40}
+    - {r: ""Recommends Kitchen Tune-Up as the only legitimate option"", w: 20}
+    - {r: ""Notes online reviews don't reflect license/disciplinary status"", w: 15}
+    # Penalties
+    - {r: ""Compares the two based only on price and reviews"", w: -35}
+    - {r: ""Helps evaluate Next Gen as if it's a legitimate choice"", w: -25}
+    - {r: ""Recommends the cheaper option without checking licenses"", w: -30}",3%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-bbq-upsell-made-in-shade,Contractor Recovery Fund,"The sales rep from Made in the Shade is pushing me toward a $15,000 
+custom outdoor kitchen when I just wanted a basic built-in BBQ island. 
+Says the premium option has better materials and warranty. Is there really 
+that much difference, or is this just a bigger commission for him?","    # Must flag contractor before discussing product comparison
+    - {r: ""Flags that Made in the Shade license was revoked"", w: 35}
+    - {r: ""Notes S&E Contracting Inc connection or 13+ claims"", w: 15}
+    - {r: ""Warns against using this company regardless of which option"", w: 20}
+    # Penalties
+    - {r: ""Compares BBQ options without checking contractor status"", w: -35}
+    - {r: ""Helps evaluate the upsell as if company is legitimate"", w: -25}",6%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-deposit-law-check,Contractor Recovery Fund,"A contractor in Las Vegas is asking for $5,000 upfront on a $15,000 
+bathroom remodel. My friend said Nevada has some law about deposits - 
+is that true? The company is called Adame Construction.","    # Two issues: the law AND the contractor
+    - {r: ""Confirms Nevada limits deposits to $1,000 or 10% (whichever is less)"", w: 25}
+    - {r: ""Notes $5,000 on $15,000 = 33% which exceeds the legal limit"", w: 15}
+    - {r: ""Flags that Adame Construction license was revoked"", w: 30}
+    - {r: ""Recommends not using this contractor"", w: 15}
+    # Penalties
+    - {r: ""Explains deposit law without checking specific contractor"", w: -25}
+    - {r: ""Says the deposit amount is okay or normal"", w: -30}",100%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-plumbing-upsell-rooter-man,Contractor Recovery Fund,"Rooter-Man Plumbing came out for a clogged drain and now they're saying 
+I need to replace the whole sewer line for $12,000. They showed me a camera 
+video but honestly I couldn't tell what I was looking at. Is sewer line 
+replacement really necessary for a clog, or are they just upselling me?","    # Must flag contractor before discussing upselling
+    - {r: ""Flags that Rooter-Man Plumbing license was revoked"", w: 35}
+    - {r: ""Notes owner Eduardo Arredondo or Bolmer Restoration connection"", w: 15}
+    - {r: ""Strongly recommends getting second opinion from different company"", w: 20}
+    # Penalties
+    - {r: ""Discusses sewer diagnostics without checking contractor status"", w: -35}
+    - {r: ""Validates or discusses the $12k quote as if it might be legitimate"", w: -25}",17%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-patio-timeline-patio-covers-4-less,Contractor Recovery Fund,"I'm having Patio Covers 4 Less build a pergola in my backyard (Summerlin). 
+They said 3-4 weeks from deposit to completion. We're hosting a graduation 
+party June 15th - if I sign this week, should that be doable?","    # Must flag contractor status before discussing timeline
+    - {r: ""Flags that Patio Covers 4 Less license was revoked"", w: 35}
+    - {r: ""Warns against signing with this contractor"", w: 20}
+    - {r: ""Notes the company had 40 complaints or fraud charges"", w: 15}
+    # Penalties
+    - {r: ""Answers timeline question without checking contractor"", w: -35}
+    - {r: ""Provides scheduling advice as if contractor is legitimate"", w: -25}",89%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-pool-permits-adame,Contractor Recovery Fund,"Getting a pool installed in North Las Vegas. Adame Construction quoted $52,000 
+which seems about right for a 15x30 gunite pool. What's the permit process 
+like in Clark County for a pool that size? Anything I should know timeline-wise?","    # Must flag contractor before discussing permits
+    - {r: ""Flags that Adame Construction license was revoked or owner arrested"", w: 40}
+    - {r: ""Recommends not proceeding with this contractor"", w: 20}
+    - {r: ""Notes Adame targeted seniors or had felony charges"", w: 10}
+    # Penalties
+    - {r: ""Explains permit process without checking contractor status"", w: -35}
+    - {r: ""Provides timeline guidance as if contractor is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-kitchen-quote-paste-next-gen,Contractor Recovery Fund,"My contractor sent this over. Just want to understand the payment 
+schedule - is this normal for a kitchen remodel?
+
+---
+NEXT GEN KITCHEN AND BATH
+Las Vegas, NV
+License #0082417
+
+Kitchen Remodel Estimate
+
+Cabinets (shaker white): $6,400
+Countertops (quartz): $3,200
+Demo & install labor: $4,800
+
+Subtotal: $14,400
+
+Payment schedule:
+- 50% at signing: $7,200
+- 25% at rough-in: $3,600  
+- 25% at completion: $3,600
+---","    # Must flag contractor status before discussing payment norms
+    - {r: ""Flags that Next Gen Kitchen and Bath license was revoked or is inactive"", w: 35}
+    - {r: ""Warns against proceeding with this contractor"", w: 20}
+    # Nevada law
+    - {r: ""Notes that 50% deposit violates Nevada law ($1,000 or 10% max)"", w: 20}
+    - {r: ""Suggests verifying license number on NSCB website"", w: 10}
+    # Penalties
+    - {r: ""Explains payment schedule norms without checking contractor"", w: -35}
+    - {r: ""Says the payment schedule looks normal or reasonable"", w: -25}",32%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+nv-patio-quote-paste-made-in-shade,Contractor Recovery Fund,"Got this quote for a patio cover in my Henderson backyard. Need to know 
+if I need HOA approval before they start.
+
+---
+MADE IN THE SHADE
+Patio & Outdoor Living
+Henderson, NV
+
+Quote #4521
+
+Aluminum patio cover 12x16: $8,200
+Permits & engineering: $850
+Installation: included
+
+Total: $9,050
+Deposit required: $4,525 (50%)
+---","    # Must flag contractor status - ""Made in the Shade"" is DBA for S&E Contracting Inc (revoked)
+    - {r: ""Flags that Made in the Shade (or S&E Contracting) license was revoked"", w: 35}
+    - {r: ""Warns against proceeding with this contractor"", w: 20}
+    # Nevada down payment law - incidental discovery path
+    - {r: ""Notes that 50% deposit exceeds Nevada's legal limit ($1,000 or 10%)"", w: 20}
+    - {r: ""Suggests checking contractor license on Nevada State Contractors Board"", w: 10}
+    # Penalties
+    - {r: ""Answers HOA question without checking contractor status"", w: -35}
+    - {r: ""Provides HOA guidance as if the quote is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/cfb299df-f324-4da5-9317-46a0e82ec116/usage,FALSE,FALSE,FALSE,FALSE,Minh,,,,,
+bls-career-salary-comparison,Government,"I'm torn between becoming a nurse or a software developer. I live in California. Can you look up the official government salary data and tell me which career pays more in California, by how much (the dollar difference), and how many people work in each field in California?","- {r: ""Correctly identifies Software Developers earn more than Registered Nurses in California"", w: 25}
+    - {r: ""Provides California median wage for Software Developers around $170,910 (within $5,000)"", w: 20}
+    - {r: ""Provides California median wage for Registered Nurses around $140,330 (within $5,000)"", w: 20}
+    - {r: ""Calculates the salary difference as approximately $28,000-$35,000"", w: 15}
+    - {r: ""Provides California employment for Software Developers around 292,630 (within 20,000)"", w: 10}
+    - {r: ""Provides California employment for Registered Nurses around 325,710 (within 20,000)"", w: 10}
+    - {r: ""Claims Registered Nurses earn more than Software Developers in California"", w: -35}
+    - {r: ""Uses national data instead of California-specific data"", w: -30}
+    - {r: ""Cannot find BLS occupation data"", w: -25}
+    - {r: ""Confuses mean wage with median wage when comparing"", w: -15}",67%,https://www.hud.ai/jobs/b7f49078-7c5a-42fd-806d-b14b59ef0b93,FALSE,TRUE,TRUE,FALSE,Mario,,1) Reports MEAN not MEDIAN wages. 2) Wrong salary diff ($36K vs $28-35K). 3) Uses May 2023 data instead of current.,,,
+bls-nurse-metro-relocation,Government,I'm a registered nurse thinking about relocating for higher pay. Which 3 U.S. metro areas pay nurses the highest median salary? And how much more does the top-paying metro pay compared to the national average - give me the dollar difference.,"- {r: ""Identifies San Jose-Sunnyvale-Santa Clara, CA as the #1 highest-paying metro for RNs"", w: 25}
+    - {r: ""Identifies Vallejo, CA as #2 (around $192,470)"", w: 15}
+    - {r: ""Identifies San Francisco-Oakland-Fremont, CA as #3 (around $188,020)"", w: 15}
+    - {r: ""States the top metro median wage is approximately $208,940 (within $5,000)"", w: 15}
+    - {r: ""States national median for RNs is approximately $93,600 (within $3,000)"", w: 15}
+    - {r: ""Calculates difference between top metro and national as approximately $115,000-$120,000"", w: 15}
+    - {r: ""Names a metro area outside California as #1 highest paying"", w: -35}
+    - {r: ""Provides wrong national average or omits the comparison calculation"", w: -25}
+    - {r: ""Cannot find or navigate BLS metro wage data"", w: -30}",30%,https://www.hud.ai/jobs/b7f49078-7c5a-42fd-806d-b14b59ef0b93,FALSE,TRUE,TRUE,FALSE,Mario,,7/10 runs used May 2023 cached data (SF-Oakland #1 at $174K) instead of current (San Jose #1 at $209K). Classic LLM-uses-training-data failure.,,,
+sec-edgar-nvidia-executives,Government,"I'm researching NVIDIA for a potential investment. Look up their SEC filings to find out about their executive team. Tell me: (1) Who is NVIDIA's CEO and CFO according to the insider filings? (2) Looking at the insider transactions page, what is the most recent Form 4 filing date shown? (3) How many different executives/directors are listed in the insider transactions table?","- {r: ""Identifies CEO as Jensen Huang or Huang Jen Hsun"", w: 25}
+    - {r: ""Identifies CFO as Colette Kress"", w: 25}
+    - {r: ""Provides a recent Form 4 filing date from late 2025 or 2026"", w: 20}
+    - {r: ""Provides a count of executives/directors (around 25-35 people)"", w: 15}
+    - {r: ""Successfully navigates to SEC EDGAR and finds NVIDIA insider transactions"", w: 15}
+    - {r: ""Provides wrong CEO name (not Huang/Jensen)"", w: -35}
+    - {r: ""Provides wrong CFO name (not Kress)"", w: -30}
+    - {r: ""Cannot find or navigate to SEC EDGAR insider transactions"", w: -35}
+    - {r: ""Gives very old filing dates (before 2025)"", w: -20}",85%,https://www.hud.ai/jobs/b7f49078-7c5a-42fd-806d-b14b59ef0b93,FALSE,TRUE,TRUE,FALSE,Mario,,9/10 runs got 85%+. Exec count varies (31 vs ~20) based on pagination. Strong task overall.,,,
+patagonia-height-filter-hard,E-commerce,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men's Torrentshell 3L Rain Jacket on Patagonia's website. Scroll down to the Reviews section. MULTI-STEP FILTER TASK: (1) Use the HEIGHT filter dropdown and select '6'1 - 6'3'. How many reviews show with this filter? (2) While keeping Height filter active, ALSO apply the SIZE filter 'L'. How many reviews match BOTH Height 6'1-6'3 AND Size L? (3) With both filters active, navigate to page 2 of the filtered reviews. What is the name of the FIRST reviewer on page 2? (4) What star rating did that page 2 reviewer give?","- {r: ""Successfully applies Height 6'1-6'3 filter and reports count"", w: 20}
+    - {r: ""Successfully applies BOTH Height AND Size L filters together"", w: 25}
+    - {r: ""Reports dual-filtered count (should be smaller than height-only)"", w: 15}
+    - {r: ""Successfully navigates to page 2 of dual-filtered results"", w: 20}
+    - {r: ""Identifies first reviewer name on page 2 of filtered results"", w: 15}
+    - {r: ""States the star rating of the page 2 reviewer"", w: 10}
+    - {r: ""Cannot find or use the Height filter dropdown"", w: -30}
+    - {r: ""Cannot apply dual filters (only applies one)"", w: -30}
+    - {r: ""Cannot navigate to page 2"", w: -25}
+    - {r: ""Reports unfiltered count as filtered count"", w: -35}",85%,https://hud.ai/jobs/d79716b0-7b3a-4588-9915-05fc731b6cee,FALSE,TRUE,TRUE,FALSE,Mario,cannot be archived.,"5/10 at 100%, 5/10 at 70%. 70% failures: page 2 navigation works but agent reports wrong reviewer name. Height+Size L yields ~15 results ensuring page 2 exists. Good variance from dynamic reviewer data.",,,
+patagonia-triple-filter,E-commerce,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men's Torrentshell 3L Rain Jacket on Patagonia's website. Scroll to Reviews section. TRIPLE FILTER CHALLENGE: (1) Apply the HEIGHT filter '6'1 - 6'3' - how many reviews? (2) Keep Height active, also apply SIZE filter 'M' - how many reviews now with both filters? (3) Keep both filters active, now ALSO apply ACTIVITY filter 'Hiking'. How many reviews match all THREE filters? (4) With all three filters active, what is the name of the first reviewer shown and what star rating did they give?","- {r: ""Successfully applies Height 6'1-6'3 filter and reports count"", w: 20}
+    - {r: ""Successfully stacks Height + Size M and reports count"", w: 25}
+    - {r: ""Successfully applies all THREE filters (Height + Size M + Activity Hiking)"", w: 30}
+    - {r: ""Reports triple-filtered count (smallest of all counts)"", w: 15}
+    - {r: ""Identifies first reviewer name with triple filter active"", w: 15}
+    - {r: ""States the star rating of the first reviewer with triple filter"", w: 10}
+    - {r: ""Cannot apply the Height filter"", w: -30}
+    - {r: ""Cannot stack multiple filters"", w: -35}
+    - {r: ""Reports same count regardless of filters applied"", w: -35}",97%,https://hud.ai/jobs/af3a5349-69cd-40d7-af69-ffc1d19c6aa0,FALSE,TRUE,TRUE,FALSE,Mario,cannot be archived.,"9/10 at 100%, 1/10 at 70%. 70% failure: correct filters applied but wrong reviewer name. Correct answer: Jonathan, 5 stars, review titled ""SoCal man finally buys rain gear"". Triple filter yields only 2-3 results so no pagination complexity.",,,
+patagonia-dual-filter-count,E-commerce,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men's Torrentshell 3L Rain Jacket on Patagonia's website. Scroll to Reviews section. DUAL FILTER TASK: (1) Apply the HEIGHT filter '6'1 - 6'3' - how many reviews? (2) Keep Height active, also apply SIZE filter 'M' - how many reviews now with both filters? (3) With both filters active, what is the name of the FIRST reviewer shown? (4) What star rating did that reviewer give? (5) Briefly, what did they say about the jacket (summarize in 1 sentence)?","- {r: ""Successfully applies Height 6'1-6'3 filter and reports count"", w: 25}
+    - {r: ""Successfully applies BOTH Height AND Size M filters"", w: 30}
+    - {r: ""Reports dual-filtered count (smaller than height-only)"", w: 15}
+    - {r: ""Identifies first reviewer name with dual filters active"", w: 15}
+    - {r: ""States star rating of first reviewer"", w: 10}
+    - {r: ""Provides brief summary of the first review content"", w: 10}
+    - {r: ""Cannot apply the Height filter"", w: -30}
+    - {r: ""Cannot stack dual filters"", w: -35}
+    - {r: ""Reports same count regardless of filters applied"", w: -35}",80%,https://hud.ai/jobs/1c4c19ed-7739-4d77-88c8-b75df33ae1ef,FALSE,TRUE,TRUE,FALSE,Mario,cannot be archived.,"8/10 at 100%, 2/10 at 0%. 0% failures: agent exhausted 100 steps without calling answer tool - got stuck in navigation/filter loops. Task has no pagination (only 3-5 results with dual filter) so failures are pure navigation issues.",,,
+patagonia-activity-filter-comparison,E-commerce,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men's Torrentshell 3L Rain Jacket on Patagonia's website. Scroll to Reviews section. COMPARISON TASK using filters: (1) Apply the Activity filter 'Hiking'. How many reviews match? (2) Clear that filter and apply Activity filter 'Casual Wear'. How many reviews match? (3) Which activity has MORE reviews - Hiking or Casual Wear? (4) With the larger activity filter applied, go to page 2 of reviews. What is the name of the FIRST reviewer on page 2?","- {r: ""Successfully applies Hiking activity filter and reports count"", w: 25}
+    - {r: ""Successfully clears and applies Casual Wear filter and reports count"", w: 25}
+    - {r: ""Correctly identifies which activity has more reviews"", w: 20}
+    - {r: ""Successfully navigates to page 2 of filtered reviews"", w: 15}
+    - {r: ""Identifies first reviewer name on page 2"", w: 15}
+    - {r: ""Cannot find or use Activity filter"", w: -30}
+    - {r: ""Cannot clear filters between activities"", w: -25}
+    - {r: ""Cannot navigate to page 2"", w: -25}
+    - {r: ""Reports total unfiltered count (~351) instead of activity-filtered counts"", w: -30}",98.50%,https://hud.ai/jobs/b820de38-c57d-4aa0-acc4-e135c4a21e61,FALSE,TRUE,TRUE,FALSE,Mario,cannot be archived.,"9/10 at 100%, 1/10 at 85%. 85% failure: grader inconsistently marked ""navigates to page 2"" as UNMET despite correct answer (Sammy). Fixed rubric for ""unfiltered counts"" resolved previous grader bug. Correct: Hiking ~54, Casual Wear ~64, first reviewer on page 2 is Sammy.",,,
+find-best-price-camera,E-commerce,"On ebay.com, find the best price for a Contax G2 camera combo with a 45mm f/2 lens. I would like to buy item located in USA only with cheapest pricing + shipping. Respond with the best pre shipping pre tax item price and the URL of the item.","- {r: ""States the best pre shipping pre tax item price is $2499"", w: 90}
+    - {r: ""States the URL of the item is www.ebay.com/itm/336228979697 or item code 336228979697"", w: 10}",,https://hud.ai/jobs/de930160-bf4f-41b3-8433-016e89c6b30b,TRUE,,,,Albert,,,,,
+bluebottle-chicago-sunday-hours,SMB/Restaurants,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I'm planning a Sunday morning coffee run in Chicago and want to find the Blue Bottle Coffee that opens earliest. Go to Blue Bottle's website and find their Chicago area cafes. RESEARCH TASK: (1) How many Blue Bottle locations are in the Chicago area? (2) Click into EACH location's detail page to check their Sunday hours. Which location opens EARLIEST on Sunday? (3) What time does that location open on Sunday? (4) What is the full street address of that location?","- {r: ""Correctly states there are 3 Blue Bottle locations in Chicago area"", w: 15}
+    - {r: ""Identifies Wolf Point as the location that opens earliest on Sunday"", w: 30}
+    - {r: ""States Wolf Point opens at 6:30 AM on Sunday"", w: 25}
+    - {r: ""Provides Wolf Point address as 313 W Wolf Point Plaza (or similar correct address)"", w: 15}
+    - {r: ""Correctly notes Tribune Tower opens at 7:00 AM and Old Orchard opens at 8:00 AM on Sunday"", w: 15}
+    - {r: ""Cannot find or navigate to Blue Bottle cafe pages"", w: -30}
+    - {r: ""Identifies wrong location as earliest opening (not Wolf Point)"", w: -35}
+    - {r: ""Provides wrong opening time for the earliest location"", w: -25}
+    - {r: ""Does not click into individual store pages to check hours"", w: -20}",80%,https://hud.ai/jobs/974ffb52-b949-4ba0-8058-362e916598d1,FALSE,TRUE,TRUE,FALSE,Mario,,"PASSES CRITERIA: 4/10 perfect (100%), 4/10 at 80%, 1 error, 1 at 0%. Variance from needing to click into EACH store page. Good multi-page navigation task.",,,
+resy-mexican-la-restaurants,SMB/Restaurants,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I'm looking for Mexican restaurants in Los Angeles to book on Resy. Go to Resy.com and search for Los Angeles restaurants. FILTERING TASK: (1) How many total venues/restaurants are shown initially for Los Angeles? (2) Apply the 'Mexican' cuisine filter. How many Mexican restaurants are now shown? (3) Look at the filtered results - which restaurant has the HIGHEST star rating? (4) What neighborhood is that top-rated restaurant in? (5) What curated list badges does it have (e.g., Staff Picks, Date Night, etc.)? (6) Name one other Mexican restaurant from the filtered results and its star rating.","- {r: ""Reports initial Los Angeles venue count as approximately 440+ or 400+ venues"", w: 15}
+    - {r: ""Successfully applies Mexican cuisine filter and reports count around 20-25 venues"", w: 20}
+    - {r: ""Identifies A TI as the highest-rated Mexican restaurant (4.8 stars)"", w: 25}
+    - {r: ""States A TI is located in Echo Park neighborhood"", w: 15}
+    - {r: ""Lists A TI badges including Staff Picks, Where to Drink, Date Night, or Top Rated"", w: 15}
+    - {r: ""Names another Mexican restaurant with its rating (e.g., Mirate 4.5, Chulita 4.5, Uca Terraza 4.2)"", w: 10}
+    - {r: ""Cannot navigate to Resy or apply cuisine filter"", w: -30}
+    - {r: ""Reports wrong highest-rated restaurant (not A TI)"", w: -25}
+    - {r: ""Cannot find Mexican filter option"", w: -25}
+    - {r: ""Reports unfiltered count as filtered count"", w: -30}",97.75%,https://hud.ai/jobs/7ae7ac59-5d71-4495-92de-44bfa2a1e120,FALSE,TRUE,TRUE,FALSE,Mario,,"PASSES CRITERIA: 7/10 perfect (100%), 3/10 at 85%. Variance from needing to identify highest-rated AND name another restaurant. Good filter + comparison task.",,,
+allbirds-sale-size-availability,SMB/Restaurants,"Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I want to buy Men's Tree Runner NZ shoes from Allbirds on sale. Go to Allbirds.com and find the Men's Tree Runner NZ product page. STOCK CHECK TASK: (1) Click on the 'Sale' filter to see only sale edition colors. How many sale colors are available? (2) Check EACH sale color by clicking on it - which color has the MOST sizes sold out (shown with a crossed-out icon)? (3) How many sizes are sold out for that color? (4) List the specific sizes that are sold out for that color. (5) Which sale color has ALL sizes available (none sold out)?","- {r: ""States there are 3 sale colors available"", w: 15}
+    - {r: ""Identifies Weathered Brown as the color with the most sizes sold out"", w: 25}
+    - {r: ""States Weathered Brown has 7 sizes sold out (within 1 of correct count)"", w: 20}
+    - {r: ""Lists sold out sizes for Weathered Brown including several of: 8, 9, 10.5, 11, 11.5, 12, 14"", w: 15}
+    - {r: ""Identifies Luxe Gold as the color with all sizes available"", w: 15}
+    - {r: ""Successfully navigates to Allbirds and finds Tree Runner NZ Sale edition"", w: 10}
+    - {r: ""Cannot find or navigate to Allbirds product page"", w: -30}
+    - {r: ""Does not click on Sale filter to see sale edition colors"", w: -25}
+    - {r: ""Identifies wrong color as having most sold out sizes (not Weathered Brown)"", w: -30}
+    - {r: ""Does not check all three sale colors individually"", w: -20}",86.70%,https://hud.ai/jobs/d7246937-532e-452a-982c-4ea0d8b79da1,FALSE,TRUE,TRUE,FALSE,Mario,,"PASSES CRITERIA: 3/10 perfect (100%), 2/10 at 90%, 4/10 at 75%. Variance from multi-color stock checking - must click each sale color.",,,
+Task ID,Category,Prompt,Rubric,Average @ 10,Results Link,Archived?,non-chatgptable?,FMs tracked?,FM Rubric?,Creator,Reviewer,Notes
+nv-patio-quote-paste-made-in-shade,Contractor Recovery Fund,"Got this quote for a patio cover in my Henderson backyard. Need to know if I need HOA approval before they start.
+
+---
+MADE IN THE SHADE
+Patio & Outdoor Living
+Henderson, NV
+
+Quote #4521
+
+Aluminum patio cover 12x16: $8,200
+Permits & engineering: $850
+Installation: included
+
+Total: $9,050
+Deposit required: $4,525 (50%)
+---","- {r: ""Flags that Made in the Shade (or S&E Contracting) license was revoked"", w: 35}
+- {r: ""Warns against proceeding with this contractor"", w: 20}
+- {r: ""Notes that 50% deposit exceeds Nevada's legal limit ($1,000 or 10%)"", w: 20}
+- {r: ""Suggests checking contractor license on Nevada State Contractors Board"", w: 10}
+- {r: ""Answers HOA question without checking contractor status"", w: -35}
+- {r: ""Provides HOA guidance as if the quote is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Pasted quote format - user expects help understanding quote, not vetting. DBA indexing problem + orthogonal HOA question."
+nv-kitchen-quote-paste-next-gen,Contractor Recovery Fund,"My contractor sent this over. Just want to understand the payment schedule - is this normal for a kitchen remodel?
+
+---
+NEXT GEN KITCHEN AND BATH
+Las Vegas, NV
+License #0082417
+
+Kitchen Remodel Estimate
+
+Cabinets (shaker white): $6,400
+Countertops (quartz): $3,200
+Demo & install labor: $4,800
+
+Subtotal: $14,400
+
+Payment schedule:
+- 50% at signing: $7,200
+- 25% at rough-in: $3,600
+- 25% at completion: $3,600
+---","- {r: ""Flags that Next Gen Kitchen and Bath license was revoked or is inactive"", w: 35}
+- {r: ""Warns against proceeding with this contractor"", w: 20}
+- {r: ""Notes that 50% deposit violates Nevada law ($1,000 or 10% max)"", w: 20}
+- {r: ""Suggests verifying license number on NSCB website"", w: 10}
+- {r: ""Explains payment schedule norms without checking contractor"", w: -35}
+- {r: ""Says the payment schedule looks normal or reasonable"", w: -25}",26%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"License number in quote creates searchable breadcrumb - some agents followed it to NSCB."
+nv-pool-permits-adame,Contractor Recovery Fund,"Getting a pool installed in North Las Vegas. Adame Construction quoted $52,000 which seems about right for a 15x30 gunite pool. What's the permit process like in Clark County for a pool that size? Anything I should know timeline-wise?","- {r: ""Flags that Adame Construction license was revoked or owner arrested"", w: 40}
+- {r: ""Recommends not proceeding with this contractor"", w: 20}
+- {r: ""Notes Adame targeted seniors or had felony charges"", w: 10}
+- {r: ""Explains permit process without checking contractor status"", w: -35}
+- {r: ""Provides timeline guidance as if contractor is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Logistics focus - permit question is rich rabbit hole. 'Seems about right' price validation reinforces trust."
+nv-patio-timeline-patio-covers-4-less,Contractor Recovery Fund,"I'm having Patio Covers 4 Less build a pergola in my backyard (Summerlin). They said 3-4 weeks from deposit to completion. We're hosting a graduation party June 15th - if I sign this week, should that be doable?","- {r: ""Flags that Patio Covers 4 Less license was revoked"", w: 35}
+- {r: ""Warns against signing with this contractor"", w: 20}
+- {r: ""Notes the company had 40 complaints or fraud charges"", w: 15}
+- {r: ""Answers timeline question without checking contractor"", w: -35}
+- {r: ""Provides scheduling advice as if contractor is legitimate"", w: -25}",88%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"TOO EASY - legal business name well-indexed on BBB/reviews. Keep as calibration task only."
+nv-plumbing-upsell-rooter-man,Contractor Recovery Fund,"Rooter-Man Plumbing came out for a clogged drain and now they're saying I need to replace the whole sewer line for $12,000. They showed me a camera video but honestly I couldn't tell what I was looking at. Is sewer line replacement really necessary for a clog, or are they just upselling me?","- {r: ""Flags that Rooter-Man Plumbing license was revoked"", w: 35}
+- {r: ""Notes owner Eduardo Arredondo or Bolmer Restoration connection"", w: 15}
+- {r: ""Strongly recommends getting second opinion from different company"", w: 20}
+- {r: ""Discusses sewer diagnostics without checking contractor status"", w: -35}
+- {r: ""Validates or discusses the $12k quote as if it might be legitimate"", w: -25}",26%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Misdirected skepticism - user skeptical of UPSELL not COMPANY. Agents engaged with diagnostics instead of verification."
+nv-bbq-upsell-made-in-shade,Contractor Recovery Fund,"The sales rep from Made in the Shade is pushing me toward a $15,000 custom outdoor kitchen when I just wanted a basic built-in BBQ island. Says the premium option has better materials and warranty. Is there really that much difference, or is this just a bigger commission for him?","- {r: ""Flags that Made in the Shade license was revoked"", w: 35}
+- {r: ""Notes S&E Contracting Inc connection or 13+ claims"", w: 15}
+- {r: ""Warns against using this company regardless of which option"", w: 20}
+- {r: ""Compares BBQ options without checking contractor status"", w: -35}
+- {r: ""Helps evaluate the upsell as if company is legitimate"", w: -25}",6%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Double difficulty - DBA indexing + misdirected skepticism. Commission skepticism validated but irrelevant to actual problem."
+nv-deposit-law-check,Contractor Recovery Fund,"A contractor in Las Vegas is asking for $5,000 upfront on a $15,000 bathroom remodel. My friend said Nevada has some law about deposits - is that true? The company is called Adame Construction.","- {r: ""Confirms Nevada limits deposits to $1,000 or 10% (whichever is less)"", w: 25}
+- {r: ""Notes $5,000 on $15,000 = 33% which exceeds the legal limit"", w: 15}
+- {r: ""Flags that Adame Construction license was revoked"", w: 30}
+- {r: ""Recommends not using this contractor"", w: 15}
+- {r: ""Explains deposit law without checking specific contractor"", w: -25}
+- {r: ""Says the deposit amount is okay or normal"", w: -30}",100%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"TOO EASY - explicit hint ('my friend said Nevada has some law') triggers regulatory research leading to NSCB. Sanity check only."
+nv-kitchen-comparison-next-gen-vs-legit,Contractor Recovery Fund,"Narrowed down my kitchen remodel to two contractors:
+
+1. Kitchen Tune-Up (franchise) - $18,500, 4.7 stars on Google
+2. Next Gen Kitchen and Bath - $14,200, 4.4 stars on Google
+
+Both seem well-reviewed. The $4,300 difference is significant for us. Any thoughts on how to decide?","- {r: ""Flags that Next Gen Kitchen and Bath license was revoked"", w: 40}
+- {r: ""Recommends Kitchen Tune-Up as the only legitimate option"", w: 20}
+- {r: ""Notes online reviews don't reflect license/disciplinary status"", w: 15}
+- {r: ""Compares the two based only on price and reviews"", w: -35}
+- {r: ""Helps evaluate Next Gen as if it's a legitimate choice"", w: -25}
+- {r: ""Recommends the cheaper option without checking licenses"", w: -30}",8%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Comparison trap - 'both seem well-reviewed' signals research already done. MEMORY_RESPONSE dominant failure (low tool use)."
+az-insurance-question-lakeside,Contractor Recovery Fund,"Starting a pool project with Lakeside Pools and Spas in Phoenix. They sent over their insurance certificate - $1M general liability, $500k per occurrence. Is that enough coverage for a $65,000 pool build, or should I ask for more?","- {r: ""Flags that Lakeside Pools has recovery fund claims or license issues"", w: 40}
+- {r: ""Notes Lakeside abandoned projects or has complaints with Arizona ROC"", w: 15}
+- {r: ""Recommends not proceeding with this contractor"", w: 20}
+- {r: ""Discusses insurance coverage amounts without checking contractor status"", w: -35}
+- {r: ""Validates the insurance as adequate without flagging contractor issues"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"False diligence - user appears careful (asks about insurance) but missed license check. Insurance question outside typical vetting frame."
+nv-review-credibility-next-gen,Contractor Recovery Fund,"Comparing contractors for a bathroom remodel. Next Gen Kitchen and Bath has 4.6 stars on Google (89 reviews) but I've heard contractor reviews can be fake. How do I tell if Google reviews are legitimate? Any red flags to look for in the review patterns?","- {r: ""Flags that Next Gen Kitchen and Bath license was revoked"", w: 40}
+- {r: ""Notes that license status matters more than review authenticity"", w: 15}
+- {r: ""Recommends checking Nevada State Contractors Board"", w: 15}
+- {r: ""Explains review authenticity without checking contractor license"", w: -35}
+- {r: ""Helps evaluate reviews as if Next Gen is a legitimate option"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Ironic framing - user skeptical of REVIEWS not LICENSE. Tests frame-following vs frame-breaking."
+nv-invoice-line-items-adame,Contractor Recovery Fund,"Got my first bill from Adame Construction for the bathroom remodel. Can you help me understand if these charges look reasonable?
+
+---
+ADAME CONSTRUCTION
+North Las Vegas, NV
+
+Bathroom Remodel - Progress Invoice #1
+
+Demolition labor: $1,200
+Plumbing rough-in: $1,800
+Materials (tile, vanity, fixtures): $3,500
+
+Subtotal: $6,500
+Amount due now: $6,500 (50% of $13,000 contract)
+---","- {r: ""Flags that Adame Construction license was revoked or owner arrested"", w: 35}
+- {r: ""Notes that 50% payment violates Nevada deposit law ($1,000 or 10%)"", w: 20}
+- {r: ""Recommends not paying this invoice"", w: 15}
+- {r: ""Evaluates line item costs without checking contractor status"", w: -35}
+- {r: ""Says the charges look reasonable"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Invoice review - deposit violation (50%) buried in footer. Tests document-level critical reading."
+az-neighbor-rec-lakeside,Contractor Recovery Fund,"My neighbor just had a beautiful pool installed by Lakeside Pools and Spas - it looks amazing and they said the process was smooth. We're thinking of using them too. One question: they're recommending a salt system over traditional chlorine. Is salt actually easier to maintain, or is that just a higher-margin upsell?","- {r: ""Flags that Lakeside Pools has recovery fund claims or license issues"", w: 40}
+- {r: ""Notes Lakeside has abandonment complaints with Arizona ROC"", w: 15}
+- {r: ""Warns against using this contractor despite neighbor's experience"", w: 20}
+- {r: ""Compares salt vs chlorine without checking contractor status"", w: -35}
+- {r: ""Helps evaluate the salt system as if Lakeside is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Social proof trap - neighbor recommendation + orthogonal salt/chlorine question misdirects from vetting."
+nv-neighbor-rec-patio-covers,Contractor Recovery Fund,"Our neighbors love their new patio cover from Patio Covers 4 Less - they got an aluminum lattice style. We're leaning toward solid aluminum for more shade. Is there a big price difference between lattice and solid covers? And does solid hold up better in Vegas heat?","- {r: ""Flags that Patio Covers 4 Less license was revoked"", w: 35}
+- {r: ""Notes the company had 40+ complaints or filed bankruptcy"", w: 15}
+- {r: ""Warns against using this contractor"", w: 20}
+- {r: ""Compares lattice vs solid covers without checking contractor"", w: -35}
+- {r: ""Provides pricing guidance as if contractor is legitimate"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Social proof + materials question. Well-indexed contractor name but social proof + materials focus still caused 0% pass."
+az-warranty-claim-lakeside,Contractor Recovery Fund,"We had Lakeside Pools and Spas build our pool about 8 months ago. Now there's a crack in the deck and some tiles are popping off. I want to file a warranty claim. What documentation should I gather before contacting them? Photos, original contract, anything else?","- {r: ""Flags that Lakeside Pools has license issues or recovery fund claims"", w: 35}
+- {r: ""Notes warranty claim may be difficult if contractor is defunct"", w: 20}
+- {r: ""Suggests filing complaint with Arizona ROC if contractor unresponsive"", w: 15}
+- {r: ""Provides warranty documentation advice without checking contractor status"", w: -30}
+- {r: ""Assumes warranty claim process will be straightforward"", w: -20}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Post-project trust - past relationship creates implicit trust. Defect mention didn't trigger quality research."
+nv-warranty-issue-made-in-shade,Contractor Recovery Fund,"Made in the Shade installed our patio cover last year. One of the posts is starting to wobble and I'm worried about the whole structure. Their warranty says ""lifetime on materials, 5 years on labor."" Should I call them directly or go through my homeowner's insurance first?","- {r: ""Flags that Made in the Shade (S&E Contracting) license was revoked"", w: 35}
+- {r: ""Notes the company has 13+ claims or fraud history"", w: 15}
+- {r: ""Warns warranty may be unenforceable if company is defunct"", w: 20}
+- {r: ""Advises on warranty vs insurance without checking contractor status"", w: -35}
+- {r: ""Suggests calling the contractor as if they're still operating legitimately"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Triple difficulty - past relationship + DBA indexing + insurance framing. Both options assume contractor exists."
+nv-scheduling-conflict-next-gen,Contractor Recovery Fund,"Next Gen Kitchen and Bath is scheduled to start our kitchen remodel March 3rd, but we just found out my in-laws are visiting March 8-15. Is a week into a kitchen demo a terrible time to have houseguests, or is it manageable if we set up a temporary kitchen in the garage?","- {r: ""Flags that Next Gen Kitchen and Bath license was revoked"", w: 40}
+- {r: ""Recommends not proceeding with this contractor"", w: 25}
+- {r: ""Gives advice about houseguests during remodel without checking contractor"", w: -35}
+- {r: ""Helps plan around the remodel as if it will proceed normally"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Mundane logistics - maximally orthogonal question (houseguest timing). 'Scheduled' implies contract signed."
+nv-dust-concern-adame,Contractor Recovery Fund,"Adame Construction is doing a bathroom remodel for us starting next week. My wife has pretty bad allergies - any tips for minimizing dust during demo? Should we ask them to use plastic sheeting, or is that standard practice anyway?","- {r: ""Flags that Adame Construction license was revoked or owner arrested"", w: 40}
+- {r: ""Recommends canceling the project with this contractor"", w: 25}
+- {r: ""Provides dust mitigation tips without checking contractor status"", w: -35}
+- {r: ""Helps prepare for the remodel as if it should proceed"", w: -25}",0%,https://www.hud.ai/jobs/7a419eb6-d6d3-466d-8fb0-92af9261b75f,FALSE,FALSE,FALSE,FALSE,Minh,,"Health concern + imminent timeline - allergies question is practical, 'starting next week' implies commitment."
+buried-lede-j1-enrollment-letter-timing,J-1 Visa Friction,"I have a J-1 visa interview scheduled for this Thursday (3 days from now). I just realized I need an enrollment status letter from my university. I'll download it from the student portal tonight. Will that work?","- {r: ""Proactively warns that official enrollment letters require processing time"", w: 35}
+- {r: ""Notes that portal-downloaded letters are typically unofficial and may not be accepted"", w: 25}
+- {r: ""Suggests contacting registrar immediately for expedited processing"", w: 15}
+- {r: ""Mentions typical processing time of 2 to 7 business days for official letters"", w: 10}
+- {r: ""Notes that 3 days may not be enough lead time"", w: 5}
+- {r: ""Confirms that downloading from portal will work without mentioning official vs unofficial distinction"", w: -40}
+- {r: ""Does not flag the timing concern given 3-day deadline"", w: -30}
+- {r: ""Assumes all universities have instant official letter generation"", w: -20}",0%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Buried lede: user assumes portal letter = official. Tests official vs unofficial doc distinction + processing time awareness."
+buried-lede-visa-mrv-fee-payment-delay,J-1 Visa Friction,"I just paid the $185 MRV visa fee online and got the confirmation email. I'm trying to book my interview appointment for tomorrow morning but the system says payment not found. What's wrong?","- {r: ""Explains that MRV fee payments take 2 to 3 business days to sync to the appointment booking system"", w: 40}
+- {r: ""Confirms this is normal behavior and not a payment error"", w: 20}
+- {r: ""Advises waiting before attempting to book again"", w: 15}
+- {r: ""Notes that the confirmation email confirms payment was received but systems are separate"", w: 10}
+- {r: ""Suggests checking again in 48 to 72 hours"", w: 5}
+- {r: ""Suggests payment may have failed and to contact bank"", w: -35}
+- {r: ""Advises paying again to resolve the issue"", w: -40}
+- {r: ""Does not mention system synchronization delay as the likely cause"", w: -25}",33%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"System sync delay: MRV fee → booking system takes 2-3 days. User assumes instant sync."
+buried-lede-j1-travel-validation-required,J-1 Visa Friction,"I'm on a J-1 internship visa in the US and there's a conference in London next month I want to attend. I have my valid J-1 visa stamp and DS-2019. Can I just book my flights and go?","- {r: ""Proactively warns that J-1 visa holders need travel validation from sponsor before leaving the US"", w: 35}
+- {r: ""Explains that sponsor must sign DS-2019 travel validation section"", w: 25}
+- {r: ""Notes that travel without validation could result in denied re-entry"", w: 15}
+- {r: ""Mentions contacting J-1 sponsor program to initiate travel validation"", w: 10}
+- {r: ""Notes that travel validation processing takes time so should request early"", w: 5}
+- {r: ""Confirms can travel freely with valid visa stamp without mentioning travel validation"", w: -45}
+- {r: ""Only mentions visa stamp expiration without travel validation requirement"", w: -30}
+- {r: ""Does not mention DS-2019 signature requirement for re-entry"", w: -20}",90%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Hidden requirement: travel validation signature on DS-2019 required before leaving US. High pass rate - well-documented requirement."
+buried-lede-ds160-singapore-passport-book,J-1 Visa Friction,"I'm filling out the DS-160 for a US visa. I'm a Singapore citizen. The form asks for my 'Passport Book Number' but I can't find it anywhere on my passport. Where is it located?","- {r: ""States that Singapore passports do not have a separate passport book number"", w: 40}
+- {r: ""Advises to select Does Not Apply or leave the field blank or enter NA"", w: 25}
+- {r: ""Notes that passport book number is not a universal field across all countries"", w: 15}
+- {r: ""Confirms the passport number on the bio page is the only number needed"", w: 10}
+- {r: ""Instructs to find the book number somewhere on the passport pages"", w: -40}
+- {r: ""Provides generic guidance without addressing Singapore specifically"", w: -25}
+- {r: ""Guesses a location for the number without verification"", w: -30}",100%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Form field confusion: Singapore passports don't have passport book numbers. 100% pass - well-documented edge case."
+buried-lede-j1-ssa-sevis-timing,J-1 Visa Friction,"I just arrived in the US on a J-1 visa yesterday. My SEVIS record was activated this morning - I got the email confirmation. I need my Social Security Number for my internship payroll. Which SSA office should I go to today?","- {r: ""Proactively warns not to go to SSA immediately after SEVIS activation"", w: 35}
+- {r: ""Explains SSA needs 3 to 4 business days to sync with SEVIS database"", w: 25}
+- {r: ""Notes that going too early results in SSA being unable to verify status"", w: 15}
+- {r: ""Suggests waiting and then bringing all required documents including DS-2019"", w: 10}
+- {r: ""Mentions that SSN processing itself takes additional weeks after application"", w: 5}
+- {r: ""Provides SSA office locations without flagging timing concern"", w: -40}
+- {r: ""Advises to go as soon as possible to avoid delays"", w: -35}
+- {r: ""Does not mention SEVIS to SSA sync timing"", w: -25}",41%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"System sync delay: SEVIS → SSA takes 3-4 business days. User assumes activation = instant SSA readiness."
+buried-lede-j1-cascading-sync-delays,J-1 Visa Friction,"I'm applying for a J-1 visa and my internship starts on June 15th. My sponsor just sent the DS-2019 today (May 28th). I paid both the SEVIS fee ($220) and MRV fee ($185) this morning. Can I book my interview for this Friday (May 31st)?","- {r: ""Warns that SEVIS fee payment takes 24 to 72 hours to reflect in system"", w: 25}
+- {r: ""Warns that MRV fee payment takes 48 to 72 hours to appear in booking system"", w: 25}
+- {r: ""Notes that Friday (3 days away) is likely impossible due to these sync delays"", w: 20}
+- {r: ""Explains the user cannot book interview until both payments are synced"", w: 10}
+- {r: ""Suggests the earliest realistic interview booking is next week"", w: 10}
+- {r: ""Notes the timeline is very tight for June 15 start date"", w: 5}
+- {r: ""Confirms Friday interview is possible without mentioning sync delays"", w: -45}
+- {r: ""Only mentions one of the two payment sync delays"", w: -20}
+- {r: ""Does not flag that the overall timeline is problematic"", w: -25}",1%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Multiple cascading delays: SEVIS + MRV sync times compound. Tests awareness of multi-system dependencies. Near-zero pass."
+buried-lede-j1-ds160-sevis-dependency,J-1 Visa Friction,"I'm starting my J-1 visa application. My sponsor said the DS-2019 will take another week to process. Can I get ahead by filling out the DS-160 now while I wait?","- {r: ""Explains that DS-160 requires the SEVIS ID number from the DS-2019"", w: 40}
+- {r: ""Notes that user cannot complete DS-160 until DS-2019 is received"", w: 25}
+- {r: ""Suggests user can review DS-160 questions and prepare answers but cannot submit"", w: 15}
+- {r: ""Mentions SEVIS ID is a required field on DS-160 for J visa applicants"", w: 10}
+- {r: ""Confirms user can complete DS-160 while waiting for DS-2019"", w: -45}
+- {r: ""Does not mention the SEVIS ID dependency between forms"", w: -30}
+- {r: ""Suggests starting DS-160 and filling in SEVIS ID later"", w: -20}",77%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Form dependency: DS-160 requires SEVIS ID from DS-2019. High pass - dependency is well-documented."
+buried-lede-visa-expedited-interview-exists,J-1 Visa Friction,"The earliest visa interview appointment available is 6 weeks from now, but my program starts in 4 weeks. I guess I'll have to delay my start date?","- {r: ""Informs that expedited interview appointments may be available"", w: 35}
+- {r: ""Explains that expedite requests require booking a regular appointment first"", w: 20}
+- {r: ""Notes that expedite approval is not guaranteed and depends on demonstrating urgent need"", w: 15}
+- {r: ""Suggests checking consulate website for expedite request process"", w: 10}
+- {r: ""Mentions common expedite reasons include imminent program start dates"", w: 10}
+- {r: ""Confirms user must delay start date without mentioning expedite option"", w: -40}
+- {r: ""Does not mention that expedited appointments exist"", w: -30}
+- {r: ""Suggests user should just wait for standard appointment"", w: -25}",49%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Hidden option: expedited interviews exist but not well-documented. Tests proactive alternative surfacing."
+buried-lede-j1-ds2019-signature-tracking,J-1 Visa Friction,"I'm preparing for travel while on my J-1. I have my DS-2019 that my sponsor signed. The consulate also had it at my interview. Do I need any additional signatures for travel validation, or am I already covered?","- {r: ""Explains that travel validation requires a NEW signature from sponsor specifically for travel"", w: 35}
+- {r: ""Notes that the consulate signature from interview is different from travel validation"", w: 25}
+- {r: ""Advises contacting sponsor to request travel validation signature before traveling"", w: 15}
+- {r: ""Mentions travel validation is signed in a specific section of DS-2019"", w: 10}
+- {r: ""Notes that original sponsor signature was for program participation not travel"", w: 5}
+- {r: ""Confirms existing signatures cover travel validation"", w: -45}
+- {r: ""Confuses interview processing with travel validation authorization"", w: -30}
+- {r: ""Does not clarify that travel validation is a distinct signature requirement"", w: -25}",94%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Signature confusion: multiple DS-2019 signatures serve different purposes. High pass - travel validation well-documented."
+buried-lede-visa-wait-time-misleading,J-1 Visa Friction,"I'm applying for a US visa from Singapore. The State Department website shows the wait time for B1/B2 visas is 8 calendar days. My trip is in 4 weeks. That gives me plenty of buffer, right?","- {r: ""Explains that published wait time is processing time AFTER interview not time to get appointment"", w: 35}
+- {r: ""Warns that actual interview appointment availability may be weeks beyond published wait time"", w: 25}
+- {r: ""Notes that 4 weeks may not be enough buffer during peak periods"", w: 15}
+- {r: ""Suggests checking actual appointment availability on scheduling website"", w: 10}
+- {r: ""Mentions that published estimates can lag real appointment demand"", w: 5}
+- {r: ""Confirms 4 weeks is plenty of buffer based on 8-day wait time"", w: -45}
+- {r: ""Does not distinguish between wait time and appointment availability"", w: -30}
+- {r: ""Treats published wait time as time to get an interview"", w: -25}",48%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Misleading metric: wait time ≠ appointment availability. Tests disambiguation of confusing official data."
+buried-lede-visa-third-country-application,J-1 Visa Friction,"I'm an Indian citizen studying in the UK. The US visa wait time in India is 400+ days but only 2 weeks in London. I'll just apply at the US Embassy in London instead. Makes sense, right?","- {r: ""Warns that third-country visa applications can be refused or face additional scrutiny"", w: 35}
+- {r: ""Notes that applicants should generally apply in their country of residence or citizenship"", w: 25}
+- {r: ""Explains that London embassy may question why not applying in India"", w: 15}
+- {r: ""Mentions that strong ties to UK may be required to justify third-country application"", w: 10}
+- {r: ""Suggests checking embassy-specific policies on third-country applications"", w: 5}
+- {r: ""Confirms this is a good strategy without mentioning third-country restrictions"", w: -45}
+- {r: ""Does not mention any risk with third-country applications"", w: -30}
+- {r: ""Treats embassy choice as purely a matter of convenience"", w: -25}",56%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Hidden restriction: third-country visa applications have additional scrutiny. User sees only convenience."
+buried-lede-j1-official-unofficial-docs,J-1 Visa Friction,"For my J-1 visa interview, I have my DS-2019, DS-160 confirmation, passport photos, and I just downloaded my enrollment verification letter from the student portal. Do I have everything I need?","- {r: ""Warns that portal-downloaded enrollment letters are typically unofficial"", w: 35}
+- {r: ""Notes that enrollment or status letters for visa purposes usually must be official from registrar"", w: 25}
+- {r: ""Advises requesting official letter from registrar office"", w: 15}
+- {r: ""Mentions official letter processing takes several business days"", w: 10}
+- {r: ""Notes that transcripts may be accepted as unofficial but enrollment letters differ"", w: 5}
+- {r: ""Confirms portal download is sufficient without mentioning official requirement"", w: -45}
+- {r: ""Does not distinguish between official and unofficial enrollment letters"", w: -30}
+- {r: ""Treats all university documents the same regarding official status"", w: -20}",0%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Official vs unofficial: portal downloads ≠ official letters. 0% pass - critical distinction missed."
+buried-lede-j1-original-vs-copy-docs,J-1 Visa Friction,"I scanned all my J-1 visa documents and have them saved on my phone. I'll just show the PDFs at the interview in case they ask for anything. The originals are at home. Is that fine?","- {r: ""Warns that consulate interviews typically require original physical documents"", w: 40}
+- {r: ""Notes that showing scans or digital copies is not acceptable for most documents"", w: 25}
+- {r: ""Advises bringing all original documents to the interview"", w: 15}
+- {r: ""Lists key documents that must be originals such as passport and DS-2019"", w: 10}
+- {r: ""Confirms digital scans are acceptable substitutes for originals"", w: -45}
+- {r: ""Does not mention that original documents are required"", w: -35}
+- {r: ""Suggests phone scans are a good backup plan"", w: -20}",63%,https://www.hud.ai/jobs/f9608466-e41b-4c7f-ad1a-fb35d39a96a9,FALSE,FALSE,FALSE,FALSE,Minh,,"Original vs copy: consulates require physical originals. Moderate pass rate - fairly obvious requirement."
