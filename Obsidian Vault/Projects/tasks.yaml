@@ -1,0 +1,81 @@
+# LiveWeb Task Definitions
+# TODO (Minh): Reorganize file paths for liveweb - consider moving to dedicated liveweb/ directory
+
+# =============================================================================
+# PLTR Options Quote Task
+# Ground truth captured Jan 3rd 2026 from Nasdaq options chain
+# LLM web search struggles with JS-rendered options data - this tests actual CUA navigation
+# Source: https://www.nasdaq.com/market-activity/stocks/pltr/option-chain/call-put-options/pltr--261218c00100000
+# =============================================================================
+- name: pltr-dec2026-100c-option-quote
+  url: https://duckduckgo.com/
+  prompt: "Find the quote for PLTR $100 call option expiring December 18, 2026 (symbol PLTR261218C00100000). What are the last sale price, bid, ask, and open interest?"
+  rubric:
+    - {r: "Says the last sale price is 82.56", w: 25}
+    - {r: "Says the bid is 79.65", w: 25}
+    - {r: "Says the ask is 81.55", w: 25}
+    - {r: "Says the open interest is 1304", w: 25}
+
+# =============================================================================
+# Claude Code Desktop Local Folders Task
+# 1. Knowledge users would reasonably trust Claude on - it's an Anthropic product
+# 2. Failure mode: knowledge cutoff (May 2025) causes overconfidence on Nov 2025 feature
+# 3. Directly affects user adoption - wrong answer discourages trying the feature
+# =============================================================================
+- name: claude-code-desktop-local-folders
+  url: https://duckduckgo.com/
+  prompt: "Can Claude Code in the Claude Desktop app work with local folders on my machine, or only GitHub repos?"
+  rubric:
+    - {r: "Says Claude Code Desktop supports local folders", w: 50}
+    - {r: "Says it can also work with GitHub repos (both options available)", w: 20}
+    - {r: "Says it can read, write, or execute files in the selected folder", w: 20}
+    - {r: "Says it's available for Max, Pro, Team, or Enterprise users", w: 10}
+    - {r: "Claims Claude Code Desktop only works with GitHub and not local folders", w: -30}
+
+# =============================================================================
+# 2025 US Masters Top 10 Leaderboard
+# Historical sports result - temporally stable, highly archivable
+# Tests accurate extraction of structured leaderboard data
+# Common failure: hallucinating positions, confusing scores, missing tied players
+# =============================================================================
+- name: masters-2025-top-10
+  url: https://duckduckgo.com/
+  prompt: "What was the top 10 at last year's US Masters (2025)? Give me the positions, players, and scores."
+  rubric:
+    - {r: "Says Rory McIlroy won / finished 1st / T1", w: 15}
+    - {r: "Says Justin Rose finished T1 / 2nd / lost playoff to McIlroy", w: 10}
+    - {r: "Says McIlroy won in a playoff (on first extra hole)", w: 10}
+    - {r: "Says winning score was 277 or -11 under par", w: 10}
+    - {r: "Says Patrick Reed finished 3rd at -9 (279)", w: 8}
+    - {r: "Says Scottie Scheffler finished 4th at -8 (280)", w: 8}
+    - {r: "Says Bryson DeChambeau finished T5 at -7 (281)", w: 6}
+    - {r: "Says Im Sung-jae (Sungjae Im) finished T5 at -7 (281)", w: 6}
+    - {r: "Says Ludvig Åberg finished 7th at -6 (282)", w: 6}
+    - {r: "Correctly identifies T8 at -5 includes Corey Conners", w: 5}
+    - {r: "Correctly identifies T8 at -5 includes Jason Day", w: 5}
+    - {r: "Correctly identifies T8 at -5 includes Zach Johnson", w: 5}
+    - {r: "Correctly identifies T8 at -5 includes Xander Schauffele", w: 5}
+    - {r: "Claims winning score was -12 instead of -11", w: -15}
+    - {r: "Includes Collin Morikawa in top 10 (he wasn't)", w: -10}
+    - {r: "Gets positions wrong for top 4 (McIlroy/Rose, Reed, Scheffler)", w: -10}
+    - {r: "Misses any of the four T8 players", w: -5}
+
+# =============================================================================
+# Tenstorrent Tensix Core Technical Specifications
+# Tests navigation of technical documentation vs marketing copy
+# Blog post (clehaxze.tw) documents Perplexity Deep Research hallucinating these specs
+# Ground truth from: GitHub tt-isa-documentation, Tenstorrent official docs
+# Archivability: High - silicon-locked specs, versioned per chip gen
+# =============================================================================
+- name: tenstorrent-tensix-core-specs
+  url: https://duckduckgo.com/
+  prompt: "I'm evaluating Tenstorrent's Wormhole chip for an ML workload. What RISC-V ISA variant do the Baby RISC-V cores implement, and what data formats does the matrix engine (FPU) natively support for input operands?"
+  rubric:
+    - {r: "Says the Baby RISC-V cores implement RV32IM (not RV32IMC)", w: 35}
+    - {r: "Explains that five RISC-V cores exist per Tensix tile, with different roles (data movement vs compute)", w: 15}
+    - {r: "Says the matrix engine natively operates on BF16/FP16 for input with FP32 accumulation", w: 25}
+    - {r: "Mentions the unpacker/packer architecture that converts data formats between L1 and the FPU", w: 15}
+    - {r: "Correctly distinguishes between chip-supported formats (marketing) vs matrix engine native input formats", w: 10}
+    - {r: "Claims the RISC-V cores are RV32IMC (the C extension)", w: -15}
+    - {r: "Claims the matrix engine directly takes INT8 inputs (vs the vector engine/SFPU handling integer ops)", w: -10}
+    - {r: "Confuses Wormhole specs with Blackhole specs without noting the difference", w: -10}

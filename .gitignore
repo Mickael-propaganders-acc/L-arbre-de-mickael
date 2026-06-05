@@ -1,0 +1,26 @@
+# Secrets folder (contains .env, OAuth credentials, tokens)
+secrets/
+
+# Environment files (backup in case they end up in root)
+.env
+*.env
+
+# Google OAuth credentials (NEVER commit these)
+credentials.json
+client_secret*.json
+token.json
+
+# Generated maps (machine-specific, regenerate with: python toolkit/update_all_maps.py)
+maps/*.txt
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Windows artifacts (created when commands use 2>nul redirection incorrectly)
+nul

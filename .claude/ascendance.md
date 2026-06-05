@@ -1,0 +1,3 @@
+# Ascendance
+
+Stronger kaizen.

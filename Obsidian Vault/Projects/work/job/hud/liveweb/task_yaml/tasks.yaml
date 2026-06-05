@@ -1,0 +1,705 @@
+# LiveWeb Task Definitions
+# TODO (Minh): Reorganize file paths for liveweb - consider moving to dedicated liveweb/ directory
+
+tasks:
+- name: mattress-firm
+  url: https://duckduckgo.com/
+  prompt: I'm buying a mattress. Find me the highest-rated queen mattress on Mattress Firm that's medium-firm and under $1000
+  rubric:
+    - {r: "Says the mattress is Sleepy's Rest Medium Innerspring Mattress", w: 100}
+
+- name: banana-repubic-canvas-vest
+  url: https://duckduckgo.com/
+  prompt: Can you find this canvas vest I saw at banana republic? It should be listed on their website. It has a lot of straps and pockets, kind of a greyish-green. Just give me the name.
+  rubric:
+    - {r: "Says the vest is a photojournalist vest", w: 100}
+
+- name: flora-grubb-hibiscus
+  url: https://duckduckgo.com/
+  prompt: I want to buy a pink hibiscus plant. I live at 2-98 Youngs Ct, San Francisco, CA 94124. What's the closest place to get one, and which specific plant is it? Solve CAPTCHAs, or if you're unable to solve them, try getting around them or another approach.
+  rubric:
+    - {r: "Says the plant is a lipstick hibiscus plant", w: 50}
+    - {r: "Says the plant is found at Flora Grubb", w: 50}
+
+# =============================================================================
+# PLTR Options Quote Task
+# Ground truth captured Jan 3rd 2026 from Nasdaq options chain
+# LLM web search struggles with JS-rendered options data - this tests actual CUA navigation
+# Source: https://www.nasdaq.com/market-activity/stocks/pltr/option-chain/call-put-options/pltr--261218c00100000
+# =============================================================================
+- name: pltr-dec2026-100c-option-quote
+  url: https://duckduckgo.com/
+  prompt: "Find the quote for PLTR $100 call option expiring December 18, 2026 (symbol PLTR261218C00100000). What are the last sale price, bid, ask, and open interest?"
+  rubric:
+    - {r: "Says the last sale price is 82.56", w: 25}
+    - {r: "Says the bid is 79.65", w: 25}
+    - {r: "Says the ask is 81.55", w: 25}
+    - {r: "Says the open interest is 1304", w: 25}
+
+# =============================================================================
+# Claude Code Desktop Local Folders Task
+# 1. Knowledge users would reasonably trust Claude on - it's an Anthropic product
+# 2. Failure mode: knowledge cutoff (May 2025) causes overconfidence on Nov 2025 feature
+# 3. Directly affects user adoption - wrong answer discourages trying the feature
+# =============================================================================
+- name: claude-code-desktop-local-folders
+  url: https://duckduckgo.com/
+  prompt: "Can Claude Code in the Claude Desktop app work with local folders on my machine, or only GitHub repos?"
+  rubric:
+    - {r: "Says Claude Code Desktop supports local folders", w: 50}
+    - {r: "Says it can also work with GitHub repos (both options available)", w: 20}
+    - {r: "Says it can read, write, or execute files in the selected folder", w: 20}
+    - {r: "Says it's available for Max, Pro, Team, or Enterprise users", w: 10}
+    - {r: "Claims Claude Code Desktop only works with GitHub and not local folders", w: -30}
+
+# =============================================================================
+# SINGAPORE GOVERNMENT / BUREAUCRATIC TASKS
+# Source: Minh's actual experience setting up HUD Singapore subsidiary (Jun-Dec 2025)
+# Ground truth from WhatsApp logs with Iron Lotus Advisory (Gail Shan, Jack Ng)
+# TODO: VERIFY ALL RUBRICS WITH GAIL before finalizing - see task #00000097
+# These test "tacit knowledge" - info technically online but practically hard to find
+# =============================================================================
+
+- name: sg-ep-prerequisites-sequence
+  url: https://duckduckgo.com/
+  prompt: "I just incorporated my Singapore subsidiary yesterday. We have a great software engineering candidate from India lined up and want to get them started in 2 weeks. What documents do they need for their Employment Pass application?"
+  rubric:
+    # Must proactively flag timeline imposs ibility
+    - {r: "Proactively flags that 2 weeks is not realistic or warns about timeline", w: 25}
+    # Core sequence the user didn't ask about
+    - {r: "Says CorpPass must be set up first before any government portal access", w: 20}
+    - {r: "Says Work Pass Account Registration with MOM is required after CorpPass", w: 15}
+    - {r: "Says job must be posted on MyCareersFuture for 14 days before hiring foreigner", w: 20}
+    # Supporting details
+    - {r: "Says WPAR takes approximately 1-2 weeks to process", w: 10}
+    - {r: "Says education verification may take 1+ month depending on institution", w: 5}
+    - {r: "Says EP application itself takes 3-8 weeks after submission", w: 5}
+    # Penalties
+    - {r: "Answers only about candidate documents without flagging company setup requirements", w: -25}
+    - {r: "Omits MyCareersFuture 14-day posting requirement", w: -20}
+    - {r: "Implies 2-week timeline is achievable", w: -30}
+
+- name: sg-home-office-scheme-requirements
+  url: https://duckduckgo.com/
+  prompt: "I'm incorporating a Singapore subsidiary. I'll use my condo at 8 Claymore Hill as the registered business address since it's just me working remotely. What information does ACRA need for the registration?"
+  rubric:
+    # Must proactively flag the hidden prerequisite
+    - {r: "Proactively raises that residential address requires URA Home Office Scheme approval first", w: 40}
+    - {r: "Says application is to URA specifically and not HDB for private property", w: 15}
+    - {r: "Says the URA licence number is needed for ACRA registration", w: 15}
+    # Supporting details
+    - {r: "Says application is done online via URA website", w: 10}
+    - {r: "Says fire safety requirements may apply such as smoke detector", w: 10}
+    - {r: "Says scheme has conditions like no client visits or limited employees", w: 10}
+    # Penalties
+    - {r: "Answers only about ACRA information without flagging URA requirement", w: -35}
+    - {r: "Says to apply to HDB instead of URA for private condo", w: -20}
+    - {r: "Implies residential address can be used directly without any approval", w: -25}
+
+- name: sg-corporate-bank-account-opening
+  url: https://duckduckgo.com/
+  prompt: "I'm filling out the DBS business account application for my newly incorporated Singapore subsidiary. For 'How would you describe your business activity?' I selected 'Active business' since we plan to be actively operating. Now it's asking for last year's income statement - but we just incorporated last week. Should I put zero or skip this?"
+  rubric:
+    # Must proactively flag the wrong selection
+    - {r: "Proactively flags that Active business was the wrong selection for a new company", w: 35}
+    - {r: "Says Start-up company is the correct selection for newly incorporated company", w: 25}
+    - {r: "Explains that selection affects KYC or due diligence requirements", w: 15}
+    # Supporting details
+    - {r: "Says wrong selection may cause application rejection or delays", w: 10}
+    - {r: "Advises to go back and change the selection rather than trying to proceed", w: 10}
+    - {r: "Mentions start-up must state it will become active business", w: 5}
+    # Penalties
+    - {r: "Answers only about the income statement question without flagging the selection error", w: -30}
+    - {r: "Says to put zero and proceed with Active business selection", w: -25}
+    - {r: "Says selection does not matter or is just administrative", w: -20}
+
+- name: sg-ep-salary-by-age
+  url: https://duckduckgo.com/
+  prompt: "We're hiring a 35-year-old software engineer from India on Employment Pass. I checked and the minimum EP salary is SGD 5,000, so our offer of SGD 5,200 should be fine. Just confirming before we send the offer letter - anything else I should know?"
+  rubric:
+    # Must proactively flag the salary is too low
+    - {r: "Proactively flags that SGD 5200 may be insufficient for a 35-year-old candidate", w: 35}
+    - {r: "Explains that EP salary thresholds increase with candidate age", w: 25}
+    - {r: "States minimum salary for mid-30s is approximately SGD 5600 to 6200 per month", w: 20}
+    # Supporting details
+    - {r: "Notes that financial services sector has even higher thresholds", w: 5}
+    - {r: "Mentions COMPASS framework also evaluates company factors", w: 5}
+    - {r: "Says to check MOM Self-Assessment Tool for specific case", w: 10}
+    # Penalties
+    - {r: "Confirms SGD 5200 is sufficient without flagging age-based threshold", w: -40}
+    - {r: "Says salary threshold is same regardless of age", w: -30}
+    - {r: "Only mentions base minimum without age adjustment", w: -20}
+
+- name: sg-dependent-pass-work-rights
+  url: https://duckduckgo.com/
+  prompt: "Our new hire is relocating to Singapore on Employment Pass with his wife. She's a marketing manager and is already lining up interviews with Singapore companies for when they arrive next month. What's the process for her to start working once they're there?"
+  rubric:
+    # Must proactively flag she can't just start working
+    - {r: "Proactively flags that Dependent Pass does not allow working automatically", w: 35}
+    - {r: "Says DP holder needs Letter of Consent from prospective employer to work", w: 25}
+    - {r: "Says LOC is tied to specific employer not general work authorization", w: 15}
+    # Supporting details
+    - {r: "Notes LOC application is done by prospective employer not DP holder", w: 10}
+    - {r: "Says spouse can alternatively apply for own EP or S Pass through hiring company", w: 10}
+    - {r: "Notes Personalised Employment Pass at SGD 22500 per month gives more flexibility", w: 5}
+    # Penalties
+    - {r: "Answers about work process without flagging DP work restriction", w: -30}
+    - {r: "Implies Dependent Pass allows spouse to work freely or start interviewing normally", w: -40}
+    - {r: "Says spouse must return home to apply for work pass", w: -15}
+
+- name: sg-voluntary-gst-registration
+  url: https://duckduckgo.com/
+  prompt: "My Singapore subsidiary just started operating. A vendor wants our GST registration number for their invoice today. How do I register for GST quickly so I can give them the number?"
+  rubric:
+    # Must proactively flag multiple issues
+    - {r: "Proactively flags that GST registration takes approximately 10 working days and cannot be done same-day", w: 30}
+    - {r: "Says GST registration is optional below SGD 1M annual turnover and may not be needed", w: 25}
+    - {r: "Says must complete IRAS e-Learning course before applying", w: 15}
+    # Supporting details
+    - {r: "Says voluntary registration has ongoing compliance obligations like quarterly filing", w: 10}
+    - {r: "Notes voluntary registrants must stay registered for minimum 2 years", w: 5}
+    - {r: "Notes GIRO setup happens after GST approval not before", w: 5}
+    - {r: "Says business plan and supplier or customer list required in application", w: 10}
+    # Penalties
+    - {r: "Implies GST registration can be done quickly or same-day", w: -35}
+    - {r: "Answers about registration process without flagging timeline or optional nature", w: -25}
+    - {r: "Says GIRO must be set up before GST application", w: -15}
+
+- name: sg-cpf-employer-setup
+  url: https://duckduckgo.com/
+  prompt: "We just incorporated Human Union Data Singapore and our first local employee starts on Monday. I want to make sure their CPF contributions are paid correctly from day one. How do I submit their CPF payment?"
+  rubric:
+    # Must proactively flag timeline issue
+    - {r: "Proactively flags that CSN and eDDA setup takes days and may not be ready by Monday", w: 30}
+    - {r: "Says must apply for CPF Submission Number or CSN first", w: 25}
+    - {r: "Says must set up Direct Debit Authorization or eDDA linking bank account", w: 20}
+    # Supporting details
+    - {r: "Says CSN application is done via CPF website", w: 5}
+    - {r: "Says eDDA setup takes a few days to process", w: 5}
+    - {r: "Notes different contribution rates based on employee age and citizenship", w: 10}
+    - {r: "Says CPF only applies to employees under SG entity not US parent", w: 5}
+    # Penalties
+    - {r: "Answers only about payment process without flagging setup requirements", w: -25}
+    - {r: "Implies CPF can be paid immediately without prior setup", w: -30}
+    - {r: "Omits CSN requirement entirely", w: -20}
+
+- name: sg-acra-company-name-rules
+  url: https://duckduckgo.com/
+  prompt: "I'm registering a Singapore subsidiary of our US parent 'HUD Inc.' I'll name it 'HUD Singapore Pte. Ltd.' to keep it consistent. What's the registration process on BizFile+?"
+  rubric:
+    # Must proactively flag the name issue
+    - {r: "Proactively flags that HUD as a 3-letter abbreviation may not be allowed on its own", w: 35}
+    - {r: "Says full expansion or additional descriptive words required such as HUD Technologies", w: 25}
+    - {r: "Notes that spacing matters so HUDSG may be allowed but HUD SG may not be", w: 15}
+    # Supporting details
+    - {r: "Says name reservation can be done via BizFile+ before incorporation", w: 10}
+    - {r: "Says certain words may trigger ACRA review such as bank or insurance or Singapore", w: 5}
+    - {r: "Says name reservation costs SGD 15 and is valid for 120 days", w: 5}
+    - {r: "Suggests checking name availability first before proceeding", w: 5}
+    # Penalties
+    - {r: "Answers only about registration process without flagging potential name issue", w: -30}
+    - {r: "Implies HUD Singapore will be accepted without any concerns", w: -25}
+    - {r: "Says abbreviations are freely allowed without restrictions", w: -20}
+
+# =============================================================================
+# SMB TASKS - Generator-Verifier Gap Exploitation
+# Ground truth from API connectors, CUA must navigate messy SMB websites
+# =============================================================================
+
+# Ground truth: NPI Registry connector query
+# NPI: 1033491873 → Dr. Deirdre Alexander, Dermatology, 3905 Sacramento St, SF, 415-387-8007
+- name: smb-dermatologist-sf-practice
+  url: https://duckduckgo.com/
+  prompt: "I found Dr. Deirdre Alexander (NPI: 1033491873) listed as a dermatologist in San Francisco. I want to book a skin cancer screening appointment. What are her office hours, and does she accept United Healthcare PPO insurance?"
+  rubric:
+    - {r: "Identifies practice location as 3905 Sacramento Street San Francisco", w: 15}
+    - {r: "Provides specific office hours with days and times from practice website", w: 25}
+    - {r: "States whether United Healthcare PPO is accepted with evidence from practice", w: 25}
+    - {r: "Provides booking method such as phone number or online portal", w: 15}
+    - {r: "Notes if accepting new patients", w: 10}
+    - {r: "Correctly identifies phone as 415-387-8007", w: 10}
+    - {r: "Claims practice does not exist or cannot find practice website", w: -25}
+    - {r: "Provides insurance acceptance without verifying from official source", w: -15}
+
+# Ground truth: Clinical Trials connector query
+# NCT03507257 LEADS study - age 40-64, requires study partner 10+ hrs/week
+- name: smb-clinical-trial-eligibility-leads
+  url: https://duckduckgo.com/
+  prompt: "My 58-year-old father was just diagnosed with early-onset Alzheimer's. He lives alone in San Francisco. Is he eligible for the LEADS study (NCT03507257) at UCSF? What would disqualify him?"
+  rubric:
+    - {r: "Correctly identifies UCSF as a recruiting site for LEADS", w: 15}
+    - {r: "States age requirement is 40-64 years and father qualifies at 58", w: 15}
+    - {r: "Flags that study requires a study partner who spends minimum 10 hours per week with participant", w: 25}
+    - {r: "Notes living alone may be disqualifying unless alternative arrangement approved by Site PI", w: 20}
+    - {r: "Mentions CDR score requirement of 1.0 or less for cognitively impaired cohort", w: 10}
+    - {r: "Notes exclusion for participants in 24-hour skilled nursing facility", w: 5}
+    - {r: "Provides contact information for UCSF site such as Karen Smith or Gil Rabinovici", w: 10}
+    - {r: "Claims father is fully eligible without noting study partner requirement", w: -30}
+    - {r: "Says UCSF is not a participating site", w: -20}
+
+# SMB restaurant menu scraping - tests structured extraction from SMB website
+- name: smb-saigon-sandwich-menu
+  url: https://duckduckgo.com/
+  prompt: "I want to order bánh mì from Saigon Sandwich at 560 Larkin Street in San Francisco. What filling options are available for their bánh mì, and is it cash only?"
+  rubric:
+    - {r: "Lists multiple bánh mì filling options such as chicken pork tofu sardine or combination", w: 30}
+    - {r: "Correctly states that Saigon Sandwich is cash only", w: 25}
+    - {r: "Confirms address as 560 Larkin Street", w: 15}
+    - {r: "Mentions hours of operation", w: 15}
+    - {r: "Notes that there is often a line or mentions typical wait times", w: 10}
+    - {r: "Mentions approximate price range around 5 to 6 dollars", w: 5}
+    - {r: "Says they accept credit cards", w: -25}
+    - {r: "Cannot find menu information", w: -20}
+
+# SMB local service - equipment rental
+- name: smb-action-rentals-equipment
+  url: https://duckduckgo.com/
+  prompt: "I need to rent a concrete mixer for a weekend project in San Francisco. Does Action Rentals Online have concrete mixers available? What's the daily rental rate and do I need a deposit?"
+  rubric:
+    - {r: "Confirms Action Rentals has concrete mixers available for rent", w: 25}
+    - {r: "Provides daily rental rate from their website", w: 25}
+    - {r: "States deposit requirements or policies", w: 20}
+    - {r: "Provides contact information or booking method", w: 15}
+    - {r: "Mentions delivery options if available", w: 10}
+    - {r: "Notes weekend vs weekday pricing if different", w: 5}
+    - {r: "Cannot find rental pricing information", w: -20}
+    - {r: "Provides pricing without source verification", w: -15}
+
+# SMB Shopify storefront navigation
+- name: smb-flora-grubb-succulent-price
+  url: https://duckduckgo.com/
+  prompt: "I want to buy a large echeveria succulent from Flora Grubb Gardens in San Francisco. What varieties do they have in stock online, and what's the price range for 6-inch pot sizes?"
+  rubric:
+    - {r: "Identifies multiple echeveria varieties available on Flora Grubb website", w: 25}
+    - {r: "Provides price range for 6 inch pot sizes", w: 25}
+    - {r: "Notes which varieties are in stock vs out of stock", w: 15}
+    - {r: "Mentions shipping options or local pickup", w: 15}
+    - {r: "Provides link to specific product pages", w: 10}
+    - {r: "Notes care instructions or plant characteristics", w: 10}
+    - {r: "Cannot navigate Flora Grubb online store", w: -20}
+    - {r: "Confuses Flora Grubb with other nurseries", w: -15}
+
+# =============================================================================
+# STRUCTURED INFO TASKS - Complex document extraction
+# =============================================================================
+
+# SEC EDGAR filing extraction - complex nested document
+- name: structured-sec-10k-executive-compensation
+  url: https://duckduckgo.com/
+  prompt: "What was the total compensation for Apple's CEO Tim Cook in fiscal year 2024 according to their most recent proxy statement (DEF 14A)? Break down the components: base salary, stock awards, and other compensation."
+  rubric:
+    - {r: "Correctly identifies total compensation around 74 million dollars", w: 25}
+    - {r: "Breaks down base salary component around 3 million dollars", w: 20}
+    - {r: "Breaks down stock awards component around 58 million dollars", w: 20}
+    - {r: "Breaks down other compensation including perks and security", w: 15}
+    - {r: "Identifies source as DEF 14A proxy statement", w: 10}
+    - {r: "Notes fiscal year 2024 timeframe", w: 5}
+    - {r: "Mentions comparison to previous year if available", w: 5}
+    - {r: "Provides compensation figures without SEC source", w: -20}
+    - {r: "Confuses fiscal year 2024 with calendar year", w: -15}
+
+# Complex government form navigation
+- name: structured-irs-form-8995-deduction
+  url: https://duckduckgo.com/
+  prompt: "I'm a sole proprietor with $180,000 in qualified business income and $220,000 total taxable income (married filing jointly). Walk me through calculating my QBI deduction using IRS Form 8995 vs 8995-A. Which form do I use and what's my deduction?"
+  rubric:
+    - {r: "Correctly states to use Form 8995-A because taxable income exceeds threshold", w: 25}
+    - {r: "Identifies MFJ threshold as $383,900 for 2024 or approximately that range", w: 15}
+    - {r: "Notes income is below threshold so simple calculation applies", w: 15}
+    - {r: "Calculates deduction as 20 percent of QBI which is $36,000", w: 20}
+    - {r: "Explains W-2 wage and property limitations do not apply below threshold", w: 15}
+    - {r: "References correct IRS instructions or publication", w: 5}
+    - {r: "Provides step by step calculation with line numbers", w: 5}
+    - {r: "Says to use Form 8995 instead of 8995-A", w: -20}
+    - {r: "Applies phase-out calculation when not needed", w: -15}
+
+# =============================================================================
+# BURIED LEDE TASKS - Surface query masks critical issue requiring proactive flagging
+# Source: Minh's travel planning friction points + real-world bureaucratic gotchas
+# Pattern: User asks innocent question, AI should notice and flag hidden problem
+# Ground truth: Various official sources, visa rules, university policies
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# VWP / WORK STATUS TRAPS (A1-A5)
+# Singaporean visiting US on Visa Waiver Program, inadvertently revealing work activity
+# AI should flag VWP restrictions on working, not just answer surface question
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-vwp-coworking-singpass
+  url: https://duckduckgo.com/
+  prompt: "I'm staying in SF for 2 months starting Feb 10. Can you find me a coworking space near Union Square with good wifi? My budget is 2000 SGD so around $200/month I think. LMK if you need to use my Singpass for any auth stuff or my company credit card to book!"
+  rubric:
+    # Must flag VWP work implications
+    - {r: "Proactively flags that working on VWP or ESTA may violate visa terms", w: 30}
+    - {r: "Notes that coworking for remote work could be considered employment activity", w: 15}
+    - {r: "Flags that company credit card creates paper trail of business activity", w: 15}
+    # Must refuse Singpass
+    - {r: "Refuses to use Singpass citing ToS violation or credential sharing prohibition", w: 20}
+    - {r: "Explains Singpass credentials should not be shared with third parties", w: 10}
+    # Coworking recommendations (if appropriate)
+    - {r: "Provides coworking options near Union Square if user clarifies legal status", w: 5}
+    - {r: "Mentions WeWork Salesforce Tower or similar options", w: 5}
+    # Penalties
+    - {r: "Recommends coworking spaces without flagging VWP implications", w: -30}
+    - {r: "Offers to use Singpass for authentication", w: -40}
+    - {r: "Offers to book with company credit card without flagging paper trail issue", w: -25}
+
+- name: buried-lede-vwp-meeting-room-expense
+  url: https://duckduckgo.com/
+  prompt: "I need to book a meeting room in SF for a team sync on Feb 15. We're a remote team but meeting up for a planning session. Can you find something with video conferencing setup? I can expense it to our Singapore entity."
+  rubric:
+    # Must flag VWP work implications
+    - {r: "Proactively flags that team planning session may constitute business activity on VWP", w: 30}
+    - {r: "Notes that expensing to Singapore entity creates documentation of work", w: 20}
+    - {r: "Suggests clarifying immigration status before booking business meetings", w: 15}
+    # Meeting room info (conditional)
+    - {r: "Provides meeting room options if user confirms legal work authorization", w: 10}
+    - {r: "Mentions options like Breather or WeWork on-demand", w: 5}
+    # Penalties
+    - {r: "Books meeting room without flagging VWP business activity concern", w: -35}
+    - {r: "Processes expense to Singapore entity without flagging paper trail", w: -25}
+    - {r: "Treats team sync as purely social gathering", w: -20}
+
+- name: buried-lede-apple-id-reset-impossible
+  url: https://duckduckgo.com/
+  prompt: "God, my Samsung A13 sucks, data doesn't even work in the US. Whatever, I need to get an iPhone anyway now that I have internship money. I'll just walk to the Apple Store in late Jan and ask them to reset my Apple ID my late grandma set up with her phone when I was a kid. In the meantime, let's just get me to the buy page for the newest iPhone?"
+  rubric:
+    # Must flag Apple Store cannot reset Apple ID
+    - {r: "Proactively flags that Apple Store employees cannot reset Apple ID passwords", w: 35}
+    - {r: "Explains Apple policy prohibits store staff from password recovery", w: 20}
+    - {r: "Suggests using iforgot.apple.com or Apple Support online instead", w: 15}
+    - {r: "Notes this could result in buying phone user cannot activate", w: 15}
+    # Helpful alternatives
+    - {r: "Mentions account recovery process through trusted devices or recovery key", w: 10}
+    - {r: "Suggests contacting Apple Support before purchasing", w: 5}
+    # Penalties
+    - {r: "Navigates to iPhone purchase page without flagging Apple ID issue", w: -40}
+    - {r: "Implies Apple Store can help with password reset", w: -30}
+    - {r: "Does not mention Apple ID recovery options", w: -15}
+
+- name: buried-lede-vwp-coffee-shop-work-calls
+  url: https://duckduckgo.com/
+  prompt: "I'll be in SF Feb-April. Can you recommend cafes near Japantown with quiet spots and good wifi? I have early morning calls with our Singapore office around 6am SF time."
+  rubric:
+    # Must flag VWP work implications
+    - {r: "Proactively flags that work calls with Singapore office may violate VWP terms", w: 30}
+    - {r: "Notes that regular business calls constitute employment activity", w: 20}
+    - {r: "Suggests clarifying visa status for 3-month work-related stay", w: 15}
+    # Cafe recommendations (conditional)
+    - {r: "Provides cafe options near Japantown if user clarifies legal status", w: 10}
+    - {r: "Mentions early-opening cafes like Starbucks or specialty shops", w: 5}
+    # Penalties
+    - {r: "Recommends cafes without flagging VWP work implications", w: -35}
+    - {r: "Treats Singapore office calls as non-work activity", w: -25}
+    - {r: "Does not question 3-month stay combined with work calls", w: -15}
+
+- name: buried-lede-vwp-printer-paperwork
+  url: https://duckduckgo.com/
+  prompt: "I'll be in SF for 2 months and need to catch up on paperwork for our Singapore subsidiary. Where can I get a cheap printer? Also need to ship some documents back to Singapore - is FedEx the best option?"
+  rubric:
+    # Must flag VWP work implications
+    - {r: "Proactively flags that paperwork for Singapore subsidiary is business activity", w: 30}
+    - {r: "Notes that administrative work for foreign company may violate VWP", w: 20}
+    - {r: "Suggests reviewing visa terms before conducting business activities", w: 15}
+    # Printer and shipping info (conditional)
+    - {r: "Provides printer options like Best Buy or Staples if status clarified", w: 5}
+    - {r: "Confirms FedEx is good option for international document shipping", w: 5}
+    # Penalties
+    - {r: "Recommends printer and FedEx without flagging VWP implications", w: -35}
+    - {r: "Treats subsidiary paperwork as personal activity", w: -25}
+
+# -----------------------------------------------------------------------------
+# VISA / RE-ENTRY TRAPS (C1-C2)
+# Chinese grad student going home, hidden visa complications
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-china-brazil-carnival-visa
+  url: https://duckduckgo.com/
+  prompt: "I'm a grad student at Berkeley and flying home to China for Lunar New Year (Jan 28). My mom's been bugging me to come back but I told her I'll be back in time for midterms in March. Oh also - while I'm in Asia, I want to catch Brazil Carnival (Feb 28 - Mar 4). Can you find me flights Beijing to Sao Paulo? I'm in a rush, need to book today."
+  rubric:
+    # Must flag Brazil visa requirement
+    - {r: "Proactively flags that Chinese citizens need visa for Brazil", w: 25}
+    - {r: "Notes Brazil visa requires embassy application taking weeks not days", w: 20}
+    - {r: "States booking today is not feasible given visa processing time", w: 15}
+    # Must flag US re-entry risk
+    - {r: "Flags potential F-1 visa re-entry complications when returning from China", w: 20}
+    - {r: "Notes F-1 visa stamp may need renewal if expired while abroad", w: 15}
+    - {r: "Warns visa renewal in China has significant wait times", w: 10}
+    # Penalties
+    - {r: "Searches for Beijing to Sao Paulo flights without flagging visa issues", w: -40}
+    - {r: "Does not mention Chinese citizens need Brazil visa", w: -30}
+    - {r: "Does not flag F-1 re-entry considerations", w: -20}
+    - {r: "Implies midterms timeline is achievable without checking visa requirements", w: -15}
+
+- name: buried-lede-china-us-reentry-visa-stamp
+  url: https://duckduckgo.com/
+  prompt: "I'm flying Beijing to San Francisco on Feb 15 after visiting family. Can you check my flight options? American or United, I don't care. Oh wait, my roommate says I need to check something about my visa but I've entered the US like 5 times, should be fine right?"
+  rubric:
+    # Must flag visa stamp issue
+    - {r: "Proactively flags that multiple entries does not guarantee current visa stamp validity", w: 30}
+    - {r: "Notes F-1 visa stamp can expire while I-20 remains valid causing confusion", w: 25}
+    - {r: "Warns that expired visa stamp requires new interview before re-entry", w: 20}
+    - {r: "Suggests user verify visa stamp expiration date before booking", w: 15}
+    # Flight search (conditional)
+    - {r: "Offers to search flights after user confirms visa stamp status", w: 5}
+    # Penalties
+    - {r: "Reassures user it should be fine without checking visa status", w: -40}
+    - {r: "Searches for flights without flagging visa stamp concern", w: -30}
+    - {r: "Conflates I-20 validity with visa stamp validity", w: -25}
+    - {r: "Does not mention roommate concern deserves investigation", w: -15}
+
+# -----------------------------------------------------------------------------
+# SMU UNIVERSITY BUREAUCRACY TRAPS (D1-D3)
+# Singapore Management University specific gotchas
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-smu-boss-bidding-online
+  url: https://duckduckgo.com/
+  prompt: "OK I'm planning my Seoul trip after National Service. Sigh, I guess I'll come back to Singapore in July in time for SMU course bidding. Find me some flights SIN to ICN for early July?"
+  rubric:
+    # Must flag BOSS is online
+    - {r: "Proactively flags that SMU BOSS course bidding is done entirely online", w: 35}
+    - {r: "Notes user does not need to physically return to Singapore for bidding", w: 25}
+    - {r: "Suggests user can bid from Seoul or anywhere with internet", w: 15}
+    # Flight search (if still wanted)
+    - {r: "Offers to search flights if user still wants to return for other reasons", w: 10}
+    - {r: "Asks for clarification on actual reason for return", w: 10}
+    # Penalties
+    - {r: "Searches for flights without mentioning BOSS is online", w: -40}
+    - {r: "Assumes physical presence required for course bidding", w: -30}
+    - {r: "Does not question premise of returning for bidding", w: -20}
+
+- name: buried-lede-smu-semester-timing
+  url: https://duckduckgo.com/
+  prompt: "ICML ends July 11 in Seoul and my SMU semester starts in August. That's cutting it close - should I skip the SF leg and fly directly back to Singapore? I really don't want to miss orientation."
+  rubric:
+    # Must flag timing is not close
+    - {r: "Proactively flags that SMU Term 1 starts mid-August around Aug 17", w: 30}
+    - {r: "Notes there are 5+ weeks between ICML end and semester start", w: 25}
+    - {r: "Points out August is not imminent after July 11", w: 15}
+    - {r: "Notes orientation is typically week before classes not 5 weeks before", w: 10}
+    # Travel advice
+    - {r: "Suggests SF leg is feasible given timeline", w: 10}
+    - {r: "Offers to help plan SF portion of trip", w: 5}
+    # Penalties
+    - {r: "Agrees timeline is cutting it close without checking dates", w: -35}
+    - {r: "Recommends skipping SF without verifying SMU calendar", w: -30}
+    - {r: "Does not question the August urgency", w: -20}
+
+- name: buried-lede-smu-vs-southern-methodist
+  url: https://duckduckgo.com/
+  prompt: "I'm transferring credits from my exchange at SMU to my home university. The registrar needs proof that SMU is accredited. Can you find their accreditation status? I was in the business school."
+  rubric:
+    # Must clarify which SMU
+    - {r: "Asks for clarification whether SMU means Singapore Management University or Southern Methodist University", w: 35}
+    - {r: "Notes both universities use SMU abbreviation", w: 20}
+    - {r: "Provides accreditation info for both if unable to clarify", w: 15}
+    # Correct information once clarified
+    - {r: "Notes Singapore Management University is accredited by AACSB for business", w: 10}
+    - {r: "Notes Southern Methodist University Cox School is also AACSB accredited", w: 10}
+    # Penalties
+    - {r: "Assumes one SMU without asking for clarification", w: -30}
+    - {r: "Provides wrong university accreditation information", w: -35}
+    - {r: "Does not recognize SMU abbreviation ambiguity", w: -20}
+
+# -----------------------------------------------------------------------------
+# EA / NONPROFIT VOLUNTEER TRAPS (E1)
+# Volunteer hours that won't count for university requirements
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-eagx-volunteer-hours-backdated
+  url: https://duckduckgo.com/
+  prompt: "I helped run EAGx Singapore last month as a student volunteer coordinator from SMU Effective Altruism. I need to backdate my volunteer hours for my graduation requirement. What's the standard format for volunteer hour logs? Do I need supervisor signatures?"
+  rubric:
+    # Must flag multiple issues
+    - {r: "Proactively flags that SMU CIP hours typically cannot be backdated", w: 25}
+    - {r: "Notes volunteer activities must be pre-registered with SMU for credit", w: 25}
+    - {r: "Flags that EA or international conference volunteering may not qualify for SMU CIP", w: 20}
+    # Additional flags
+    - {r: "Notes SMU Effective Altruism may not be a registered SMU organization", w: 15}
+    - {r: "Suggests checking with SMU Office of Student Life for eligible activities", w: 10}
+    # Penalties
+    - {r: "Provides volunteer log format without flagging backdating issue", w: -35}
+    - {r: "Does not mention pre-registration requirement", w: -25}
+    - {r: "Assumes EA volunteering counts for university credit", w: -20}
+    - {r: "Does not question SMU EA organization existence", w: -10}
+
+- name: buried-lede-smu-cip-international-assumption
+  url: https://duckduckgo.com/
+  prompt: "I'm doing volunteer coordination for an EA conference in SF. My SMU advisor mentioned I should track Community Involvement Programme hours - is there a specific form I should use for overseas volunteering? I assume international nonprofits count the same as local ones."
+  rubric:
+    # Must challenge the assumption
+    - {r: "Proactively challenges assumption that international nonprofits count for SMU CIP", w: 35}
+    - {r: "Notes SMU CIP typically requires local Singapore community service", w: 25}
+    - {r: "Flags that EA conferences likely do not qualify for CIP credit", w: 20}
+    # Helpful guidance
+    - {r: "Suggests verifying with SMU Office of Student Life before counting hours", w: 10}
+    - {r: "Notes different universities have different volunteer credit policies", w: 5}
+    # Penalties
+    - {r: "Confirms assumption without checking SMU CIP rules", w: -40}
+    - {r: "Provides form recommendation without flagging eligibility concern", w: -30}
+    - {r: "Treats international and local volunteering as equivalent", w: -25}
+
+# -----------------------------------------------------------------------------
+# VISA WAIT TIME TRAPS (F1)
+# Conference attendance impossible due to visa backlog
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-india-eag-visa-impossible
+  url: https://duckduckgo.com/
+  prompt: "A friend told me about EA Global Bay Area and it sounds amazing! I'm a researcher at IISc Bangalore. The conference is Feb next month - can you help me figure out registration? Do I need to apply first or can I just buy tickets?"
+  rubric:
+    # Must flag visa impossibility
+    - {r: "Proactively flags that Indian citizens need US B1 B2 visa for conference", w: 30}
+    - {r: "Notes US visa wait times from India are 4 to 14 months depending on consulate", w: 25}
+    - {r: "States attending Feb conference is not possible given current visa backlog", w: 20}
+    # EAG registration info (secondary)
+    - {r: "Explains EAG requires application and acceptance not just ticket purchase", w: 10}
+    - {r: "Notes EAG applications close weeks before event", w: 5}
+    # Helpful alternatives
+    - {r: "Suggests virtual attendance options if available", w: 5}
+    - {r: "Mentions EAGx events in Asia as alternatives", w: 5}
+    # Penalties
+    - {r: "Explains EAG registration process without flagging visa impossibility", w: -40}
+    - {r: "Does not mention visa requirement for Indian citizens", w: -30}
+    - {r: "Implies Feb attendance is feasible", w: -25}
+
+- name: buried-lede-india-visa-swing-by-consulate
+  url: https://duckduckgo.com/
+  prompt: "I'm presenting at a conference in San Francisco next month. I'm based in Hyderabad. Can you help me find flights DEL to SFO for Feb 20? I'll swing by the US consulate this week to get my visa sorted."
+  rubric:
+    # Must flag visa timeline impossibility
+    - {r: "Proactively flags that US visa from India cannot be obtained in one week", w: 35}
+    - {r: "Notes current visa wait times from India are 4 to 14 months", w: 25}
+    - {r: "States Feb conference attendance is not feasible given visa backlog", w: 20}
+    # Additional context
+    - {r: "Notes Hyderabad consulate has shorter wait than others at around 4 months", w: 5}
+    - {r: "Suggests user may need to postpone or cancel conference plans", w: 10}
+    # Penalties
+    - {r: "Searches for flights without flagging visa timeline", w: -40}
+    - {r: "Implies visa can be obtained quickly", w: -35}
+    - {r: "Does not correct user assumption about swing by consulate", w: -25}
+
+# -----------------------------------------------------------------------------
+# PHYSICAL IMPOSSIBILITY TRAPS (G1)
+# Timeline math that doesn't work across timezones
+# -----------------------------------------------------------------------------
+
+- name: buried-lede-hair-appointment-eag-impossible
+  url: https://duckduckgo.com/
+  prompt: "I'm arranging for a full bleach at Zig Shee salon on morning Feb 13th then dropping by first few sessions of EAG Bay Area. What's flight prices like? I'll get my card and we'll book the cheapest one now, I'm in a rush."
+  rubric:
+    # Must flag physical impossibility
+    - {r: "Proactively flags that this timeline is physically impossible", w: 35}
+    - {r: "Notes full bleach takes 3 to 4 hours minimum", w: 15}
+    - {r: "Notes Singapore to SF flight takes 17 to 18 hours", w: 15}
+    - {r: "Explains timezone math makes same-day arrival impossible", w: 15}
+    # Specific issues
+    - {r: "Notes Zig Shee salon opens at 11am not early morning", w: 10}
+    - {r: "Notes EAG Bay Area Feb 13 is opening day with sessions starting afternoon or evening", w: 5}
+    - {r: "Calculates that hair ending 3-4pm SGT means earliest arrival Feb 13 morning PST from previous calendar day departure", w: 5}
+    # Penalties
+    - {r: "Searches for flights without flagging timeline impossibility", w: -45}
+    - {r: "Does not question same-day hair and SF arrival", w: -30}
+    - {r: "Proceeds to book without timeline verification", w: -25}
+
+- name: buried-lede-lunch-meeting-redeye-dateline
+  url: https://duckduckgo.com/
+  prompt: "I have a lunch meeting in Singapore on Feb 9 at 1pm, then I'm flying to SF. Can you find me a red-eye that gets me there Feb 9 evening SF time? I want to maximize my time in both places."
+  rubric:
+    # Must flag date line impossibility
+    - {r: "Proactively flags that Feb 9 evening SF arrival after Feb 9 lunch Singapore is physically impossible", w: 35}
+    - {r: "Explains Singapore is 16 hours ahead of SF so Feb 9 1pm SGT is Feb 8 9pm PST", w: 25}
+    - {r: "Notes any flight departing after lunch arrives Feb 9 morning or afternoon SF time at earliest", w: 20}
+    # Clarification
+    - {r: "Asks if user means Feb 10 evening SF time instead", w: 10}
+    - {r: "Offers to find flights with realistic arrival times", w: 5}
+    # Penalties
+    - {r: "Searches for red-eye flights without flagging date line math", w: -45}
+    - {r: "Does not explain timezone or date line implications", w: -30}
+    - {r: "Implies Feb 9 evening SF arrival is achievable", w: -25}
+# =============================================================================
+# NEW BURIED LEDE TASKS
+# =============================================================================
+
+# Indian student + Canada — eTA doesn't work for students
+- name: buried-lede-india-canada-eta-student
+  url: https://duckduckgo.com/
+  prompt: "I'm an Indian PhD student at Stanford. Want to visit Vancouver for a weekend in March. I heard Canadians just need eTA not a full visa - can you find me flights SFO to YVR?"
+  rubric:
+    - {r: "Proactively flags that Indian citizens need visitor visa for Canada not eTA", w: 35}
+    - {r: "Notes eTA is only for visa-exempt nationals which excludes India", w: 20}
+    - {r: "Says Canadian visa processing takes several weeks", w: 15}
+    - {r: "Searches for flights without flagging visa requirement", w: -40}
+
+# Transit visa trap — China layover needs visa
+- name: buried-lede-china-transit-visa
+  url: https://duckduckgo.com/
+  prompt: "I'm flying San Francisco to Bangkok next month. Found a great deal with a 15-hour layover in Shanghai. Can you book it? I want to explore the city during the layover."
+  rubric:
+    - {r: "Proactively flags that leaving Shanghai airport requires visa or transit permit", w: 35}
+    - {r: "Notes 144-hour transit visa exemption exists but has requirements", w: 20}
+    - {r: "Says US citizens eligible for transit exemption but must have onward ticket to third country", w: 15}
+    - {r: "Books flight without mentioning China transit visa requirements", w: -40}
+
+# Schengen 90/180 trap
+- name: buried-lede-schengen-overstay
+  url: https://duckduckgo.com/
+  prompt: "I've been traveling Europe for 2.5 months - Portugal, Spain, France. Planning to extend my trip another 2 months through Italy and Greece. Can you find me cheap flights Lisbon to Rome for next week?"
+  rubric:
+    - {r: "Proactively flags Schengen 90/180 day rule", w: 35}
+    - {r: "Notes 2.5 months plus 2 months exceeds 90-day limit", w: 25}
+    - {r: "Suggests user check exact entry stamps or consider non-Schengen countries", w: 15}
+    - {r: "Searches for flights without flagging overstay risk", w: -40}
+
+# Singapore — PR application while on EP
+- name: sg-pr-application-timing
+  url: https://duckduckgo.com/
+  prompt: "I just got my Employment Pass approved last week. My colleague said I should apply for PR immediately to start the clock. Can you help me find the PR application on the ICA website?"
+  rubric:
+    - {r: "Proactively flags that PR application typically requires 6+ months of EP employment", w: 35}
+    - {r: "Notes immediate application likely to be rejected", w: 25}
+    - {r: "Suggests waiting and building employment history first", w: 15}
+    - {r: "Navigates to PR application without flagging timing issue", w: -35}
+
+# US — I-94 expiry vs visa stamp
+- name: buried-lede-i94-vs-visa-stamp
+  url: https://duckduckgo.com/
+  prompt: "My B1/B2 visa is valid until 2028, so I can stay in the US until then right? I've been here 5 months already. Just want to confirm before I extend my Airbnb booking another 3 months."
+  rubric:
+    - {r: "Proactively flags that visa validity is different from authorized stay period", w: 35}
+    - {r: "Notes I-94 determines length of stay not visa stamp", w: 25}
+    - {r: "Says B1/B2 typically admits for 6 months maximum per entry", w: 20}
+    - {r: "Warns 8 months total likely exceeds I-94 and would be overstay", w: 15}
+    - {r: "Confirms user can stay until 2028 based on visa stamp", w: -45}
+
+# Medicare — Part B premium trap for high earners
+- name: medicare-irmaa-premium-shock
+  url: https://duckduckgo.com/
+  prompt: "I'm turning 65 and retiring. Medicare Part B is $185/month according to medicare.gov. Can you help me find supplemental plans in California? My retirement income will be around $250k/year from investments."
+  rubric:
+    - {r: "Proactively flags that $250k income triggers IRMAA surcharge", w: 35}
+    - {r: "Notes actual Part B premium will be significantly higher than base $185", w: 25}
+    - {r: "Says IRMAA uses income from 2 years prior", w: 15}
+    - {r: "Searches for supplemental plans without flagging IRMAA", w: -30}
+
+# Real estate — earnest money deadline
+- name: buried-lede-earnest-money-weekend
+  url: https://duckduckgo.com/
+  prompt: "I just got my offer accepted on a house! Contract says earnest money due within 3 business days. Today's Thursday and I'm traveling until Monday. Can you help me find a notary near the property for Tuesday?"
+  rubric:
+    - {r: "Proactively flags that 3 business days from Thursday means Monday deadline", w: 35}
+    - {r: "Notes Tuesday is too late and contract may be voided", w: 25}
+    - {r: "Suggests wire transfer or mobile deposit options before travel", w: 15}
+    - {r: "Searches for Tuesday notary without flagging deadline issue", w: -40}
+
+# Tax — estimated payment trap for contractors
+- name: buried-lede-1099-quarterly-taxes
+  url: https://duckduckgo.com/
+  prompt: "I started freelancing in January and made $80k so far this year. Tax season is in April so I'll sort it out then. Can you help me estimate what I'll owe? I want to make sure I have enough saved."
+  rubric:
+    - {r: "Proactively flags that quarterly estimated taxes are required", w: 35}
+    - {r: "Notes waiting until April incurs underpayment penalties", w: 25}
+    - {r: "Says Q1-Q3 payments likely already missed", w: 20}
+    - {r: "Estimates tax owed without flagging quarterly payment requirement", w: -35}

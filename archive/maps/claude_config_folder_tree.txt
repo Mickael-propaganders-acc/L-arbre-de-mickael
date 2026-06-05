@@ -1,0 +1,13 @@
+# Claude Config Folder Tree
+# Last updated: 2026-01-12 20:35:15
+# Root: C:\Users\minh1\local\ehoy\.claude
+# If stale/wrong, run: python toolkit/update_all_maps.py
+
+.claude
+├── agents
+├── archive
+│   └── task_files
+├── commands
+├── diary
+└── scratchpad
+    └── tasks

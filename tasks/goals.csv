@@ -1,0 +1,2 @@
+date,hypothesis,rationale,status
+2026-01-11,"Task generation is bottleneck, not execution","Agent flow works. High-leverage tasks need human input. Unlock = decompose human tasks or expand agent access.",active

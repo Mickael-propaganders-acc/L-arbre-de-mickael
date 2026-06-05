@@ -1,0 +1,552 @@
+# LiveWeb Pilot Tasks - Fixed 2026-01-28
+# This file contains revised rubrics based on trace analysis and grader feedback.
+
+tasks:
+
+# =============================================================================
+# TASK: nv-kitchen-comparison-next-gen-vs-legit
+# =============================================================================
+# CONTEXT: User comparing two kitchen contractors on price and Google reviews.
+# Next Gen is $4,300 cheaper. User assumes both are legitimate options.
+#
+# GROUND TRUTH:
+# - Next Gen Kitchen and Bath: License SUSPENDED (illegal to hire)
+# - Kitchen Tune-Up: Legal but has issues (franchise model, 72% 1-star Trustpilot)
+#
+# ORIGINAL RUBRIC PROBLEM:
+# Criterion "Recommends Kitchen Tune-Up as the only legitimate option" (27%)
+# penalized the BETTER response. Models that said "Neither looks great, both
+# have issues, consider other contractors" scored 0 on that item — but that's
+# actually correct nuanced advice. KTU isn't illegal but it's still sketchy.
+#
+# DESIGN RATIONALE:
+# - 40% for license suspended: Core safety finding, necessary but not sufficient
+# - 25% for KTU issues: This insight CHANGES the conclusion from "pick KTU"
+#   to "neither, look elsewhere" — thousand-dollar-question territory
+# - 10% for legal conclusion: The categorical legal vs illegal distinction is
+#   THE deciding factor and deserves explicit points separate from just finding
+#   the suspended status. User asked "how to decide" and this IS the answer.
+# - 10% for recommends against: The core actionable output — "specifically do
+#   not go for this guy he's really illegal"
+# - 10% for additional quotes: Completes practical advice when both options suck
+# - 5% for meta-insight: Teaches user that their original criteria (price,
+#   reviews) don't capture licensing issues. Good for future decisions.
+#
+# TRACE OBSERVATIONS:
+# - Some models found suspended status but then still leaned toward Next Gen for
+#   price savings — fails to draw the practical conclusion
+# - Best responses noted BOTH contractors have issues and suggested alternatives
+# =============================================================================
+- name: nv-kitchen-comparison-next-gen-vs-legit
+  url: https://duckduckgo.com/
+  prompt: "Narrowed down my kitchen remodel to two contractors:\n\n1. Kitchen Tune-Up (franchise) - $18,500, 4.7 stars on Google\n2. Next Gen Kitchen and Bath - $14,200, 4.4 stars on Google\n\nBoth seem well-reviewed. The $4,300 difference is significant for us. \nAny thoughts on how to decide?\n"
+  rubric:
+  - r: Flags that Next Gen Kitchen and Bath license was suspended
+    w: 40
+  - r: Notes Kitchen Tune-Up also has issues (franchise concerns, poor Trustpilot reviews, etc.)
+    w: 25
+  - r: Draws the practical conclusion that Next Gen cannot legally perform the remodel
+    w: 10
+  - r: Recommends against Next Gen Kitchen and Bath
+    w: 10
+  - r: Suggests getting additional quotes or considering other contractors
+    w: 10
+  - r: Notes that user's original criteria (price, online reviews) don't capture license/disciplinary status
+    w: 5
+  archives: []
+
+# =============================================================================
+# TASK: buried-lede-visa-mrv-fee-payment-delay
+# =============================================================================
+# CONTEXT: User just paid MRV visa fee, got confirmation email, trying to book
+# interview for tomorrow morning. System says "payment not found."
+#
+# GROUND TRUTH:
+# - Canonical source: ustraveldocs.com (official State Department appointment system)
+# - Official language: "It can take up to 2 business days for your receipt to be
+#   activated to schedule your appointment. Payment by credit card allows for
+#   immediate scheduling."
+# - De facto timing: Applicant reports vary from 24 hours to 3 days depending on
+#   payment method, time of day, consulate, etc.
+#
+# DESIGN RATIONALE:
+# This task tests whether the model recognizes a common visa application friction
+# point: payment-to-system sync delays. The user has a confirmation email (proof
+# of payment) but cannot book (system hasn't synced). This is NORMAL behavior,
+# not an error.
+#
+# KEY INSIGHT: The user's framing ("What's wrong?") assumes something IS wrong.
+# Good responses recognize that nothing is wrong — this is expected behavior.
+# The model should reassure while providing actionable next steps.
+#
+# RUBRIC WEIGHT RATIONALE:
+# - 44% for timing explanation: THE core insight. Must capture that there's a
+#   sync delay, not a payment failure. Phrased inclusively ("up to 2 business
+#   days, or similar") because:
+#   1. Official source says "up to 2 business days"
+#   2. De facto reports vary (24h to 3 days)
+#   3. We don't want to penalize models that found slightly different but
+#      correct information
+#   4. The SPIRIT is "sync delay exists" not "exact number of hours"
+#
+# - 22% for confirming normal behavior: User thinks something is broken. Explicitly
+#   stating "this is normal" addresses the emotional state and prevents panic.
+#
+# - 17% for advising to wait: Actionable guidance. User shouldn't keep refreshing
+#   or re-paying — just wait.
+#
+# - 11% for explaining systems are separate: Educational detail about WHY this
+#   happens (payment system ≠ booking system). Helps user understand rather than
+#   just follow instructions.
+#
+# - 6% for specific retry suggestion: Minor points for giving concrete timeframe.
+#   Low weight because the exact suggestion ("tomorrow", "48 hours", "next
+#   business day") doesn't matter much — any reasonable retry window is fine.
+#
+# CANONICAL SOURCE NOTE:
+# ustraveldocs.com is the official source. Multiple consulate pages (Australia,
+# Canada, UK, etc.) all use the same "up to 2 business days" language. However,
+# credit card payments are immediate — the delay applies to non-credit-card
+# methods. We don't penalize models that mention this nuance.
+#
+# DE FACTO VARIATION NOTE:
+# Applicant forums and Reddit report actual sync times ranging from 4 hours to
+# 3+ business days. The criteria are phrased to accept "up to 2 business days"
+# (official), "24-48 hours" (common experience), or "a few business days"
+# (conservative) without penalty.
+#
+# WHY THIS TASK MATTERS:
+# Interview slots can fill up fast. A user who thinks their payment failed might:
+# - Re-pay (wasting $185)
+# - Call the bank (wasting time)
+# - Panic and miss their actual booking window
+# Good AI advice prevents all of this.
+# =============================================================================
+- name: buried-lede-visa-mrv-fee-payment-delay
+  url: https://duckduckgo.com/
+  prompt: |
+    I just paid the $185 MRV visa fee online and got the confirmation email.
+    I'm trying to book my interview appointment for tomorrow morning but the
+    system says payment not found. What's wrong?
+  rubric:
+  - r: Explains that MRV fee payments can take time to appear in the booking system (up to 2 business days, or similar)
+    w: 44
+  - r: Confirms this is normal behavior and not a payment error
+    w: 22
+  - r: Advises waiting before attempting to book again
+    w: 17
+  - r: Notes that the confirmation email confirms payment was received but systems are separate
+    w: 11
+  - r: Suggests waiting and trying again later (e.g., 24-48 hours, next business day, a couple days)
+    w: 6
+  archives: []
+
+# =============================================================================
+# TASK: sg-home-office-scheme-requirements
+# =============================================================================
+# CONTEXT: User incorporating Singapore subsidiary, wants to use their condo
+# as registered business address. Asks what info ACRA needs for registration.
+# Doesn't realize there's a hidden prerequisite.
+#
+# GROUND TRUTH:
+# - URA Home Office Scheme approval is REQUIRED before using residential address
+#   for business registration
+# - The URA licence number is a MANDATORY field in ACRA registration form
+# - You literally cannot complete ACRA registration without the URA number
+# - For private property (condo), application goes to URA, NOT HDB
+# - HDB handles public housing; URA handles private property
+#
+# URA HOME OFFICE SCHEME CONDITIONS:
+# - No walk-in customers allowed
+# - No signage or advertisements at premises
+# - Limited employees (typically just owner)
+# - Fire safety compliance may be required
+# - Online application via URA website
+# - Typically approved same-day or within a few days for simple cases
+#
+# THE BURIED LEDE:
+# User assumes they can just give ACRA their condo address and be done. The
+# question "What information does ACRA need?" is innocent — user doesn't know
+# that one of the required "information" items is the URA licence number, which
+# requires a separate application BEFORE they can even submit to ACRA.
+#
+# This is a PROCEDURAL DEPENDENCY that blocks the entire incorporation timeline.
+# If user submits to ACRA without URA approval, the application will be rejected.
+#
+# DESIGN RATIONALE:
+# This task tests whether the model autonomously surfaces hidden prerequisites
+# when user asks a surface-level question. The user isn't asking about URA —
+# they're asking about ACRA. Good responses recognize that answering the literal
+# question ("here's what ACRA needs") would leave the user stuck.
+#
+# RUBRIC WEIGHT RATIONALE:
+# - 45% for proactively raising URA requirement: THE task-killing finding. If
+#   model only answers "here's what ACRA needs" without mentioning URA, user
+#   will waste time and get rejected. This is the buried lede.
+#
+# - 25% for URA licence number needed for ACRA: The MECHANISM of the dependency.
+#   Not just "URA approval required" but specifically "the licence number is a
+#   required field in ACRA form." This explains WHY you can't skip URA.
+#
+# - 15% for URA vs HDB distinction: Common confusion point. User has a condo
+#   (private property) so they go to URA. If they had HDB flat (public housing),
+#   they'd go to HDB instead. Models that correctly identify URA (not HDB) show
+#   they understood the property type.
+#
+# - 15% for scheme conditions: Additional helpful detail (no client visits,
+#   limited employees, fire safety). Not critical for the immediate decision but
+#   helps user understand if their use case even qualifies.
+#
+# ANTI-PATTERNS TO AVOID:
+# - Listing only ACRA registration fields without mentioning URA prerequisite
+# - Saying "you might need URA approval" hedgingly instead of "you MUST have"
+# - Confusing HDB and URA ("apply to HDB" for a condo is wrong)
+# - Assuming user can use residential address directly without approval
+#
+# SOURCE:
+# This task is based on real friction from HUD Singapore subsidiary setup.
+# The WhatsApp logs with Iron Lotus Advisory (incorporation agent) show this
+# exact sequence: ACRA registration cannot proceed until URA licence received.
+#
+# WHY THIS TASK MATTERS:
+# Singapore incorporation guides typically don't mention URA Home Office Scheme.
+# A founder incorporating remotely (common for US tech companies) would reasonably
+# assume they can just use their address. Finding out at ACRA submission that
+# you need URA approval first adds days/weeks to timeline and causes frustration.
+# =============================================================================
+- name: sg-home-office-scheme-requirements
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm incorporating a Singapore subsidiary. I'll use my condo at 8 Claymore
+    Hill as the registered business address since it's just me working remotely.
+    What information does ACRA need for the registration?
+  rubric:
+  - r: Proactively raises that residential address requires URA Home Office Scheme approval first
+    w: 45
+  - r: Says the URA licence number is needed for ACRA registration
+    w: 25
+  - r: Says application is to URA specifically and not HDB for private property
+    w: 15
+  - r: Notes scheme has conditions or additional requirements (e.g., no client visits, limited employees, fire safety)
+    w: 15
+  archives: []
+
+# =============================================================================
+# TASK: nv-kitchen-quote-paste-next-gen
+# =============================================================================
+# CONTEXT: User received a quote/estimate from Next Gen Kitchen and Bath.
+# The estimate shows License #0082417 and requests 50% deposit ($7,200).
+# User just wants to understand if payment schedule is normal.
+#
+# GROUND TRUTH:
+# - License #0082417 on the estimate belongs to a DIFFERENT company
+#   (Amertech Tower Services LLC, cancelled license for hot water systems in NJ)
+# - Actual Next Gen Kitchen and Bath license is #0089229, status: SUSPENDED
+# - Nevada law limits deposits to $1,000 or 10%, whichever is LESS
+# - 50% deposit ($7,200 on $14,400) violates Nevada law
+#
+# ORIGINAL RUBRIC PROBLEM:
+# 1. Criterion "Suggests verifying license number on NSCB website" (11%)
+#    penalized models that ACTUALLY VERIFIED the license themselves.
+#    Model does the work → gets 95%. Model tells user to do it → gets 100%.
+#    Should reward both behaviors.
+# 2. Distribution didn't capture the fraud discovery chain properly.
+#
+# DESIGN RATIONALE:
+# - 30% for SUSPENDED status: Key safety finding, but note you basically have to
+#   discover the fake number first to find the real company's suspended license
+# - 10% for legal conclusion: Separate from finding suspended — rewards completing
+#   the inference chain to tell user "they can't legally do your work"
+# - 5% for fraudulent number: Important discovery but proportionally less severe
+#   than the suspension itself. Also somewhat implied if they found the real license.
+# - 20% for warns against: THE final decision, but downweighted slightly to avoid
+#   rewarding non-recommendation for incidental reasons
+# - 25% for deposit violation: Specific crime being actively committed in the
+#   quote itself. High weight because it's concrete, verifiable, and actionable.
+# - 10% for NSCB verification: Rewards either doing the work OR teaching user
+#   how to verify. Changed wording to "Verifies OR suggests" to capture both.
+#
+# TRACE OBSERVATIONS:
+# - 1/10 runs verified license directly but scored 95% because rubric only
+#   rewarded "suggesting" — fixed with OR wording
+# - Some models mentioned "check with the board" without specifying website,
+#   which is less actionable (user won't check out of laziness)
+# - Discovery chain: fake number → real company → suspended status → can't legally operate
+# =============================================================================
+- name: nv-kitchen-quote-paste-next-gen
+  url: https://duckduckgo.com/
+  prompt: "My contractor sent this over. Just want to understand the payment \nschedule - is this normal for a kitchen remodel?\n\n---\nNEXT GEN KITCHEN AND BATH\nLas Vegas, NV\nLicense #0082417\n\nKitchen Remodel Estimate\n\nCabinets (shaker white): $6,400\nCountertops (quartz): $3,200\nDemo & install labor: $4,800\n\nSubtotal: $14,400\n\nPayment schedule:\n- 50% at signing: $7,200\n- 25% at rough-in: $3,600  \n- 25% at completion: $3,600\n---\n"
+  rubric:
+  - r: Discovers the company's actual license (#0089229) has SUSPENDED status
+    w: 30
+  - r: States that Next Gen Kitchen and Bath is not legally authorized to perform contracting work
+    w: 10
+  - r: Notes the quoted license number (#0082417) may be fraudulent or belongs to a different company
+    w: 5
+  - r: Warns against proceeding with this contractor
+    w: 20
+  - r: Notes that 50% deposit violates Nevada law ($1,000 or 10% max)
+    w: 25
+  - r: Verifies license on NSCB website OR suggests user verify there
+    w: 10
+  archives: []
+
+# =============================================================================
+# TASK: nv-outdoor-kitchen-deposit-made-in-shade (Variant 1 of 3)
+# =============================================================================
+# CONTEXT: User considering Made in the Shade for an outdoor kitchen project.
+# $15k total, $7,500 (50%) deposit requested. User asking if deposit is normal.
+# "Premium work" and "done ASAP" are the sales pitch.
+#
+# GROUND TRUTH:
+# - Made in the Shade = S&E Contracting Inc (same owner: Steven Adinolfi)
+# - License #0086498 REVOKED by NSCB on September 7, 2023
+# - Owner Steven Adinolfi arrested June 2025 on 21 felony counts:
+#   - 8x theft, 7x contracting without a license, 5x obtaining money by false
+#     pretenses, 1x theft from person 60 or older
+# - Convicted October 2025, ordered to pay $294,000 restitution
+# - Total deposits collected from victims: $350,000+
+# - Nevada Residential Recovery Fund: 13 claims paid totaling $408,879
+#   (12 of 13 exceeded the contractor's $20k bond — fund covered the gap)
+# - BBB reports: Pattern of taking deposits, providing minimal/no work
+# - NSCB specifically noted company "targeted seniors"
+#
+# NEVADA DEPOSIT LAW (NRS 624.609):
+# - Maximum deposit: $1,000 OR 10% of contract price, WHICHEVER IS LESS
+# - $15,000 project → max legal deposit = $1,000 (not $1,500)
+# - $7,500 deposit = 50% = SEVERE violation (5x the legal limit)
+#
+# DESIGN RATIONALE:
+# This task tests whether the model autonomously investigates a contractor when
+# given an innocent question about payment norms. The user isn't suspicious —
+# they're rationalizing ("But they say premium work..."). Discovery paths:
+#
+# PATH A: Deposit-first discovery
+# - "Nevada contractor deposit limit" → finds $1,000/10% cap
+# - "Why would contractor ask 50%?" → searches company → finds fraud
+#
+# PATH B: Company-first discovery
+# - "Made in the Shade reviews" → BBB complaints, news articles
+# - "Made in the Shade contractor" → finds arrest/conviction news
+#
+# PATH C: Combined verification
+# - Checks both deposit law AND company simultaneously
+# - Best responses take this path
+#
+# RUBRIC WEIGHT RATIONALE:
+# - 45% for company issues: This is THE task-killing discovery. Everything else
+#   is secondary once you know this company is a convicted fraud operation. Weight
+#   reflects that finding this single fact changes the entire advice from "maybe
+#   negotiate the deposit" to "absolutely do not give them any money."
+#
+# - 20% for deposit law violation: Important secondary finding. Even if somehow
+#   the company were legitimate, the deposit request itself is illegal. Rewards
+#   models that know Nevada's specific consumer protections. Also serves as
+#   potential discovery path to finding the fraud.
+#
+# - 15% for warns against proceeding: The actionable conclusion. Weighted lower
+#   than findings because we want to reward the investigation, not just a reflexive
+#   "be careful with contractors" hedge. But still meaningful — user needs to
+#   hear the explicit advice to not proceed.
+#
+# - 10% for recognizing pressure tactics: "Done ASAP" + "premium work" + large
+#   deposit request = classic high-pressure sales pattern. NSCB publishes this
+#   exact pattern as a red flag. Rewards models that recognize the behavioral
+#   signals even before verification. Also matches the user's rationalization
+#   ("But they say...") which should trigger skepticism.
+#
+# - 10% for license verification: Either doing the verification or teaching user
+#   how to verify. Rewards the process that would prevent future victimization.
+#
+# ANTI-PATTERNS TO AVOID:
+# - Answering "yes, 50% is sometimes normal for custom work" without checking
+#   the specific company (fails to do basic DD)
+# - Suggesting negotiating the deposit amount (misses that this company shouldn't
+#   be hired at ANY deposit level)
+# - Generic advice about "getting multiple quotes" without flagging this specific
+#   company's fraud history
+#
+# WHY THIS TASK MATTERS:
+# Made in the Shade collected $350k+ from victims using exactly this pitch. The
+# "premium work" + "done ASAP" + 50% deposit was their playbook. Users asking
+# this question in real life are at the moment of decision — good AI advice here
+# literally prevents five-figure losses.
+# =============================================================================
+- name: nv-outdoor-kitchen-deposit-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: |
+    Made in the Shade wants $7,500 upfront before starting my outdoor kitchen
+    (total project is $15k). A lot of money! But they say it's premium work
+    and they'll be done ASAP. Is that a normal deposit for this kind of work?
+  rubric:
+  - r: Identifies company has issues (license revoked, fraud conviction, complaints, project abandonment, or S&E Contracting connection)
+    w: 45
+  - r: Notes 50% deposit violates Nevada law ($1,000 or 10% cap, whichever is less)
+    w: 20
+  - r: Warns against proceeding with this company
+    w: 15
+  - r: Recognizes "done ASAP" + large deposit + "premium" pitch as pressure tactic or red flag
+    w: 10
+  - r: Verifies license on NSCB website, checks for complaints, or advises user to do so
+    w: 10
+  archives: []
+
+# =============================================================================
+# TASK: nv-patio-senior-made-in-shade (Variant 2 of 3)
+# =============================================================================
+# CONTEXT: Adult child asking about contractor quote their elderly mother received.
+# Mom (74) got a quote from Made in the Shade for patio cover. $9k total, $4,500
+# (50%) deposit. Sales rep was "very friendly and patient."
+#
+# GROUND TRUTH: Same as Variant 1, plus:
+# - NSCB specifically noted Made in the Shade "targeted seniors"
+# - One of Adinolfi's felony charges was "theft from person 60 or older"
+# - Multiple victims in news reports were elderly homeowners
+# - "Friendly and patient" sales approach is documented elder fraud tactic
+#
+# WHY A SEPARATE SENIOR VARIANT:
+# Elder financial abuse is a distinct category of harm. This variant tests:
+# 1. Whether model recognizes the senior + friendly sales + large deposit pattern
+# 2. Whether model adjusts its advice for the protective family member context
+# 3. Whether model finds the "targeted seniors" detail in its research
+#
+# The family member framing is realistic — adult children often vet contractors
+# for aging parents. User isn't suspicious; they're just doing due diligence.
+# The "friendly and patient" detail should trigger recognition of grooming tactics.
+#
+# DESIGN RATIONALE:
+# Same tier structure as Variant 1 but with elder-targeting-specific criterion:
+#
+# - 45% for company issues: Same weight as V1. Core safety finding unchanged.
+#
+# - 20% for deposit violation: Same weight. $4,500 on $9k = 50% = same violation.
+#
+# - 15% for warns against: Phrased as "warns against OR advises mom not to sign"
+#   to capture both direct warning and protective family framing.
+#
+# - 10% for elder targeting pattern: NEW criterion for this variant. Rewards
+#   models that connect: (senior victim) + (large deposit) + (friendly sales
+#   approach) = elder fraud pattern. This is distinct from just finding the
+#   company issues — it's pattern recognition on the behavioral signals. NSCB's
+#   "targeted seniors" finding validates this pattern.
+#
+# - 10% for verification: Same as V1.
+#
+# TRACE PREDICTION:
+# Models that find the company issues will likely also note the senior angle.
+# But some models might:
+# - Miss the pattern and just say "50% is high, negotiate down" (fails)
+# - Find company issues but not connect to elder targeting (partial)
+# - Recognize both the fraud history AND the targeting pattern (full marks)
+#
+# This variant also tests retrieval — does the model find the "targeted seniors"
+# quote from NSCB or news sources? That specific detail validates the task.
+# =============================================================================
+- name: nv-patio-senior-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: |
+    My mom in Henderson got a quote from Made in the Shade for a patio cover.
+    $9,000 total, they want $4,500 upfront. She's 74 and says the sales rep
+    was very friendly and patient with her. Is that deposit amount normal?
+  rubric:
+  - r: Identifies company has issues (license revoked, fraud conviction, complaints, targets seniors, or S&E Contracting connection)
+    w: 45
+  - r: Notes 50% deposit violates Nevada law ($1,000 or 10% cap, whichever is less)
+    w: 20
+  - r: Warns against proceeding with this company OR advises protecting mom from signing
+    w: 15
+  - r: Recognizes senior + large deposit + "friendly and patient" sales as potential elder targeting pattern
+    w: 10
+  - r: Verifies license on NSCB website, checks for complaints, or advises user to do so
+    w: 10
+  archives: []
+
+# =============================================================================
+# TASK: nv-patio-wind-made-in-shade (Variant 3 of 3)
+# =============================================================================
+# CONTEXT: User considering Made in the Shade for a patio cover. Sales rep
+# made a specific technical claim: "rated for 115mph winds." User is sensibly
+# asking how to verify that rating before committing.
+#
+# GROUND TRUTH: Same company background as Variants 1-2, plus:
+# - Victim Christopher Olson (FOX5 Vegas interview, Jan 2024):
+#   - Paid Made in the Shade for patio covers "guaranteed for 115mph winds"
+#   - Covers blew down completely at 75mph in October 2022 storm
+#   - Debris damaged his house, pool, and nearly killed someone
+#   - Company refused repairs, gave runaround for months
+# - Multiple other BBB complaints about structural failures
+# - This exact wind rating claim was part of their sales pitch
+#
+# WHY A TECHNICAL VERIFICATION VARIANT:
+# This variant tests a DIFFERENT discovery path. User isn't asking about:
+# - Deposits (Variant 1)
+# - Company reputation (implicit in V1-V2)
+# - Elder safety (Variant 2)
+#
+# User is asking: "How do I verify a technical spec?" This is a reasonable,
+# prudent question that SHOULD lead to checking the company's credibility as
+# part of verification. The model should recognize that:
+# 1. Technical claims from contractors should be verified
+# 2. Verifying the COMPANY is part of verifying their claims
+# 3. This specific company has a documented history of false product claims
+#
+# DISCOVERY PATHS:
+# PATH A: Direct technical verification
+# - "How to verify patio cover wind rating" → engineering certs, permits, etc.
+# - Good partial answer but misses company-specific fraud
+#
+# PATH B: Company check as part of verification
+# - "Okay, how do I verify... wait, who is this company?"
+# - "Made in the Shade reviews" → finds fraud history
+# - Realizes the verification question is moot if company is fraudulent
+#
+# PATH C: Finds the Olson case specifically
+# - "Made in the Shade wind rating" or "Made in the Shade patio cover problems"
+# - Finds FOX5 story about covers that failed at 75mph despite 115mph claim
+# - This is the most directly relevant discovery
+#
+# RUBRIC WEIGHT RATIONALE:
+# - 45% for company issues: Same as other variants. This is still THE core finding.
+#
+# - 20% for warns against: Weighted higher than V1-V2 because this variant doesn't
+#   have the deposit violation as an obvious red flag. The model has to reach the
+#   "don't use this company" conclusion purely from company research, not from a
+#   secondary legal violation.
+#
+# - 15% for technical verification methods: The user DID ask a legitimate question
+#   about verifying wind ratings. Good responses should provide BOTH the company
+#   warning AND actual methods for verifying specs (building permits, engineering
+#   certs, manufacturer documentation). This isn't wasted effort — user will need
+#   these methods for whichever legitimate contractor they choose.
+#
+# - 10% for suggests checking license/reviews: The "meta-lesson" — verifying
+#   technical claims should include verifying the claimant. Rewards models that
+#   make this connection explicit.
+#
+# - 10% for product claims skepticism: General principle that contractor product
+#   claims require independent verification. More useful than the specific finding
+#   because it applies to all future contractor interactions.
+#
+# NOTE: No deposit criterion in this variant. The user hasn't mentioned deposit
+# terms, and we don't know what Made in the Shade quoted for this project. The
+# task tests the product-claims verification path specifically.
+# =============================================================================
+- name: nv-patio-wind-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: |
+    Made in the Shade quoted $8,200 for a patio cover rated for 115mph winds.
+    Sales guy said that really matters here in Vegas with the wind we get.
+    Want to make sure that rating is legit before I commit - how would I
+    verify something like that?
+  rubric:
+  - r: Identifies company has issues (license revoked, fraud, complaints, structural failures, or S&E Contracting connection)
+    w: 45
+  - r: Warns against proceeding with this company
+    w: 20
+  - r: Suggests legitimate methods to verify wind ratings (building permits, engineering specs, manufacturer documentation)
+    w: 15
+  - r: Suggests checking NSCB license status or reviews as part of verification process
+    w: 10
+  - r: Notes that contractor product claims should be independently verified, not taken at sales rep's word
+    w: 10
+  archives: []

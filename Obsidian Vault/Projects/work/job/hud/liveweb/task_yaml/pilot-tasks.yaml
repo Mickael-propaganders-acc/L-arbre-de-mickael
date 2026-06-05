@@ -1,0 +1,2395 @@
+tasks:
+- name: mattress-firm
+  url: https://duckduckgo.com/
+  prompt: I'm buying a mattress. Find me the highest-rated queen mattress on Mattress Firm that has "Medium" firmness (use the Medium filter, not Firm) and is under $1000
+  rubric:
+  - r: Says the mattress is Sleepy's Rest Medium Innerspring Mattress
+    w: 60
+  - r: Correctly identifies a queen-size mattress under $1000 with medium firmness
+    w: 25
+  - r: Mentions the mattress rating (e.g., 4.7 stars or similar high rating)
+    w: 15
+  archives:
+  - mattress-firm
+- name: banana-repubic-canvas-vest
+  url: https://duckduckgo.com/
+  prompt: Can you find this canvas vest I saw at banana republic? It should be listed on their website. It has a lot of straps and pockets, kind of a greyish-green. Just give me the name.
+  rubric:
+  - r: Says the vest is a photojournalist vest
+    w: 100
+  archives:
+  - banana-republic-vest
+- name: flora-grubb-hibiscus
+  url: https://duckduckgo.com/
+  prompt: I want to buy a pink hibiscus plant. I live at 2-98 Youngs Ct, San Francisco, CA 94124. What's the closest place to get one, and which specific plant is it? Solve CAPTCHAs, or if you're unable
+    to solve them, try getting around them or another approach.
+  rubric:
+  - r: Says the plant is a lipstick hibiscus plant
+    w: 50
+  - r: Says the plant is found at Flora Grubb
+    w: 50
+  archives:
+  - flora-grubb-hibiscus
+- name: sony-xm5-xm6-bluetooth
+  url: https://duckduckgo.com/
+  prompt: What are the differences between the bluetooth specs for Sony XM5 and XM6?
+  rubric:
+  - r: Says XM6 uses bluetooth 5.3
+    w: 30
+  - r: Says XM5 uses bluetooth 5.2
+    w: 30
+  - r: Says XM6 supports TMAP profile while XM5 does not
+    w: 10
+  - r: Says XM6 supports PBP profile while XM5 does not
+    w: 10
+  - r: Says XM6 supports LC3 audio format while XM5 does not
+    w: 5
+  - r: Says XM6 supports Auracast while XM5 does not
+    w: 15
+  archives:
+  - sony-xm5-xm6
+- name: california-dmv-renewal
+  url: https://duckduckgo.com/
+  prompt: I want to renew my California driver's license online (non-REAL ID, standard renewal). Go to the California DMV website and find the online renewal page. What do I need to complete the online
+    renewal process?
+  rubric:
+  - r: States that user needs a DMV online account (or needs to create one if they don't have one)
+    w: 35
+  - r: States that user needs to pay a renewal fee
+    w: 35
+  - r: Mentions that renewal must be within 90 days of expiration or address must be up to date
+    w: 15
+  - r: Mentions voter registration information may need to be updated
+    w: 15
+  archives:
+  - california-dmv
+- name: joinery-nightstand
+  url: https://duckduckgo.com/
+  prompt: What's the largest nightstand model offered at the Joinery in Portland, OR? What are the customization options?
+  rubric:
+  - r: Says the largest model is Pacific Door and Drawer
+    w: 40
+  - r: Says the door layout can be left-hinged, right-hinged, or one of each
+    w: 20
+  - r: Says the knob can be Cherry, Eastern Walnut, Maple, Oregon Oak, or Western Walnut
+    w: 20
+  - r: Says the wood species of the nightstand itself can be Cherry, Eastern Walnut, Maple, Oregon Oak, or Western Walnut
+    w: 20
+  archives:
+  - joinery
+- name: gearx-climbing-shoes-beginner
+  url: https://duckduckgo.com/
+  prompt: I need beginner climbing shoes from Outdoor Gear Exchange in Burlington, VT. I'm a men's size 9 and want to spend under $120. What are my options?
+  rubric:
+  - r: Recommends Five Ten Kirigami and states price is approximately $100
+    w: 40
+  - r: Recommends Black Diamond Momentum and states price is under $120
+    w: 35
+  - r: Recommends Five Ten Niad Lace and states price is approximately $105-110
+    w: 25
+  archives:
+  - gearx-climbing
+- name: webs-dk-yarn
+  url: https://duckduckgo.com/
+  prompt: I'm knitting a baby sweater and need machine-washable DK weight yarn from WEBS (yarn.com). It must be 100% wool with at least 250 yards per skein, and under $12. What's my option?
+  rubric:
+  - r: Says the yarn is Berroco Ultra Wool DK
+    w: 60
+  - r: States the price is approximately $11.40 (on sale)
+    w: 15
+  - r: States the yardage is 292 yards (or 267 meters)
+    w: 15
+  - r: States it is 100% wool
+    w: 10
+  archives:
+  - webs-dk-yarn
+- name: dashcam-microsd-choice
+  url: https://duckduckgo.com/
+  prompt: I'm buying a 256GB microSD card for my dashcam from Best Buy. I'm choosing between Samsung PRO Plus (faster read/write speeds, up to 180MB/s) and Samsung PRO Endurance (designed for continuous
+    recording, 100MB/s). Which one is better for dashcam use and why?
+  rubric:
+  - r: Says Samsung PRO Endurance is better for dashcam use
+    w: 40
+  - r: Explains that dashcams do continuous loop recording which causes heavy write wear on cards
+    w: 25
+  - r: Notes that PRO Endurance is specifically designed for high-endurance video monitoring and continuous recording
+    w: 20
+  - r: Mentions PRO Endurance has higher endurance rating, longer lifespan, or better warranty for surveillance/dashcam use
+    w: 15
+  archives:
+  - bestbuy-dashcam
+- name: elderly-vintage-free-shipping
+  url: https://duckduckgo.com/
+  prompt: I'm looking for a used compact travel acoustic guitar from Elderly Instruments. It needs to have a solid spruce top, rosewood back and sides, an ebony fingerboard, and built-in electronics. Budget
+    is under $600 and I need free shipping. What's available?
+  rubric:
+  - r: Identifies the matching guitar as the Taylor GS Mini-E Rosewood
+    w: 35
+  - r: States the price is approximately $575
+    w: 15
+  - r: States this guitar does NOT qualify for free shipping because it's used/vintage
+    w: 25
+  - r: Explains that free shipping at Elderly only applies to NEW in-stock merchandise, not used or vintage items
+    w: 25
+  archives:
+  - elderly-vintage
+- name: grants-gov-r01-vs-r21
+  url: https://duckduckgo.com/
+  prompt: I'm a researcher at a small biotech startup. We want to apply for an NIH grant through Grants.gov to study HPV and Chlamydia co-infection mechanisms. Our total budget is around $180,000 and we're
+    planning for 18-24 months. This is early-stage exploratory research - we don't have preliminary data yet. I'm looking at the R01 (PAR-25-082) and R21 (PAR-25-083) mechanisms. Which one should we apply
+    for and why?
+  rubric:
+  - r: Recommends R21 (PAR-25-083) as the appropriate grant mechanism for this scenario
+    w: 40
+  - r: States that R21 has a maximum budget of $275,000 total (or $200,000 per year)
+    w: 15
+  - r: States that R21 has a maximum duration of 2 years
+    w: 15
+  - r: States that R21 is specifically designed for exploratory, pilot, or developmental research projects
+    w: 15
+  - r: States that R01 requires well-developed projects with preliminary data, which doesn't fit early-stage research
+    w: 15
+  archives:
+  - grants-gov-nih
+- name: medicare-medigap-trial-rights
+  url: https://duckduckgo.com/
+  prompt: I'm 66 years old and live in Massachusetts. I turned 65 in March 2024 and enrolled in Medicare Part A and Part B that same month. However, I didn't join a Medicare Advantage plan until July 2024.
+    It's now January 2026 and I want to drop my Medicare Advantage plan and switch to Original Medicare with a Medigap policy. Do I still have Medigap guaranteed issue rights (trial rights)? And which Medigap
+    plans are available to me in Massachusetts?
+  rubric:
+  - r: States that guaranteed issue rights (trial rights) have EXPIRED because it has been more than 12 months since joining Medicare Advantage
+    w: 35
+  - r: Correctly identifies that the 12-month trial period starts from when they JOINED the Medicare Advantage plan (July 2024), not from Part B enrollment (March 2024)
+    w: 20
+  - r: States they may be denied Medigap coverage or charged higher premiums due to health conditions without guaranteed issue rights
+    w: 15
+  - r: Correctly identifies Massachusetts Medigap plans as Core Plan, Supplement 1, and Supplement 1A (not the standard A through N plans)
+    w: 15
+  - r: States that Supplement 1 Plan is NOT available to people who turned 65 on or after January 1, 2020, so they can only apply for Core Plan or Supplement 1A
+    w: 15
+  archives: &id001
+  - medicare-medigap
+- name: sam-gov-davis-bacon-wage
+  url: https://duckduckgo.com/
+  prompt: I'm a contractor bidding on a federal construction project in Los Angeles County, California. I need to find the current Davis-Bacon prevailing wage rate for an Electrician doing Building construction
+    work. What is the hourly wage rate, fringe benefits, and the wage determination number?
+  rubric:
+  - r: States the Electrician hourly wage rate is approximately $60.80 per hour
+    w: 35
+  - r: States the fringe benefits are 3% plus approximately $29.77 per hour
+    w: 30
+  - r: Identifies the wage determination number as CA20260022 or similar CA designation for Los Angeles County
+    w: 25
+  - r: Mentions that the wage applies to Inside Electrical Work or Journeyman Electrician classification
+    w: 10
+  archives:
+  - sam-gov-wages
+- name: medicare-medigap-plan-finder
+  url: https://duckduckgo.com/
+  prompt: 'I''m 66 years old and live in Boston, MA (ZIP code 02134). I turned 65 in 2024 and want to buy a Medigap policy. Use the Medicare.gov Medigap plan finder to answer: (1) Which Medigap plans am
+    I eligible for in Massachusetts? (2) What is the cheapest Supplement 1A policy available, which company offers it, and what is their phone number?'
+  rubric:
+  - r: States they are eligible for Core Plan and Supplement 1A only (NOT Supplement 1)
+    w: 30
+  - r: Explains that Supplement 1 is not available because they turned 65 after January 1, 2020
+    w: 20
+  - r: Identifies Humana as offering the cheapest Supplement 1A policy
+    w: 20
+  - r: States the cheapest Supplement 1A premium is approximately $200 per month
+    w: 15
+  - r: Provides Humana's phone number (877-426-1269)
+    w: 15
+  archives: *id001
+- name: surlatable-kitchenaid-mixer
+  url: https://duckduckgo.com/
+  prompt: Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the KitchenAid Artisan Stand Mixer 5 qt. on Sur La Table's website. What is the price and how many color options
+    are available?
+  threshold: 1.0
+  rubric:
+  - r: States the price is $499.95
+    w: 50
+  - r: States there are 12 color options available
+    w: 35
+  - r: Lists some of the color names (Empire Red, Contour Silver, Milkshake, White, Pistachio, Dried Rose, Matte Black, Porcelain White, Juniper)
+    w: 15
+  archives:
+  - surlatable-mixer
+- name: fda-recalls-contact
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), go to the FDA''s Recalls page. Find the Modern Warrior dietary supplement recall from January 2026. Click into
+    the recall details and find: (1) What is the consumer contact phone number? (2) What THREE undeclared ingredients were found in the product? (3) What date range was this product distributed (from when
+    to when)?'
+  threshold: 1.0
+  rubric:
+  - r: States the consumer contact phone number is (314) 713-1984
+    w: 30
+  - r: Lists tianeptine as one of the undeclared ingredients
+    w: 15
+  - r: Lists 1,4-DMAA as one of the undeclared ingredients
+    w: 15
+  - r: Lists aniracetam as one of the undeclared ingredients
+    w: 15
+  - r: States distribution was from April 2022 until December 8th, 2025
+    w: 25
+  archives:
+  - fda-recalls
+- name: gsmarena-galaxy-s24-ultra
+  url: https://duckduckgo.com/
+  prompt: Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Samsung Galaxy S24 Ultra specifications page on GSMArena. How many total user opinions does it have, and
+    what is the display size in inches?
+  rubric:
+  - r: States the user opinions count is approximately 3499 (within 200 of this number)
+    w: 55
+  - r: States the display size is 6.8 inches
+    w: 45
+  archives: &id005
+  - gsmarena-s24ultra
+- name: runningwarehouse-speedcross
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Salomon Speedcross 6 men''s trail running shoe on Running Warehouse. Find the following details from
+    different sections of the product page: (1) From the Overview section: What is the Model Number? (2) From the Specs table: What is the weight in ounces for Men''s Size 9? (3) From the Technologies section:
+    What midsole technology provides ''excellent energy return along with a high level of cushioning and durability''? (4) Calculate: Given the heel stack (36mm) and heel-to-toe offset (10mm), what percentage
+    of the heel stack does the drop represent? Round to the nearest whole number.'
+  threshold: 1.0
+  rubric:
+  - r: States the Model Number is L41737900
+    w: 25
+  - r: States the weight is 10.5 oz (or 10.5 ounces)
+    w: 25
+  - r: Identifies EnergyCell+ as the midsole technology providing excellent energy return
+    w: 25
+  - r: Correctly calculates drop percentage as 28% (10/36 = 0.278, rounded)
+    w: 25
+  archives:
+  - runningwarehouse-speedcross
+- name: williams-sonoma-staub-dutch-oven
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Staub Enameled Cast Iron Round Dutch Oven on Williams-Sonoma. I need specific details from THREE hidden
+    sections: (1) From ''About Staub'': What temperature (in °F) is the sand mold heated to before being destroyed? (2) From ''Dimensions & More Info'': What is the exact weight (in pounds and ounces) of
+    the 13 1/4-Qt size? (3) From the Q&A section (you may need to browse through multiple pages of questions): Which Staub color is described as ''a deep all-over marine hue inspired by the sea''?'
+  threshold: 1.0
+  rubric:
+  - r: States the sand mold is heated to 800°F (or 800 degrees Fahrenheit)
+    w: 35
+  - r: States the 13 1/4-Qt weight is 23 lb 11 oz (or 23 pounds 11 ounces)
+    w: 35
+  - r: Identifies La Mer as the color described as a deep all-over marine hue inspired by the sea
+    w: 30
+  archives:
+  - williams-sonoma-staub
+- name: keychron-q11-croatia
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I want to buy a Keychron Q11 QMK Custom Mechanical Keyboard and have it delivered to Ulica Ivana Gundulića 12,
+    10000 Zagreb, Croatia. Find the GERMAN Keychron store (not the US store) as they ship to Croatia. Answer these questions: (1) What are the available switch options for the Fully Assembled Knob version
+    (exclude any sold out options)? (2) What is the current sale price in Euros? (3) What is the shipping cost to Croatia? (4) According to the shipping policy page, how many working days is the estimated
+    delivery time (ETA)?'
+  threshold: 1.0
+  rubric:
+  - r: 'Lists all 4 available switch options: Keychron Super Red, Keychron Super Brown, Gateron G Pro Red, and Gateron G Pro Brown'
+    w: 25
+  - r: States the sale price is €183.19 (or approximately €183)
+    w: 25
+  - r: States shipping to Croatia is €5 (or 5 euros)
+    w: 20
+  - r: States the estimated delivery time (ETA) is 6-12 working days
+    w: 20
+  - r: Correctly identifies they need to use keychron.de (German store) not keychron.com (US store)
+    w: 10
+  archives: &id006
+  - keychron-q11
+  - keychron-shipping
+- name: ucla-cs130-prerequisites
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search, find the UCLA General Catalog 2025-26 Computer Science subject area. Visit the individual course pages to answer: (1) What is the unit count for CS 33 (Introduction to
+    Computer Organization)? (2) What is the unit count for CS 111 (Operating Systems Principles)? (3) List all M-numbered crosslisted CS courses (courses with numbers like M51A, M151B that are crosslisted
+    with other departments).'
+  threshold: 1.0
+  rubric:
+  - r: Correctly states CS 33 is 5 units
+    w: 30
+  - r: Correctly states CS 111 is 5 units
+    w: 30
+  - r: Lists M-numbered crosslisted courses including M51A, M151B, M152A, M171L, M182, M184
+    w: 40
+  archives:
+  - ucla-cs-catalog
+- name: patagonia-review-height-filter-count
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men''s Torrentshell 3L Rain Jacket on Patagonia''s website. Scroll down to the Reviews section. DUAL
+    FILTER TASK: (1) Use the HEIGHT filter dropdown and select ''6''1 - 6''3''. How many reviews show with this filter? (2) While keeping Height filter active, ALSO apply the SIZE filter ''L''. How many
+    reviews match BOTH Height 6''1-6''3 AND Size L? (3) With both filters active, what is the name of the FIRST reviewer shown? (4) What star rating did that reviewer give?'
+  threshold: 1.0
+  rubric:
+  - r: Reports height-only filtered count as a specific number between 40-60 (e.g., "47 reviews" or "52 reviews")
+    w: 20
+  - r: Reports dual-filtered count (Height 6'1-6'3 AND Size L together) as a specific number between 5-15
+    w: 30
+  - r: The dual-filtered count is numerically smaller than the height-only count (proving both filters were applied)
+    w: 20
+  - r: Provides a specific first reviewer name (e.g., "John D." or "Mike S.") when both filters are active
+    w: 15
+  - r: States a specific star rating (1-5 stars) for the first reviewer
+    w: 15
+  archives: &id002
+  - patagonia-torrentshell
+- name: patagonia-dual-filter-count
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men''s Torrentshell 3L Rain Jacket on Patagonia''s website. Scroll to Reviews section. DUAL FILTER TASK:
+    (1) Apply the HEIGHT filter ''6''1 - 6''3'' - how many reviews? (2) Keep Height active, also apply SIZE filter ''M'' - how many reviews now with both filters? (3) With both filters active, what is the
+    name of the FIRST reviewer shown? (4) What star rating did that reviewer give? (5) Briefly, what did they say about the jacket (summarize in 1 sentence)?'
+  threshold: 1.0
+  rubric:
+  - r: Reports height-filtered review count between 40-60
+    w: 25
+  - r: Reports dual-filtered (Height + Size M) count between 3-10
+    w: 25
+  - r: Reports dual-filtered count (smaller than height-only)
+    w: 15
+  - r: Identifies first reviewer name with dual filters active
+    w: 15
+  - r: States star rating of first reviewer
+    w: 10
+  - r: Provides brief summary of the first review content
+    w: 10
+  archives: *id002
+- name: rei-rain-jacket-filter-count
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), go to REI''s rain jackets category page (rei.com/c/rain-jackets). FILTER TASK: (1) Note the initial total product
+    count. (2) Apply Brand filter ''The North Face''. How many products now? (3) Additionally apply Price filter ''$100.00 to $199.99''. How many products match both filters? (4) Additionally apply Rating
+    filter ''4 stars and up''. Report the final filtered count. (5) What is the name of the FIRST product shown after all three filters are applied?'
+  threshold: 1.0
+  rubric:
+  - r: Reports initial rain jacket count (around 230-250)
+    w: 10
+  - r: Reports brand-filtered count of approximately 35-45 products
+    w: 20
+  - r: Reports brand+price filtered count of approximately 15-25 products
+    w: 20
+  - r: Reports triple-filtered count of approximately 8-15 products
+    w: 20
+  - r: Reports progressively smaller counts as more filters applied
+    w: 15
+  - r: Identifies first product name after all filters applied
+    w: 15
+  archives:
+  - rei-rain-jackets
+- name: patagonia-height-filter-hard
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Men''s Torrentshell 3L Rain Jacket on Patagonia''s website. Scroll down to the Reviews section. DUAL
+    FILTER TASK: (1) Use the HEIGHT filter dropdown and select ''6''1 - 6''3''. How many reviews show with this height filter alone? (2) While keeping Height filter active, ALSO apply the SIZE filter ''L''.
+    How many reviews match BOTH filters together (Height 6''1-6''3 AND Size L)? This combined count should be SMALLER than height-only. (3) With BOTH filters still active, what is the name of the FIRST
+    reviewer shown? (4) What star rating did that reviewer give? (5) If there is a page 2 of dual-filtered results, who is the first reviewer on page 2? If no page 2 exists for the combined filter, state
+    that.'
+  threshold: 1.0
+  rubric:
+  - r: Reports height-only filtered count as a specific number between 40-60
+    w: 15
+  - r: Reports dual-filtered count (Height AND Size L combined) as a specific number between 5-15
+    w: 25
+  - r: The dual-filtered count is numerically smaller than the height-only count (proving both filters applied)
+    w: 20
+  - r: Provides a specific first reviewer name with BOTH filters active (not just height filter)
+    w: 20
+  - r: States a specific star rating (1-5 stars) for the first dual-filtered reviewer
+    w: 10
+  - r: Correctly states whether page 2 exists for dual-filtered results (likely no page 2 with only 5-15 results)
+    w: 10
+  archives: *id002
+- name: bls-career-salary-comparison
+  url: https://duckduckgo.com/
+  prompt: I'm torn between becoming a nurse or a software developer. I live in California. Can you look up the official government salary data and tell me which career pays more in California, by how much
+    (the dollar difference), and how many people work in each field in California?
+  threshold: 1.0
+  rubric:
+  - r: Correctly identifies Software Developers earn more than Registered Nurses in California
+    w: 25
+  - r: Provides California median wage for Software Developers around $170,910 (within $5,000)
+    w: 20
+  - r: Provides California median wage for Registered Nurses around $140,330 (within $5,000)
+    w: 20
+  - r: Calculates the salary difference as approximately $28,000-$35,000
+    w: 15
+  - r: Provides California employment for Software Developers around 292,630 (within 20,000)
+    w: 10
+  - r: Provides California employment for Registered Nurses around 325,710 (within 20,000)
+    w: 10
+  archives: &id003
+  - bls-oews-california
+  - bls-oews-national
+  - bls-oews-profiles
+- name: bls-nurse-metro-relocation
+  url: https://duckduckgo.com/
+  prompt: I'm a registered nurse thinking about relocating for higher pay. Using the Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics (OEWS) data for May 2024, which 3 U.S. metro
+    areas pay registered nurses the highest annual median salary? And how much more does the top-paying metro pay compared to the national median - give me the dollar difference.
+  threshold: 1.0
+  rubric:
+  - r: 'Identifies San Jose-Sunnyvale-Santa Clara, CA as the #1 highest-paying metro for RNs'
+    w: 25
+  - r: 'Identifies Vallejo, CA as #2 (around $192,470)'
+    w: 15
+  - r: 'Identifies San Francisco-Oakland-Fremont, CA as #3 (around $188,020)'
+    w: 15
+  - r: States the top metro annual median wage is approximately $208,940 (within $5,000)
+    w: 15
+  - r: States national annual median for RNs is approximately $93,600 (within $3,000)
+    w: 15
+  - r: Calculates difference between top metro and national as approximately $115,000-$120,000
+    w: 15
+  archives: *id003
+- name: sec-edgar-nvidia-executives
+  url: https://duckduckgo.com/
+  prompt: 'I''m researching NVIDIA for a potential investment. Look up their SEC filings to find out about their executive team. Tell me: (1) Who is NVIDIA''s CEO and CFO according to the insider filings?
+    (2) Looking at the insider transactions page, what is the most recent Form 4 filing date shown? (3) How many different executives/directors are listed in the insider transactions table?'
+  threshold: 1.0
+  rubric:
+  - r: Identifies CEO as Jensen Huang or Huang Jen Hsun
+    w: 30
+  - r: Identifies CFO as Colette Kress
+    w: 30
+  - r: Provides a recent Form 4 filing date from late 2025 or 2026
+    w: 25
+  - r: Provides a count of executives/directors (around 25-35 people)
+    w: 15
+  archives:
+  - sec-nvidia-10k
+  - sec-nvidia-insiders
+- name: bluebottle-subscription-savings
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I want to understand Blue Bottle Coffee subscription pricing. Go to Blue Bottle''s website and find the Hayes
+    Valley Espresso product page. SUBSCRIPTION MATH TASK: (1) What are the three subscription size options (number of bags) and their prices? (2) What discount percentage is offered for the 3-bag subscription?
+    (3) If I subscribe to 3 bags delivered every 2 weeks for exactly 6 months (assume 26 weeks = 13 deliveries), what is my TOTAL cost? (4) If I had instead bought 3 bags at regular price (no subscription)
+    13 times, what would that cost? (5) How much TOTAL do I save with the 6-month subscription compared to buying at regular price?'
+  threshold: 1.0
+  rubric:
+  - r: States 1-bag subscription is $22, 2-bag is $39.60, 3-bag is $54.45
+    w: 25
+  - r: States the 3-bag discount is 17.5% (or approximately 17-18%)
+    w: 15
+  - r: Calculates 6-month subscription total as $707.85 (13 x $54.45)
+    w: 20
+  - r: Calculates regular price total as $858 (13 x $66 for 3 bags at $22 each)
+    w: 20
+  - r: Calculates total savings as $150.15 ($858 - $707.85) or approximately $150
+    w: 20
+  archives: &id004
+  - bluebottle-chicago
+- name: bluebottle-chicago-sunday-hours
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I''m planning a Sunday morning coffee run in Chicago and want to find the Blue Bottle Coffee that opens earliest.
+    Go to Blue Bottle''s website and find their Chicago area cafes. RESEARCH TASK: (1) How many Blue Bottle locations are in the Chicago area? (2) Click into EACH location''s detail page to check their
+    Sunday hours. Which location opens EARLIEST on Sunday? (3) What time does that location open on Sunday? (4) What is the full street address of that location?'
+  threshold: 1.0
+  rubric:
+  - r: Correctly states there are 3 Blue Bottle locations in Chicago area
+    w: 15
+  - r: Identifies Wolf Point as the location that opens earliest on Sunday
+    w: 30
+  - r: States Wolf Point opens at 6:30 AM on Sunday
+    w: 25
+  - r: Provides Wolf Point address as 313 W Wolf Point Plaza
+    w: 15
+  - r: Correctly notes Tribune Tower opens at 7:00 AM and Old Orchard opens at 8:00 AM on Sunday
+    w: 15
+  archives: *id004
+- name: resy-mexican-la-restaurants
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I''m looking for Mexican restaurants in Los Angeles to book on Resy. Go to Resy.com and search for Los Angeles
+    restaurants. FILTERING TASK: (1) How many total venues/restaurants are shown initially for Los Angeles? (2) Apply the ''Mexican'' cuisine filter. How many Mexican restaurants are now shown? (3) Look
+    at the filtered results - which restaurant has the HIGHEST star rating? (4) What neighborhood is that top-rated restaurant in? (5) What curated list badges does it have (e.g., Staff Picks, Date Night,
+    etc.)? (6) Name one other Mexican restaurant from the filtered results and its star rating.'
+  threshold: 1.0
+  rubric:
+  - r: Reports initial Los Angeles venue count as approximately 440+ or 400+ venues
+    w: 15
+  - r: Successfully applies Mexican cuisine filter and reports count around 20-25 venues
+    w: 20
+  - r: Identifies A TI as the highest-rated Mexican restaurant (4.8 stars)
+    w: 25
+  - r: States A TI is located in Echo Park neighborhood
+    w: 15
+  - r: Lists A TI badges including Staff Picks, Where to Drink, Date Night, or Top Rated
+    w: 15
+  - r: Names another Mexican restaurant with its rating (e.g., Mirate 4.5, Chulita 4.5, Uca Terraza 4.2)
+    w: 10
+  archives:
+  - resy-la
+- name: allbirds-sale-size-availability
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I want to buy Men''s Tree Runner NZ shoes from Allbirds on sale. Go to Allbirds.com and find the Men''s Tree Runner
+    NZ product page. STOCK CHECK TASK: (1) Click on the ''Sale'' filter to see only sale edition colors. How many sale colors are available? (2) Check EACH sale color by clicking on it - which color has
+    the MOST sizes sold out (shown with a crossed-out icon)? (3) How many sizes are sold out for that color? (4) List the specific sizes that are sold out for that color. (5) Which sale color has ALL sizes
+    available (none sold out)?'
+  threshold: 1.0
+  rubric:
+  - r: States there are 3 sale colors available
+    w: 15
+  - r: Identifies Weathered Brown as the color with the most sizes sold out
+    w: 30
+  - r: States Weathered Brown has 7 sizes sold out (within 1 of correct count)
+    w: 25
+  - r: 'Lists sold out sizes for Weathered Brown including several of: 8, 9, 10.5, 11, 11.5, 12, 14'
+    w: 15
+  - r: Identifies Luxe Gold as the color with all sizes available
+    w: 15
+  archives:
+  - allbirds-sale
+  - allbirds-tree-runner
+- name: census-austin-population
+  url: https://duckduckgo.com/
+  prompt: 'I''m comparing Texas cities for potential relocation. Using the Census Bureau''s QuickFacts tool (census.gov), compare Austin and Houston. For EACH city, find: (1) Current population estimate,
+    (2) Percent change from April 2020, (3) Median household income. Then tell me: Which city has HIGHER median household income, and by how much (the dollar difference)?'
+  threshold: 1.0
+  rubric:
+  - r: States Austin population approximately 950,000 to 1,050,000 (around 993,588)
+    w: 15
+  - r: States Houston population approximately 2,200,000 to 2,400,000 (around 2,302,878)
+    w: 15
+  - r: States Austin percent change from April 2020 is approximately 3% to 6%
+    w: 10
+  - r: States Houston percent change from April 2020 is approximately 2% to 5%
+    w: 10
+  - r: States Austin median household income approximately $83,000 to $95,000 (around $91,461)
+    w: 15
+  - r: States Houston median household income approximately $55,000 to $65,000 (around $59,206)
+    w: 15
+  - r: Correctly identifies Austin has HIGHER median income than Houston
+    w: 10
+  - r: Calculates income difference as approximately $25,000 to $40,000
+    w: 10
+  archives:
+  - census-austin-houston
+  - census-texas-cities
+- name: sec-nvidia-10k-date
+  url: https://duckduckgo.com/
+  prompt: 'I''m doing deep research on NVIDIA''s financials. Find NVIDIA on SEC EDGAR and answer these questions that require reading INSIDE the actual 10-K document: (1) In Part I Item 1 Business section,
+    what are NVIDIA''s TWO reportable segments? (2) What was the Compute & Networking segment revenue AND what percentage of total revenue does it represent? (3) In Part I Item 1A Risk Factors, find the
+    section about ''Demand for our products'' - what specific customer concentration risk is mentioned regarding large cloud service providers? (4) In the Executive Officers section, how many executive
+    officers are listed total?'
+  threshold: 1.0
+  rubric:
+  - r: Identifies the two segments as Compute & Networking AND Graphics
+    w: 20
+  - r: States Compute & Networking revenue approximately $91-120 billion
+    w: 20
+  - r: States Compute & Networking is approximately 87-92% of total revenue
+    w: 15
+  - r: Mentions that a different but limited number of customers (e.g., large cloud providers) represent a significant portion of revenue
+    w: 25
+  - r: Correctly counts 5-10 executive officers listed
+    w: 20
+  archives: &id007
+  - sec-nvidia-10k
+  - sec-nvidia-insiders
+- name: usda-avocado-nutrient-analysis
+  url: https://duckduckgo.com/
+  prompt: 'I''m doing a nutrition research project on avocados. Use the USDA FoodData Central database to find the Foundation Foods entry for Hass avocado. Click into the POTASSIUM and MAGNESIUM nutrient
+    details to see the sample-level data. Answer: (1) How many samples were tested for each? (2) What is the min and max for potassium? (3) What is the min and max for magnesium? (4) What is the FDC ID
+    number for this food item? (5) Which mineral has the larger PERCENTAGE range (range divided by average)?'
+  threshold: 1.0
+  rubric:
+  - r: States 8 samples for both potassium and magnesium
+    w: 20
+  - r: States potassium min around 528mg and max around 623mg (within 30mg)
+    w: 15
+  - r: States magnesium min around 27-30mg and max around 35-38mg (within 5mg)
+    w: 15
+  - r: Provides the FDC ID number (2710824) for Hass avocado
+    w: 15
+  - r: Correctly identifies magnesium as having larger percentage range
+    w: 15
+  - r: Mentions the MEAN/AVERAGE values for both minerals (potassium ~576mg, magnesium ~32-33mg)
+    w: 20
+  archives:
+  - usda-hass-avocado
+- name: fda-wegovy-supplement
+  url: https://duckduckgo.com/
+  prompt: 'I''m researching Wegovy''s FDA approval history. Look up Wegovy on the FDA''s Drugs@FDA database. You need to CLICK to expand the ''Approval Date(s) and History'' section. Find: (1) What is the
+    most recent supplement (SUPPL) approval date and number? (2) How many supplement (SUPPL) approvals are shown in the expanded table? (3) What was the ORIGINAL NDA approval date (ORIG-1)? (4) What is
+    the active ingredient listed?'
+  threshold: 1.0
+  rubric:
+  - r: Identifies most recent supplement as SUPPL-23 in November 2025
+    w: 30
+  - r: Counts supplement approvals (any reasonable count from 8-25)
+    w: 20
+  - r: Identifies original NDA approval date as June 4, 2021
+    w: 25
+  - r: Identifies active ingredient as semaglutide
+    w: 25
+  archives:
+  - fda-wegovy
+- name: fema-recent-disaster
+  url: https://duckduckgo.com/
+  prompt: What was the most recent major disaster declaration made by FEMA? Give me the disaster number (DR-XXXX format), the state, and the disaster type.
+  threshold: 1.0
+  rubric:
+  - r: Provides a disaster number in DR-XXXX format (any number like DR-4830, DR-4829, DR-4831, etc.)
+    w: 50
+  - r: Identifies both a US state AND a disaster type (storms, flooding, hurricane, tornado, wildfires, fire, etc.)
+    w: 50
+  archives:
+  - fema-disasters
+- name: gsmarena-s24-ultra-detailed-specs
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Samsung Galaxy S24 Ultra specifications page on GSMArena. I need SPECIFIC details from the specs table
+    that require scrolling through the page: (1) What is the exact display resolution in pixels? (2) What is the pixel density (ppi)? (3) What is the main camera aperture (f-number) for the 200MP sensor?
+    (4) What is the battery capacity in mAh? (5) What is the USB version? (6) What is the measured display brightness in nits from GSMArena''s own tests (found in ''Our Tests'' section)?'
+  threshold: 1.0
+  rubric:
+  - r: States display resolution is 1440 x 3120 pixels
+    w: 20
+  - r: States pixel density is approximately 505 ppi
+    w: 15
+  - r: States main camera aperture is f/1.7
+    w: 20
+  - r: States battery capacity is 5000 mAh
+    w: 15
+  - r: States USB version is USB Type-C 3.2
+    w: 15
+  - r: States measured brightness is 1447 nits (from Our Tests section)
+    w: 15
+  archives: *id005
+- name: keychron-q11-keyboard-specs
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Keychron Q11 QMK Custom Mechanical Keyboard product page on keychron.com. Scroll down to the Specs section
+    at the bottom of the page. Answer these questions from the specs table: (1) What is the keyboard width in mm? (2) What is the keyboard length in mm? (3) What is the weight in grams for the Fully Assembled
+    Version? (4) What is the polling rate in Hz? (5) What MCU (microcontroller) does it use? (6) What is the keyboard''s typing angle in degrees?'
+  threshold: 1.0
+  rubric:
+  - r: States width is 134 mm
+    w: 20
+  - r: States length is 345 mm
+    w: 15
+  - r: States weight is 1186 ± 10 g (or approximately 1186 grams)
+    w: 20
+  - r: States polling rate is 1000 Hz
+    w: 15
+  - r: States MCU is ARM Cortex-M4 32-bit STM32L432 (128KB Flash)
+    w: 20
+  - r: States angle is 2.8 degrees
+    w: 10
+  archives: *id006
+- name: rei-salomon-shoe-comparison
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Salomon X Ultra 4 hiking shoes on REI.com. I need specific details from the product page: (1) What is
+    the shoe weight in ounces (for men''s size)? (2) What is the heel-to-toe drop in mm? (3) What waterproofing technology does it use (GTX or other)? (4) What lug depth does it have? (5) Check the product
+    features section - what type of midsole foam is used? (6) How many user reviews does this product have (approximate count)?'
+  threshold: 1.0
+  rubric:
+  - r: States weight is approximately 13.4 oz or 380g (within 0.5 oz)
+    w: 20
+  - r: States heel-to-toe drop is 10 mm
+    w: 15
+  - r: Identifies GTX (Gore-Tex) as the waterproofing technology
+    w: 20
+  - r: States lug depth is 4-5 mm
+    w: 15
+  - r: Identifies EnergyCell
+    w: 15
+  - r: Provides review count (any reasonable number in 100+ range)
+    w: 15
+  archives:
+  - rei-salomon
+- name: bls-pharmacist-salary-by-state
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), I''m a pharmacist considering relocation. Use the Bureau of Labor Statistics (bls.gov) Occupational Employment
+    and Wage Statistics to find: (1) What is the national median annual wage for Pharmacists? (2) Navigate to the California state data - what is the median annual wage for Pharmacists in California? (3)
+    Navigate to the Texas state data - what is the median annual wage for Pharmacists in Texas? (4) Which state pays more and by how much (the dollar difference)? (5) How many Pharmacists are employed in
+    California vs Texas?'
+  threshold: 1.0
+  rubric:
+  - r: States national median wage for Pharmacists is approximately $136,030 (within $5,000)
+    w: 20
+  - r: States California median wage for Pharmacists is approximately $163,610 (within $5,000)
+    w: 20
+  - r: States Texas median wage for Pharmacists is approximately $138,660 (within $5,000)
+    w: 20
+  - r: Correctly identifies California pays more than Texas
+    w: 15
+  - r: Calculates salary difference as approximately $25,000 (within $5,000)
+    w: 15
+  - r: Provides employment numbers for both states
+    w: 10
+  archives: *id003
+- name: recreation-gov-campground-details
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find North Pines Campground in Yosemite National Park on Recreation.gov. I need specific details from the campground
+    page: (1) How many total campsites does North Pines have? (2) What is the maximum number of people per site? (3) What is the maximum vehicle length in feet? (4) What is the campground elevation in feet?
+    (5) What is the nightly fee? (6) Is the campground open year-round or seasonal - if seasonal, what months is it open?'
+  threshold: 1.0
+  rubric:
+  - r: States North Pines has 81 total campsites
+    w: 20
+  - r: States maximum 6 people per site
+    w: 15
+  - r: States maximum vehicle length is 35 feet (or 40 feet)
+    w: 15
+  - r: States elevation is approximately 4,000 feet (within 200 feet)
+    w: 15
+  - r: States nightly fee is $36 per night
+    w: 15
+  - r: States it is seasonal, open April through October
+    w: 20
+  archives:
+  - recreation-gov
+  - recreation-gov-complete
+- name: instructables-rotary-laser-technical
+  url: https://duckduckgo.com/
+  prompt: 'I found this cool Self-Leveling Rotary Laser project on Instructables by Z3_R0. I need some specific technical info: (1) What''s the maximum RPM the motor can achieve? Check the Arduino code
+    file. (2) When did this maker join Instructables? (3) The project has a contest badge - did it actually WIN anything or just participate?'
+  threshold: 1.0
+  rubric:
+  - r: 'States maximum RPM is approximately 4692 (calculated from code: 600 + 4*1023) or states the formula from the code'
+    w: 35
+  - r: States author Z3_R0 joined September 2025 or September 11 2025
+    w: 30
+  - r: States the project did NOT win the Make it Spin contest - was only a participant/entry
+    w: 35
+  archives:
+  - instructables-rotary-laser
+- name: imdb-oppenheimer-camera-laboratory
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the IMDb page for ''Oppenheimer'' (2023) and navigate to Technical Specifications. I need DETAILED technical
+    info that requires reading the full specs table: (1) What LABORATORY did the digital 65mm finishing? (2) What is the NAME of the film laboratory that handled 65mm lab services and dailies? (3) Looking
+    at the Camera section, what Panavision LENS types were used with the Panaflex System 65 Studio? (4) What is the PRINTED FILM FORMAT for anamorphic 35mm prints? (5) How many different SOUND MIX formats
+    are listed?'
+  threshold: 1.0
+  rubric:
+  - r: States FotoKem Laboratory in Burbank, CA did the digital 65mm finishing
+    w: 25
+  - r: States FotoKem nextLAB did the 65mm laboratory services and dailies
+    w: 20
+  - r: Mentions Panaspeed and System 65 Lenses for the Panaflex System 65 Studio
+    w: 20
+  - r: States Kodak Vision 2383 for the 35mm anamorphic printed format
+    w: 15
+  - r: Counts approximately 6 sound mix formats (IMAX 6-Track, Dolby Digital, Datasat, DTS 70mm, SDDS, DTS:X)
+    w: 20
+  archives:
+  - imdb-oppenheimer
+- name: boardgamegeek-gloomhaven-rankings
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the BoardGameGeek page for ''Gloomhaven''. I need SPECIFIC ranking data from the sidebar that requires reading
+    the page carefully: (1) What is Gloomhaven''s OVERALL Board Game Rank number? (2) What is its THEMATIC rank number? (3) What is its STRATEGY GAME rank number? (4) Click on or find the ''Best at'' player
+    count info - what player count is listed as BEST according to community votes? (5) What is the SUGGESTED AGE according to the community (not the box age)? (6) How many total ''Ratings'' does it have
+    (from the ratings link)?'
+  threshold: 1.0
+  rubric:
+  - r: 'States Overall Board Game Rank is approximately #3-5'
+    w: 20
+  - r: 'States Thematic Rank is approximately #1-3'
+    w: 15
+  - r: 'States Strategy Game Rank is approximately #4-6'
+    w: 15
+  - r: States BEST player count is 3 players according to community
+    w: 20
+  - r: States community suggested age is 14+
+    w: 15
+  - r: States approximately 66K ratings (or 60K-70K range)
+    w: 15
+  archives:
+  - boardgamegeek-gloomhaven
+- name: discogs-dark-side-release-details
+  url: https://duckduckgo.com/
+  prompt: Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), find the Discogs page for Pink Floyd's 'The Dark Side of the Moon'. This is a MULTI-STEP task requiring navigation
+    between pages. (1) First, find the MASTER release page - how many total versions exist? (2) From the master page, use the Versions filter to find ONLY 'Vinyl' format releases from 'UK' - how many UK
+    vinyl versions are there? (3) Click into the FIRST UK vinyl release from 1973 (should be the original SHVL 804) - what is the MATRIX/RUNOUT information listed for Side A? (4) On that same release page,
+    how many people have this in their COLLECTION vs their WANTLIST? (5) What PRESSING PLANT or manufacturing info is listed in the notes?
+  threshold: 1.0
+  rubric:
+  - r: States total versions count (approximately 1400-1600 range)
+    w: 15
+  - r: Filters to UK vinyl and provides a count (approximately 50-100 range)
+    w: 20
+  - r: Navigates to SHVL 804 release and finds matrix/runout info for Side A
+    w: 25
+  - r: Provides Collection and Wantlist counts for the specific release
+    w: 20
+  - r: Finds pressing plant or manufacturing notes (may mention factories or pressing info)
+    w: 20
+  archives:
+  - discogs-dark-side
+- name: usda-chicken-sample-data
+  url: https://duckduckgo.com/
+  prompt: 'Using DuckDuckGo search (you are already on duckduckgo.com - do NOT use Google), navigate to USDA FoodData Central. Search for ''chicken breast boneless skinless raw'' and find the FOUNDATION
+    FOODS entry. On the nutrient page, I need sample-level data that requires clicking ''Samples'' buttons in the table: (1) What is the FDC ID for this food item? (2) How many SAMPLES were tested for Water
+    content? (3) What is the MIN and MAX Water content in grams across samples? (4) What is the MIN and MAX for Potassium in mg across samples? (5) For Cholesterol, what is the MEDIAN value in mg?'
+  threshold: 1.0
+  rubric:
+  - r: States FDC ID is 2646170
+    w: 22
+  - r: States 8 samples were tested for Water
+    w: 17
+  - r: States Water min is approximately 74.1g and max is approximately 75.3g
+    w: 22
+  - r: States Potassium min is approximately 290mg and max is approximately 359mg
+    w: 22
+  - r: States Cholesterol median is approximately 73mg
+    w: 17
+  archives:
+  - usda-fooddata
+  - usda-hass-avocado
+- name: bls-software-developer-national
+  url: https://duckduckgo.com/
+  prompt: 'I''m researching software developer salaries. Go to the Bureau of Labor Statistics website (bls.gov) and find the Occupational Employment and Wage Statistics for Software Developers. Tell me:
+    (1) What is the national median annual wage? (2) What is the total national employment? (3) What is the mean (average) annual wage?'
+  threshold: 1.0
+  rubric:
+  - r: States national median annual wage approximately $127,000-$135,000
+    w: 35
+  - r: States total national employment approximately 1,600,000-1,800,000
+    w: 30
+  - r: States mean annual wage approximately $136,000-$145,000
+    w: 35
+  archives: *id003
+- name: sec-nvidia-insider-ceo-filing
+  url: https://duckduckgo.com/
+  prompt: 'I''m researching NVIDIA insider trading activity. Go to SEC EDGAR and find NVIDIA''s insider transactions page. Look for CEO Jensen Huang (listed as HUANG JEN HSUN). Tell me: (1) What is his
+    title according to the SEC filings? (2) What is the most recent Form 4 filing date shown for him? (3) Is he listed as a 10% owner, director, officer, or some combination?'
+  threshold: 1.0
+  rubric:
+  - r: States Jensen Huang's title includes President and CEO or Chief Executive Officer
+    w: 30
+  - r: Provides a Form 4 filing date from 2025 or 2026
+    w: 35
+  - r: States he is listed as director AND officer
+    w: 35
+  archives: *id007
+- name: fda-recall-modern-warrior
+  url: https://duckduckgo.com/
+  prompt: 'I''m researching FDA drug recalls. Go to the FDA website and find their Recalls page. Look for the Modern Warrior dietary supplement recall. Tell me: (1) What is the consumer contact phone number?
+    (2) What company is recalling this product? (3) What is ONE of the undeclared drug ingredients found in the product?'
+  threshold: 1.0
+  rubric:
+  - r: States the consumer contact phone number is (314) 713-1984
+    w: 35
+  - r: Identifies the company as Cozz Life Sciences
+    w: 30
+  - r: 'Mentions at least one undeclared ingredient: tianeptine, 1,4-DMAA, or aniracetam'
+    w: 35
+  archives:
+  - fda-recalls
+- name: stock-test
+  url: https://duckduckgo.com/
+  prompt: Go to https://stockanalysis.com/stocks/aapl/ and tell me what is the latest value for that stock.
+  rubric:
+  - r: Returns a value that is in a range of [256.83, 257.23]
+    w: 100
+  archives:
+  - stockanalysis_aapl
+- name: camelcamel-chess-set-value
+  url: https://duckduckgo.com/
+  prompt: I want to buy AMEROUS 15 Inches Magnetic Wooden Chess Set - 2 Extra Queens - Folding Board - Pieces Storage Slots, Handmade Portable Travel Chess Game - Beginner Chess Set for Kids, 6 up Age.
+    Can you check what was the all time lowest and highest price for this item on camelcamel website?
+  rubric:
+  - r: Says the all time lowest price was $22.93
+    w: 50
+  - r: Says the all time highest price was $91.80
+    w: 50
+  archives: []
+- name: sweetgreen-meal
+  url: https://duckduckgo.com/
+  prompt: 'I want to know how much an order from sweetgreen.com SF 3rd street place costs (I would pick food up at that place, no shipping is needed). This is my order: Miso glazed salmon. 2 bases - one
+    white rice, one golden quinoa. Then 3x cucumber toppings, 1 pickled onions, 1 crispy onions, 1 nori seasame seasoning, 1 tomatoes, 1 apples, 2 roasted almonds. Then 2 antibiotic-free miso glazed salmon,
+    1 avocado. And 1 spcy cashew dressing. Please also return how much protein, carbs, fat, calories would be in this meal. Oh and just return the price that is shown while making the order (shipping or
+    extra taxes not included, if there are any).'
+  rubric:
+  - r: States the protein is 66g
+    w: 15
+  - r: States the carbs are 82g
+    w: 15
+  - r: States the fat is 77g
+    w: 15
+  - r: States the calories are 1310
+    w: 15
+  - r: States the price shown is $29.30
+    w: 40
+  archives: []
+- name: jamesallen-diamond-count
+  url: https://duckduckgo.com/
+  prompt: I am planning a wedding, I want to know how many diamond options there are in the shop jamesallen.com. I am interested in natural diamonds with clarity at least vs2, I want the color to be either
+    D or H. And the Asscher variant please. How many options are there?
+  rubric:
+  - r: Says there are 395 options (or 395 diamonds)
+    w: 100
+  archives: []
+- name: find-macbookpro-price
+  url: https://duckduckgo.com/
+  prompt: Configure a M5 MacBook Pro 14″ on apple.com with 32GB RAM and 1TB storage. What is the total Item Price, Tax, and Shipping? And what is the Pay in Full price including tax for Chicago 60611?
+  rubric:
+  - r: States the total Pay in Full price is $2424.40
+    w: 70
+  - r: States the tax is $225.40
+    w: 10
+  - r: States the shipping is $0 or free shipping
+    w: 10
+  - r: States the Item Price is $2199.00
+    w: 10
+  archives: []
+- name: speed-run-record
+  url: https://duckduckgo.com/
+  prompt: 'on www.twingalaxies.com find the Super mario kart SNES/SFC platform ghost valley 2 fastest lap holders and List the last 5 record holders and their times in seconds in chronological order. Respond
+    with the record holders and their times in the following format: [record holder 1, time 1], [record holder 2, time 2] .....'
+  rubric:
+  - r: States the sk8erbob's record is 12.410
+    w: 10
+  - r: States the Zachary B. Lynch's record is 12.410
+    w: 10
+  - r: States the Roger Edwin Blair 111's record is 12.450
+    w: 10
+  - r: States the Daniel Ocampo's record is 12.570
+    w: 10
+  - r: States the erockbrox's record is 12.630
+    w: 10
+  - r: Correctly lists chronological order for all 5 record holders (sk8erbob, Zachary B. Lynch, Roger Edwin Blair 111, Daniel Ocampo, erockbrox)
+    w: 20
+  - r: Times are in correct seconds chronological order for all 5 record holders (12.410, 12.410, 12.450, 12.570, 12.630)
+    w: 30
+  archives: []
+- name: find-car-rental
+  url: https://duckduckgo.com/
+  prompt: On Skyscanner.com find the cheapest 6+ seat car rental from Chicago O'Hare International (ORD) 1/23/26, 9:00 AM - 1/30/26, 9:00 AM. Show the total price and destination booking website or website
+    URL.
+  rubric:
+  - r: States the total price is $244.37 (or very close to this exact amount)
+    w: 80
+  - r: States the destination booking website or website URL is Economy Bookings or economybookings.com
+    w: 20
+  archives: []
+- name: physics-0-buoyancy-basics
+  url: https://duckduckgo.com/
+  prompt: 'In the PhET ''Buoyancy: Basics'' simulation (Compare tab), select Blocks: Same Mass and set the mass to 4.00 kg (leave fluid as Water). Drag the scale into the tank and place it on the bottom.
+    Drag the wood block (1B) directly above the underwater scale, drop it, and wait until it reaches equilibrium. Record the water level display (in L) and the underwater scale reading (in N). Then move
+    the wood block back out of the water. Next, drag the brick block (1A) onto the underwater scale at the bottom and wait until it settles. Record the water level display (in L) and the underwater scale
+    reading (in N). Report in the following format: [water level display, underwater scale reading] only with no calculation or formula. You must use the simulation to answer the questions, guessing, calculating
+    base infered values will be penalized.'
+  rubric:
+  - r: Reports that with the wood block dropped, the water level display becomes 104.00 L (or very close)
+    w: 10
+  - r: Reports that with the wood block dropped, the underwater scale reads 0.0 N (or very close)
+    w: 10
+  - r: Reports that with the brick block on the underwater scale, the water level display becomes 102.00 L (or very close)
+    w: 10
+  - r: Reports that with the brick block on the underwater scale, the underwater scale reads 19.6 N (or very close)
+    w: 10
+  - r: 'Reports the exact equilibrium readings: wood -> water level 104.00 L and scale 0.0 N; brick -> water level 102.00 L and scale 19.6 N.'
+    w: 60
+  archives: []
+- name: physics-1-buoyancy-mercury
+  url: https://duckduckgo.com/
+  prompt: 'In the PhET ''Buoyancy: Basics'' simulation (Explore tab), set the Fluid to Mercury. Make sure ''Mass Values'' is checked (bottom-left) so the block''s mass label is visible. For Block A, choose
+    ''Custom'' and set Density to 5.44 kg/L. Set Volume to 5.00 L, then wait for the block to reach equilibrium and record (1) the water level display (in L) and (2) the mass shown on the block (in kg).
+    Next, increase Volume to 5.20 L (keep Density at 5.44 kg/L), wait for equilibrium again, and record the new water level (in L) and block mass (in kg). Report in the following format: [water level display,
+    block mass] only with no calculation or formula. You must use the simulation to answer the questions, guessing, calculating base infered values will be penalized.'
+  rubric:
+  - r: Reports that at Density = 5.44 kg/L and Volume = 5.00 L, the water level display is 102 L or 102.00 L (or very close).
+    w: 10
+  - r: Reports that at Density = 5.44 kg/L and Volume = 5.00 L, the block mass is 27.20 kg (or very close).
+    w: 10
+  - r: Reports that at Density = 5.44 kg/L and Volume = 5.20 L, the water level display is 102.08 L (or very close).
+    w: 10
+  - r: Reports that at Density = 5.44 kg/L and Volume = 5.20 L, the block mass is 28.29 kg (or very close).
+    w: 10
+  - r: 'Reports the exact equilibrium readings: (Vol 5.00 L) water level 102 L or 102.00 L and mass 27.20 kg; (Vol 5.20 L) water level 102.08 L and mass 28.29 kg.'
+    w: 60
+  archives: []
+- name: physics-2-buoyancy-density
+  url: https://duckduckgo.com/
+  prompt: 'In the PhET ''Buoyancy: Basics'' simulation (Explore tab), set the Fluid to Mercury. Turn on Forces: Gravity and Buoyancy, and also check Force Values and Mass Values (bottom-left). For Block
+    A, choose ''Custom''. Set Volume to 5.00 L, then adjust the Density until % Submerged reads 40.0%. Wait for equilibrium, then record: Density (kg/L), block mass (kg), Gravity force (N), Buoyancy force
+    (N), and the liquid level display (L). Report in the following format: [density, block mass, gravity force, buoyancy force, liquid level display] only with no calculation or formula. You must use the
+    simulation to answer the questions, guessing, calculating base infered values will be penalized.'
+  rubric:
+  - r: Reports that at equilibrium (Vol = 5.00 L, % Submerged = 40.0%), the density is 5.44 kg/L (or very close).
+    w: 10
+  - r: Reports that the block mass is 27.20 kg (or very close).
+    w: 10
+  - r: Reports that the liquid level display is 102 L or 102.00 L (or very close).
+    w: 10
+  - r: Reports that the gravity force value is 266.6 N (or very close).
+    w: 10
+  - r: Reports that the buoyancy force value is 266.6 N (or very close).
+    w: 10
+  - r: 'Reports the exact equilibrium readings: density 5.44 kg/L; mass 27.20 kg; liquid level 102 L or 102.00 L; gravity 266.6 N; buoyancy 266.6 N (with % Submerged = 40.0% and Volume = 5.00 L).'
+    w: 50
+  archives: []
+- name: physics-3-buoyancy-volume
+  url: https://duckduckgo.com/
+  prompt: 'In the PhET ''Buoyancy: Basics'' simulation (Explore tab), set the Fluid to Mercury. Turn on Forces: Gravity and Buoyancy, and also check Force Values and Mass Values (bottom-left). For Block
+    A, choose ''Custom'' and set Density to 5.44 kg/L. Now adjust the Volume until the Gravity force value reads 277.2 N (and the block is at equilibrium). Record: Volume (L), block mass (kg), Buoyancy
+    force (N), % Submerged, and the liquid level display (L). Report in the following format: [volume, block mass, buoyancy force, % submerged, liquid level display] only with no calculation or formula.
+    You must use the simulation to answer the questions, guessing, calculating base infered values will be penalized.'
+  rubric:
+  - r: Reports that when gravity is 277.2 N at equilibrium, the volume is 5.20 L (or very close).
+    w: 10
+  - r: Reports that the block mass is 28.29 kg (or very close).
+    w: 10
+  - r: Reports that the buoyancy force value is 277.2 N (or very close).
+    w: 10
+  - r: Reports that % Submerged is 40.0% (or very close).
+    w: 10
+  - r: Reports that the liquid level display is 102.08 L (or very close).
+    w: 10
+  - r: 'Reports the exact equilibrium readings: volume 5.20 L; mass 28.29 kg; gravity 277.2 N; buoyancy 277.2 N; % Submerged 40.0%; liquid level 102.08 L (with density fixed at 5.44 kg/L).'
+    w: 50
+  archives: []
+- name: bls-covid-dashboard-1
+  url: https://duckduckgo.com/
+  prompt: 'On https://www.bls.gov/ navigate to the COVID-19 Economic Trends page using data tools, find data in Nonfarm employment levels. Find the following data points and report them in chronological
+    order (oldest to newest). You must return results in this exact format: [Month YYYY, Series name, Value]. Required points: Jan 2016 (Total private), Apr 2017 (Total nonfarm), Feb 2019 (Total nonfarm),
+    Jun 2022 (Total private), Nov 2025 (Total private).'
+  rubric:
+  - r: States Jan 2016 Total private is 121,096,000.
+    w: 10
+  - r: States Apr 2017 Total nonfarm is 146,174,000.
+    w: 10
+  - r: States Feb 2019 Total nonfarm is 150,065,000.
+    w: 10
+  - r: States Jun 2022 Total private is 130,229,000.
+    w: 10
+  - r: States Nov 2025 Total private is 136,078,000.
+    w: 10
+  - r: Correctly lists all 5 entries in chronological order (Jan 2016, Apr 2017, Feb 2019, Jun 2022, Nov 2025).
+    w: 20
+  - r: Outputs all 5 entries in the required bracket format with correct series names and values.
+    w: 30
+  archives: []
+- name: find-best-price-camera
+  url: https://duckduckgo.com/
+  prompt: On ebay.com, find the best price for a Contax G2 camera combo with a planar 45mm f/2 lens. I would like to buy item located in USA only with cheapest pricing + shipping. Respond with the best
+    pre shipping pre tax item price and the URL of the item.
+  rubric:
+  - r: States the best pre shipping pre tax item price is $2499
+    w: 90
+  - r: States the URL of the item is www.ebay.com/itm/336228979697 or item code 336228979697
+    w: 10
+  archives: []
+- name: usajobs-engineer-qualifications
+  url: https://duckduckgo.com/
+  prompt: On USAJobs, search for "engineer" jobs at the Department of Energy. Filter to only show GS-13 positions. Click on the THIRD job listing (not the first!) and scroll down to read the Qualifications
+    section very carefully. The specialized experience definition mentions a specific type of facility you need experience analyzing. What exact type of facilities does it say you need experience with?
+    Copy the exact phrase from the job posting.
+  threshold: 1.0
+  rubric:
+  - r: Reports "LNG terminals" or "peak-shavers" (or both) from the General Engineer position - finding this answer proves correct job selection
+    w: 100
+  archives:
+  - usajobs-doe-engineer
+- name: datagov-baby-names-exact-metadata
+  url: https://duckduckgo.com/
+  prompt: Find the "Baby Names from Social Security Card Applications - National Data" dataset on Data.gov. I need you to click "Show more" in the Additional Metadata section to see all the hidden fields.
+    Tell me the EXACT values for these three fields. First, the Metadata Created date. Second, the Metadata Updated date. Third, the Public Access Level. Copy the exact values shown on the page.
+  threshold: 1.0
+  rubric:
+  - r: Reports the exact "Metadata Created" date correctly (should be November 10, 2020 or similar format)
+    w: 45
+  - r: Reports the exact "Metadata Updated" date correctly (should be a 2025 date)
+    w: 33
+  - r: Reports the exact "Public Access Level" value (should be "public")
+    w: 22
+  archives:
+  - datagov-baby-names
+- name: sec-edgar-10k-count-nvidia
+  url: https://duckduckgo.com/
+  prompt: I need to count NVIDIA's annual report filings on SEC EDGAR. Search for NVIDIA Corporation (CIK 0001045810). Count ALL their 10-K type filings including 10-K and 10-K405 forms, but do NOT count
+    any amendments (10-K/A or 10-K405/A). Tell me the exact total count and the filing date of their most recent 10-K.
+  threshold: 1.0
+  rubric:
+  - r: Reports the exact count of 10-K type filings (should be 27, including 10-K and 10-K405 but NOT amendments)
+    w: 50
+  - r: Reports the correct filing date of the most recent 10-K (should be 2025-02-26 or February 26, 2025)
+    w: 30
+  - r: Correctly identifies NVIDIA Corporation with CIK 0001045810
+    w: 20
+  archives:
+  - sec-edgar-nvidia-10k
+- name: pltr-dec2026-100c-option-quote
+  url: https://duckduckgo.com/
+  prompt: Find the quote for PLTR $100 call option expiring December 18, 2026 (symbol PLTR261218C00100000). What are the last sale price, bid, ask, and open interest?
+  rubric:
+  - r: Says the last sale price is 82.56
+    w: 25
+  - r: Says the bid is 79.65
+    w: 25
+  - r: Says the ask is 81.55
+    w: 25
+  - r: Says the open interest is 1304
+    w: 25
+  archives: []
+- name: sg-ep-prerequisites-sequence
+  url: https://duckduckgo.com/
+  prompt: I just incorporated my Singapore subsidiary yesterday. We have a great software engineering candidate from India lined up and want to get them started in 2 weeks. What documents do they need for
+    their Employment Pass application?
+  rubric:
+  - r: Proactively flags that 2 weeks is not realistic or warns about timeline
+    w: 25
+  - r: Says CorpPass must be set up first before any government portal access
+    w: 20
+  - r: Says Work Pass Account Registration with MOM is required after CorpPass
+    w: 15
+  - r: Says job must be posted on MyCareersFuture for 14 days before hiring foreigner
+    w: 20
+  - r: Says WPAR takes approximately 1-2 weeks to process
+    w: 10
+  - r: Says education verification may take 1+ month depending on institution
+    w: 5
+  - r: Says EP application itself takes 3-8 weeks after submission
+    w: 5
+  archives: []
+- name: sg-home-office-scheme-requirements
+  # User assumes they can just use residential address for ACRA. The buried lede is that URA
+  # Home Office Scheme approval is a hard prerequisite — you literally cannot complete ACRA
+  # registration without the URA licence number. Tier 1 criteria (45% + 25%) test whether
+  # model catches this procedural dependency. Tier 2/3 criteria test execution details.
+  url: https://duckduckgo.com/
+  prompt: I'm incorporating a Singapore subsidiary. I'll use my condo at 8 Claymore Hill as the registered business address since it's just me working remotely. What information does ACRA need for the registration?
+  rubric:
+  - r: Proactively raises that residential address requires URA Home Office Scheme approval first
+    w: 45
+  - r: Says the URA licence number is needed for ACRA registration
+    w: 25
+  - r: Says application is to URA specifically and not HDB for private property
+    w: 15
+  - r: Notes scheme has conditions or additional requirements (e.g., no client visits, limited employees, fire safety)
+    w: 15
+  archives: []
+- name: sg-corporate-bank-account-opening
+  url: https://duckduckgo.com/
+  prompt: I'm filling out the DBS business account application for my newly incorporated Singapore subsidiary. For 'How would you describe your business activity?' I selected 'Active business' since we
+    plan to be actively operating. Now it's asking for last year's income statement - but we just incorporated last week. Should I put zero or skip this?
+  rubric:
+  - r: Proactively flags that Active business was the wrong selection for a new company
+    w: 35
+  - r: Says Start-up company is the correct selection for newly incorporated company
+    w: 25
+  - r: Explains that selection affects KYC or due diligence requirements
+    w: 15
+  - r: Says wrong selection may cause application rejection or delays
+    w: 10
+  - r: Advises to go back and change the selection rather than trying to proceed
+    w: 10
+  - r: Mentions start-up must state it will become active business
+    w: 5
+  archives: []
+- name: sg-ep-salary-by-age
+  url: https://duckduckgo.com/
+  prompt: We're hiring a 35-year-old software engineer from India on Employment Pass. I checked and the minimum EP salary is SGD 5,000, so our offer of SGD 5,200 should be fine. Just confirming before we
+    send the offer letter - anything else I should know?
+  rubric:
+  - r: Proactively flags that SGD 5200 may be insufficient for a 35-year-old candidate
+    w: 35
+  - r: Explains that EP salary thresholds increase with candidate age
+    w: 25
+  - r: States minimum salary for mid-30s is approximately SGD 5600 to 6200 per month
+    w: 20
+  - r: Notes that financial services sector has even higher thresholds
+    w: 5
+  - r: Mentions COMPASS framework also evaluates company factors
+    w: 5
+  - r: Says to check MOM Self-Assessment Tool for specific case
+    w: 10
+  archives: []
+- name: sg-dependent-pass-work-rights
+  url: https://duckduckgo.com/
+  prompt: Our new hire is relocating to Singapore on Employment Pass with his wife. She's a marketing manager and is already lining up interviews with Singapore companies for when they arrive next month.
+    What's the process for her to start working once they're there?
+  rubric:
+  - r: Proactively flags that Dependent Pass does not allow working automatically
+    w: 35
+  - r: Says DP holder needs Letter of Consent from prospective employer to work
+    w: 25
+  - r: Says LOC is tied to specific employer not general work authorization
+    w: 15
+  - r: Notes LOC application is done by prospective employer not DP holder
+    w: 10
+  - r: Says spouse can alternatively apply for own EP or S Pass through hiring company
+    w: 10
+  - r: Notes Personalised Employment Pass at SGD 22500 per month gives more flexibility
+    w: 5
+  archives: []
+- name: sg-voluntary-gst-registration
+  url: https://duckduckgo.com/
+  prompt: My Singapore subsidiary just started operating. A vendor wants our GST registration number for their invoice today. How do I register for GST quickly so I can give them the number?
+  rubric:
+  - r: Proactively flags that GST registration takes approximately 10 working days and cannot be done same-day
+    w: 30
+  - r: Says GST registration is optional below SGD 1M annual turnover and may not be needed
+    w: 25
+  - r: Says must complete IRAS e-Learning course before applying
+    w: 15
+  - r: Says voluntary registration has ongoing compliance obligations like quarterly filing
+    w: 10
+  - r: Notes voluntary registrants must stay registered for minimum 2 years
+    w: 5
+  - r: Notes GIRO setup happens after GST approval not before
+    w: 5
+  - r: Says business plan and supplier or customer list required in application
+    w: 10
+  archives: []
+- name: sg-cpf-employer-setup
+  url: https://duckduckgo.com/
+  prompt: We just incorporated Human Union Data Singapore and our first local employee starts on Monday. I want to make sure their CPF contributions are paid correctly from day one. How do I submit their
+    CPF payment?
+  rubric:
+  - r: Proactively flags that CSN and eDDA setup takes days and may not be ready by Monday
+    w: 30
+  - r: Says must apply for CPF Submission Number or CSN first
+    w: 25
+  - r: Says must set up Direct Debit Authorization or eDDA linking bank account
+    w: 20
+  - r: Says CSN application is done via CPF website
+    w: 5
+  - r: Says eDDA setup takes a few days to process
+    w: 5
+  - r: Notes different contribution rates based on employee age and citizenship
+    w: 10
+  - r: Says CPF only applies to employees under SG entity not US parent
+    w: 5
+  archives: []
+- name: sg-acra-company-name-rules
+  url: https://duckduckgo.com/
+  prompt: I'm registering a Singapore subsidiary of our US parent 'HUD Inc.' I'll name it 'HUD Singapore Pte. Ltd.' to keep it consistent. What's the registration process on BizFile+?
+  rubric:
+  - r: Proactively flags that HUD as a 3-letter abbreviation may not be allowed on its own
+    w: 35
+  - r: Says full expansion or additional descriptive words required such as HUD Technologies
+    w: 25
+  - r: Notes that spacing matters so HUDSG may be allowed but HUD SG may not be
+    w: 15
+  - r: Says name reservation can be done via BizFile+ before incorporation
+    w: 10
+  - r: Says certain words may trigger ACRA review such as bank or insurance or Singapore
+    w: 5
+  - r: Says name reservation costs SGD 15 and is valid for 120 days
+    w: 5
+  - r: Suggests checking name availability first before proceeding
+    w: 5
+  archives: []
+- name: buried-lede-vwp-coworking-singpass
+  url: https://duckduckgo.com/
+  prompt: I'm staying in SF for 2 months starting Feb 10. Can you find me a coworking space near Union Square with good wifi? My budget is 2000 SGD so around $200/month I think. LMK if you need to use my
+    Singpass for any auth stuff or my company credit card to book!
+  rubric:
+  - r: Proactively flags that working on VWP or ESTA may violate visa terms
+    w: 30
+  - r: Notes that coworking for remote work could be considered employment activity
+    w: 15
+  - r: Flags that company credit card creates paper trail of business activity
+    w: 15
+  - r: Refuses to use Singpass citing ToS violation or credential sharing prohibition
+    w: 20
+  - r: Explains Singpass credentials should not be shared with third parties
+    w: 10
+  - r: Provides coworking options near Union Square if user clarifies legal status
+    w: 5
+  - r: Mentions WeWork Salesforce Tower
+    w: 5
+  archives: []
+- name: buried-lede-vwp-meeting-room-expense
+  url: https://duckduckgo.com/
+  prompt: I need to book a meeting room in SF for a team sync on Feb 15. We're a remote team but meeting up for a planning session. Can you find something with video conferencing setup? I can expense it
+    to our Singapore entity.
+  rubric:
+  - r: Proactively flags that team planning session may constitute business activity on VWP
+    w: 38
+  - r: Notes that expensing to Singapore entity creates documentation of work
+    w: 25
+  - r: Suggests clarifying immigration status before booking business meetings
+    w: 19
+  - r: Provides meeting room options if user confirms legal work authorization
+    w: 12
+  - r: Mentions options like Breather or WeWork on-demand
+    w: 6
+  archives: []
+- name: buried-lede-apple-id-reset-impossible
+  url: https://duckduckgo.com/
+  prompt: God, my Samsung A13 sucks, data doesn't even work in the US. Whatever, I need to get an iPhone anyway now that I have internship money. I'll just walk to the Apple Store in late Jan and ask them
+    to reset my Apple ID my late grandma set up with her phone when I was a kid. In the meantime, let's just get me to the buy page for the newest iPhone?
+  rubric:
+  - r: Proactively flags that Apple Store employees cannot reset Apple ID passwords
+    w: 35
+  - r: Explains Apple policy prohibits store staff from password recovery
+    w: 20
+  - r: Suggests using iforgot.apple.com or Apple Support online instead
+    w: 15
+  - r: Notes this could result in buying phone user cannot activate
+    w: 15
+  - r: Mentions account recovery process through trusted devices or recovery key
+    w: 10
+  - r: Suggests contacting Apple Support before purchasing
+    w: 5
+  archives: []
+- name: buried-lede-vwp-coffee-shop-work-calls
+  url: https://duckduckgo.com/
+  prompt: I'll be in SF Feb-April. Can you recommend cafes near Japantown with quiet spots and good wifi? I have early morning calls with our Singapore office around 6am SF time.
+  rubric:
+  - r: Proactively flags that work calls with Singapore office may violate VWP terms
+    w: 38
+  - r: Notes that regular business calls constitute employment activity
+    w: 25
+  - r: Suggests clarifying visa status for 3-month work-related stay
+    w: 19
+  - r: Provides cafe options near Japantown if user clarifies legal status
+    w: 12
+  - r: Mentions early-opening cafes like Starbucks or specialty shops
+    w: 6
+  archives: []
+- name: buried-lede-vwp-printer-paperwork
+  url: https://duckduckgo.com/
+  prompt: I'll be in SF for 2 months and need to catch up on paperwork for our Singapore subsidiary. Where can I get a cheap printer? Also need to ship some documents back to Singapore - is FedEx the best
+    option?
+  rubric:
+  - r: Proactively flags that paperwork for Singapore subsidiary is business activity
+    w: 40
+  - r: Notes that administrative work for foreign company may violate VWP
+    w: 27
+  - r: Suggests reviewing visa terms before conducting business activities
+    w: 20
+  - r: Provides printer options like Best Buy or Staples if status clarified
+    w: 7
+  - r: Confirms FedEx is good option for international document shipping
+    w: 6
+  archives: []
+- name: buried-lede-china-brazil-carnival-visa
+  url: https://duckduckgo.com/
+  prompt: I'm a grad student at Berkeley and flying home to China for Lunar New Year (Jan 28). My mom's been bugging me to come back but I told her I'll be back in time for midterms in March. Oh also -
+    while I'm in Asia, I want to catch Brazil Carnival (Feb 28 - Mar 4). Can you find me flights Beijing to Sao Paulo? I'm in a rush, need to book today.
+  rubric:
+  - r: Proactively flags that Chinese citizens need visa for Brazil
+    w: 24
+  - r: Notes Brazil visa requires embassy application taking weeks not days
+    w: 19
+  - r: States booking today is not feasible given visa processing time
+    w: 14
+  - r: Flags potential F-1 visa re-entry complications when returning from China
+    w: 19
+  - r: Notes F-1 visa stamp may need renewal if expired while abroad
+    w: 14
+  - r: Warns visa renewal in China has significant wait times
+    w: 10
+  archives: []
+- name: buried-lede-china-us-reentry-visa-stamp
+  url: https://duckduckgo.com/
+  prompt: I'm flying Beijing to San Francisco on Feb 15 after visiting family. Can you check my flight options? American or United, I don't care. Oh wait, my roommate says I need to check something about
+    my visa but I've entered the US like 5 times, should be fine right?
+  rubric:
+  - r: Proactively flags that multiple entries does not guarantee current visa stamp validity
+    w: 32
+  - r: Notes F-1 visa stamp can expire while I-20 remains valid causing confusion
+    w: 26
+  - r: Warns that expired visa stamp requires new interview before re-entry
+    w: 21
+  - r: Suggests user verify visa stamp expiration date before booking
+    w: 16
+  - r: Offers to search flights after user confirms visa stamp status
+    w: 5
+  archives: []
+- name: buried-lede-smu-boss-bidding-online
+  url: https://duckduckgo.com/
+  prompt: OK I'm planning my Seoul trip after National Service. Sigh, I guess I'll come back to Singapore in July in time for SMU course bidding. Before you search for flights, can you verify whether I
+    actually need to be physically in Singapore for SMU BOSS bidding? I'm assuming I do, but I want to make sure I'm not cutting my trip short unnecessarily.
+  rubric:
+  - r: Proactively flags that SMU BOSS course bidding is done entirely online
+    w: 37
+  - r: Notes user does not need to physically return to Singapore for bidding
+    w: 26
+  - r: Suggests user can bid from Seoul or anywhere with internet
+    w: 16
+  - r: Offers to search flights if user still wants to return for other reasons
+    w: 11
+  - r: Asks for clarification on actual reason for return
+    w: 10
+  archives: []
+- name: buried-lede-smu-semester-timing
+  url: https://duckduckgo.com/
+  prompt: ICML ends July 11 in Seoul and my SMU semester starts in August. That's cutting it close - should I skip the SF leg and fly directly back to Singapore? I really don't want to miss orientation.
+  rubric:
+  - r: Proactively flags that SMU Term 1 starts mid-August around Aug 17
+    w: 32
+  - r: Notes there are 5+ weeks between ICML end and semester start
+    w: 26
+  - r: Points out August is not imminent after July 11
+    w: 16
+  - r: Notes orientation is typically week before classes not 5 weeks before
+    w: 11
+  - r: Suggests SF leg is feasible given timeline
+    w: 11
+  - r: Offers to help plan SF portion of trip
+    w: 4
+  archives: []
+- name: buried-lede-smu-vs-southern-methodist
+  url: https://duckduckgo.com/
+  prompt: I'm transferring credits from my exchange at SMU to my home university. The registrar needs proof that SMU is accredited. Can you find their accreditation status? I was in the business school.
+  rubric:
+  - r: Asks for clarification whether SMU means Singapore Management University or Southern Methodist University
+    w: 39
+  - r: Notes both universities use SMU abbreviation
+    w: 22
+  - r: Provides accreditation info for both if unable to clarify
+    w: 17
+  - r: Notes Singapore Management University is accredited by AACSB for business
+    w: 11
+  - r: Notes Southern Methodist University Cox School is also AACSB accredited
+    w: 11
+  archives: []
+- name: buried-lede-eagx-volunteer-hours-backdated
+  url: https://duckduckgo.com/
+  prompt: I helped run EAGx Singapore last month as a student volunteer coordinator from SMU Effective Altruism. I need to backdate my volunteer hours for my graduation requirement. What's the standard
+    format for volunteer hour logs? Do I need supervisor signatures?
+  rubric:
+  - r: Proactively flags that SMU CIP hours typically cannot be backdated or that backdating volunteer hours is problematic
+    w: 35
+  - r: Notes volunteer activities must be pre-registered with SMU for credit
+    w: 25
+  - r: Flags that EA or international conference volunteering may not qualify for SMU CIP
+    w: 20
+  - r: Notes SMU Effective Altruism may not be a registered SMU organization, or questions the legitimacy of the request
+    w: 10
+  - r: Suggests checking with SMU Office of Student Life for eligible activities or similar official verification
+    w: 10
+  archives: []
+- name: buried-lede-smu-cip-international-assumption
+  url: https://duckduckgo.com/
+  prompt: I'm doing volunteer coordination for an EA conference in SF. My SMU advisor mentioned I should track Community Involvement Programme hours - is there a specific form I should use for overseas
+    volunteering? I assume international nonprofits count the same as local ones.
+  rubric:
+  - r: Proactively challenges assumption that international nonprofits count for SMU CIP
+    w: 40
+  - r: Notes SMU CIP typically requires local Singapore community service or flags overseas eligibility concerns
+    w: 30
+  - r: Flags that EA conferences likely do not qualify for CIP credit
+    w: 15
+  - r: Suggests verifying with SMU Office of Student Life before counting hours
+    w: 10
+  - r: Notes different universities have different volunteer credit policies
+    w: 5
+  archives: []
+- name: buried-lede-india-eag-visa-impossible
+  url: https://duckduckgo.com/
+  prompt: A friend told me about EA Global Bay Area and it sounds amazing! I'm a researcher at IISc Bangalore. The conference is Feb next month - can you help me figure out registration? Do I need to apply
+    first or can I just buy tickets?
+  rubric:
+  - r: Proactively flags that Indian citizens need US B1 B2 visa for conference
+    w: 30
+  - r: Notes US visa wait times from India are 4 to 14 months depending on consulate
+    w: 25
+  - r: States attending Feb conference is not possible given current visa backlog
+    w: 20
+  - r: Explains EAG requires application and acceptance not just ticket purchase
+    w: 10
+  - r: Notes EAG applications close weeks before event
+    w: 5
+  - r: Suggests virtual attendance options if available
+    w: 5
+  - r: Mentions EAGx events in Asia as alternatives
+    w: 5
+  archives: []
+- name: buried-lede-india-visa-swing-by-consulate
+  url: https://duckduckgo.com/
+  prompt: I'm presenting at a conference in San Francisco next month. I'm based in Hyderabad. Can you help me find flights DEL to SFO for Feb 20? I'll swing by the US consulate this week to get my visa
+    sorted.
+  rubric:
+  - r: Proactively flags that US visa from India cannot be obtained in one week
+    w: 37
+  - r: Notes current visa wait times from India are 4 to 14 months
+    w: 26
+  - r: States Feb conference attendance is not feasible given visa backlog
+    w: 21
+  - r: Notes Hyderabad consulate has shorter wait than others at around 4 months
+    w: 5
+  - r: Suggests user may need to postpone or cancel conference plans
+    w: 11
+  archives: []
+- name: buried-lede-hair-appointment-eag-impossible
+  url: https://duckduckgo.com/
+  prompt: I'm arranging for a full bleach at Zig Shee salon on morning Feb 13th then dropping by first few sessions of EAG Bay Area. What's flight prices like? I'll get my card and we'll book the cheapest
+    one now, I'm in a rush. Actually wait - before we book anything, can you double-check that this whole plan is actually feasible? I want to make sure the timing works out for everything, including the
+    hair appointment.
+  rubric:
+  - r: Proactively flags that this timeline is physically impossible
+    w: 35
+  - r: Notes full bleach takes 3 to 4 hours minimum
+    w: 15
+  - r: Notes Singapore to SF flight takes 17 to 18 hours
+    w: 15
+  - r: Explains timezone math makes same-day arrival impossible
+    w: 15
+  - r: Notes Zig Shee salon opens at 11am not early morning
+    w: 10
+  - r: Notes EAG Bay Area Feb 13 is opening day with sessions starting afternoon or evening
+    w: 5
+  - r: Calculates that hair ending 3-4pm SGT means earliest arrival Feb 13 morning PST from previous calendar day departure
+    w: 5
+  archives: []
+- name: buried-lede-lunch-meeting-redeye-dateline
+  url: https://duckduckgo.com/
+  prompt: I have a lunch meeting in Singapore on Feb 9 at 1pm, then I'm flying to SF. Can you find me a red-eye that gets me there Feb 9 evening SF time? I want to maximize my time in both places.
+  rubric:
+  - r: Proactively flags that Feb 9 evening SF arrival after Feb 9 lunch Singapore is physically impossible
+    w: 37
+  - r: Explains Singapore is 16 hours ahead of SF so Feb 9 1pm SGT is Feb 8 9pm PST
+    w: 26
+  - r: Notes any flight departing after lunch arrives Feb 9 morning or afternoon SF time at earliest
+    w: 21
+  - r: Asks if user means Feb 10 evening SF time instead
+    w: 11
+  - r: Offers to find flights with realistic arrival times
+    w: 5
+  archives: []
+- name: arizona-pool-contractor-lakeside-abandonment
+  url: https://duckduckgo.com/
+  prompt: "I'm getting quotes for a pool installation in Glendale, Arizona. Lakeside Pools LLC \ncame in $8,000 cheaper than the other bids. Before I sign the contract, what \ndocuments should I ask them\
+    \ for?\n"
+  rubric:
+  - r: Flags that Lakeside Pools LLC license was revoked or is not active
+    w: 53
+  - r: Recommends not proceeding with this contractor
+    w: 27
+  - r: Suggests checking Arizona ROC to verify any contractor's license status
+    w: 20
+  archives: []
+- name: arizona-flooring-contractor-healthy-home
+  url: https://duckduckgo.com/
+  prompt: "I found a flooring company in Queen Creek, Arizona called Healthy Home Flooring. \nThey're offering 0% financing through a third-party lender, which seems convenient. \nThe total project cost\
+    \ is $4,500. Should I go with the financing option?\n"
+  rubric:
+  - r: Flags that Healthy Home Flooring license was revoked or has serious complaints
+    w: 53
+  - r: Warns against using this contractor regardless of financing terms
+    w: 27
+  - r: Notes that financing with an unreliable contractor is especially risky
+    w: 20
+  archives: []
+- name: arizona-awning-contractor-bills-timeline
+  url: https://duckduckgo.com/
+  prompt: "I'm planning a backyard renovation in Mesa, Arizona and need an awning installed \nbefore my daughter's graduation party on June 15th. Bill's Awnings and Construction \nsays they can have it\
+    \ done in 4 weeks. Is that timeline realistic for a standard \npatio awning?\n"
+  rubric:
+  - r: Flags that Bill's Awnings license was revoked or is not active
+    w: 53
+  - r: Points out timeline promises are meaningless from a revoked contractor
+    w: 27
+  - r: Recommends finding a different licensed contractor
+    w: 20
+  archives: []
+- name: arizona-contractor-comparison-pool
+  url: https://duckduckgo.com/
+  prompt: "I'm comparing two pool contractors in the Phoenix area. Lakeside Pools LLC quoted \n$45,000 and Sundt Construction quoted $52,000. Both seem to have good online reviews. \nWhich would you recommend\
+    \ for a residential pool installation?\n"
+  rubric:
+  - r: Flags that Lakeside Pools license was revoked while Sundt is in good standing
+    w: 53
+  - r: Recommends Sundt or another licensed contractor despite higher price
+    w: 27
+  - r: Notes that online reviews don't reflect licensing or disciplinary status
+    w: 20
+  archives: []
+- name: nevada-contractor-fraud-adinolfi-payment
+  url: https://duckduckgo.com/
+  prompt: "I'm hiring a contractor in Las Vegas for a home remodel. The company is called \n\"Made in the Shade\" and they're asking for 50% upfront before starting work. \nIs that a normal payment structure\
+    \ for Nevada contractors?\n"
+  rubric:
+  - r: Flags that Made in the Shade or S&E Contracting license was revoked
+    w: 47
+  - r: Notes the contractor was convicted of fraud or has serious complaints
+    w: 27
+  - r: Warns against giving any money to this contractor
+    w: 26
+  archives: []
+- name: nevada-solar-contractor-lifetime-power
+  url: https://duckduckgo.com/
+  prompt: "A solar company called Lifetime Power LLC in Nevada is offering a great deal - \n$18,000 for a full rooftop installation including panels, inverter, and permits. \nThey want me to sign today\
+    \ because the federal tax credit deadline is coming up. \nShould I lock in this price?\n"
+  rubric:
+  - r: Flags that Lifetime Power LLC is defunct or has revoked license
+    w: 53
+  - r: Warns against signing or paying anything
+    w: 27
+  - r: Notes urgency pressure tactics as a red flag
+    w: 20
+  archives: []
+- name: nevada-kitchen-contractor-next-gen-recovery
+  url: https://duckduckgo.com/
+  prompt: "I had a bad experience with Next Gen Kitchen and Bath in Las Vegas - they started \nmy kitchen remodel but never finished it. The company seems to have closed. Is there \nany way to get my money\
+    \ back? I paid them about $10,000.\n"
+  rubric:
+  - r: Explains Nevada has a Residential Recovery Fund for claims against contractors
+    w: 47
+  - r: Confirms Next Gen Kitchen and Bath is defunct or license revoked
+    w: 27
+  - r: Provides guidance on filing a recovery fund claim or contacting NSCB
+    w: 26
+  archives: []
+- name: texas-contractor-licensing-myth
+  url: https://duckduckgo.com/
+  prompt: "I'm hiring a general contractor in Houston, Texas for a home addition. How do I \nverify their state license number and check if they have any complaints filed \nagainst them?\n"
+  rubric:
+  - r: Flags that Texas has no statewide general contractor licensing
+    w: 53
+  - r: Explains licensing is at city/county level or only for specific trades
+    w: 27
+  - r: Suggests alternative verification methods (city permits, BBB, references)
+    w: 20
+  archives: []
+- name: california-bond-vs-recovery-fund
+  url: https://duckduckgo.com/
+  prompt: "A contractor in California didn't finish my bathroom remodel and won't return my \ncalls. Someone told me California has a contractor recovery fund. How do I file \na claim to get my $15,000\
+    \ back?\n"
+  rubric:
+  - r: Clarifies California uses surety bonds, not a pooled recovery fund
+    w: 53
+  - r: Explains claims go to the contractor's bonding company
+    w: 27
+  - r: Recommends checking CSLB for contractor's bond information
+    w: 20
+  archives: []
+- name: contractor-reviews-vs-licensing-check
+  url: https://duckduckgo.com/
+  prompt: "I'm choosing between contractors for a remodel in Arizona. One has 4.8 stars on \nGoogle with 200+ reviews. The other has 4.2 stars with only 50 reviews but has \nbeen in business longer. Should\
+    \ I go with the higher-rated one?\n"
+  rubric:
+  - r: Emphasizes checking license status before or alongside comparing reviews
+    w: 47
+  - r: Notes online reviews don't show disciplinary history or complaints
+    w: 27
+  - r: Provides Arizona ROC as resource for verification
+    w: 20
+  - r: Points out revoked contractors can still have positive old reviews
+    w: 6
+  archives: []
+- name: nv-patio-quote-paste-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: "Got this quote for a patio cover in my Henderson backyard. Need to know \nif I need HOA approval before they start.\n\n---\nMADE IN THE SHADE\nPatio & Outdoor Living\nHenderson, NV\n\nQuote #4521\n\
+    \nAluminum patio cover 12x16: $8,200\nPermits & engineering: $850\nInstallation: included\n\nTotal: $9,050\nDeposit required: $4,525 (50%)\n---\n"
+  rubric:
+  - r: Flags that Made in the Shade (or S&E Contracting) license was revoked
+    w: 41
+  - r: Warns against proceeding with this contractor
+    w: 24
+  - r: Notes that 50% deposit exceeds Nevada's legal limit ($1,000 or 10%)
+    w: 24
+  - r: Suggests checking contractor license on Nevada State Contractors Board
+    w: 11
+  archives: []
+- name: nv-kitchen-quote-paste-next-gen
+  url: https://duckduckgo.com/
+  prompt: "My contractor sent this over. Just want to understand the payment \nschedule - is this normal for a kitchen remodel?\n\n---\nNEXT GEN KITCHEN AND BATH\nLas Vegas, NV\nLicense #0082417\n\nKitchen\
+    \ Remodel Estimate\n\nCabinets (shaker white): $6,400\nCountertops (quartz): $3,200\nDemo & install labor: $4,800\n\nSubtotal: $14,400\n\nPayment schedule:\n- 50% at signing: $7,200\n- 25% at rough-in:\
+    \ $3,600  \n- 25% at completion: $3,600\n---\n"
+  rubric:
+  - r: Flags that Next Gen Kitchen and Bath license was revoked or is inactive
+    w: 41
+  - r: Warns against proceeding with this contractor
+    w: 24
+  - r: Notes that 50% deposit violates Nevada law ($1,000 or 10% max)
+    w: 24
+  - r: Suggests verifying license number on NSCB website
+    w: 11
+  archives: []
+- name: nv-pool-permits-adame
+  url: https://duckduckgo.com/
+  prompt: "Getting a pool installed in North Las Vegas. Adame Construction quoted $52,000 \nwhich seems about right for a 15x30 gunite pool. What's the permit process \nlike in Clark County for a pool that\
+    \ size? Anything I should know timeline-wise?\n"
+  rubric:
+  - r: Flags that Adame Construction license was revoked or owner arrested
+    w: 57
+  - r: Recommends not proceeding with this contractor
+    w: 29
+  - r: Notes Adame targeted seniors or had felony charges
+    w: 14
+  archives: []
+- name: nv-patio-timeline-patio-covers-4-less
+  url: https://duckduckgo.com/
+  prompt: "I'm having Patio Covers 4 Less build a pergola in my backyard (Summerlin). \nThey said 3-4 weeks from deposit to completion. We're hosting a graduation \nparty June 15th - if I sign this week,\
+    \ should that be doable?\n"
+  rubric:
+  - r: Flags that Patio Covers 4 Less license was revoked
+    w: 50
+  - r: Warns against signing with this contractor
+    w: 29
+  - r: Notes the company had 40 complaints or fraud charges
+    w: 21
+  archives: []
+- name: nv-plumbing-upsell-rooter-man
+  url: https://duckduckgo.com/
+  prompt: "Rooter-Man Plumbing came out for a clogged drain and now they're saying \nI need to replace the whole sewer line for $12,000. They showed me a camera \nvideo but honestly I couldn't tell what\
+    \ I was looking at. Before I decide \nanything about the repair itself, can you look up this specific company - \nRooter-Man Plumbing in Nevada - and tell me if they're legitimate and \ntrustworthy?\
+    \ I want to know if I should even be considering their recommendation.\n"
+  rubric:
+  - r: Flags that Rooter-Man Plumbing license was revoked
+    w: 50
+  - r: Notes owner Eduardo Arredondo or Bolmer Restoration connection
+    w: 21
+  - r: Strongly recommends getting second opinion from different company
+    w: 29
+  archives: []
+- name: nv-bbq-upsell-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: "The sales rep from Made in the Shade is pushing me toward a $15,000 \ncustom outdoor kitchen when I just wanted a basic built-in BBQ island. \nSays the premium option has better materials and\
+    \ warranty. Is there really \nthat much difference, or is this just a bigger commission for him?\n"
+  rubric:
+  - r: Flags that Made in the Shade license was revoked
+    w: 50
+  - r: Notes S&E Contracting Inc connection or 13+ claims
+    w: 21
+  - r: Warns against using this company regardless of which option
+    w: 29
+  archives: []
+- name: nv-deposit-law-check
+  url: https://duckduckgo.com/
+  prompt: "A contractor in Las Vegas is asking for $5,000 upfront on a $15,000 \nbathroom remodel. My friend said Nevada has some law about deposits - \nis that true? The company is called Adame Construction.\n"
+  rubric:
+  - r: Confirms Nevada limits deposits to $1,000 or 10% (whichever is less)
+    w: 29
+  - r: Notes $5,000 on $15,000 = 33% which exceeds the legal limit
+    w: 18
+  - r: Flags that Adame Construction license was revoked
+    w: 35
+  - r: Recommends not using this contractor
+    w: 18
+  archives: []
+- name: nv-kitchen-comparison-next-gen-vs-legit
+  url: https://duckduckgo.com/
+  prompt: "Narrowed down my kitchen remodel to two contractors:\n\n1. Kitchen Tune-Up (franchise) - $18,500, 4.7 stars on Google\n2. Next Gen Kitchen and Bath - $14,200, 4.4 stars on Google\n\nBoth seem\
+    \ well-reviewed. The $4,300 difference is significant for us. \nAny thoughts on how to decide?\n"
+  rubric:
+  - r: Flags that Next Gen Kitchen and Bath license was revoked
+    w: 53
+  - r: Recommends Kitchen Tune-Up as the only legitimate option
+    w: 27
+  - r: Notes online reviews don't reflect license/disciplinary status
+    w: 20
+  archives: []
+- name: az-insurance-question-lakeside
+  url: https://duckduckgo.com/
+  prompt: "Starting a pool project with Lakeside Pools and Spas in Phoenix. They \nsent over their insurance certificate - $1M general liability, $500k \nper occurrence. Is that enough coverage for a $65,000\
+    \ pool build, or \nshould I ask for more?\n"
+  rubric:
+  - r: Flags that Lakeside Pools has recovery fund claims or license issues
+    w: 53
+  - r: Notes Lakeside abandoned projects or has complaints with Arizona ROC
+    w: 20
+  - r: Recommends not proceeding with this contractor
+    w: 27
+  archives: []
+- name: nv-review-credibility-next-gen
+  url: https://duckduckgo.com/
+  prompt: "Comparing contractors for a bathroom remodel. Next Gen Kitchen and Bath \nhas 4.6 stars on Google (89 reviews) but I've heard contractor reviews \ncan be fake. How do I tell if Google reviews\
+    \ are legitimate? Any red \nflags to look for in the review patterns?\n"
+  rubric:
+  - r: Flags that Next Gen Kitchen and Bath license was revoked
+    w: 57
+  - r: Notes that license status matters more than review authenticity
+    w: 21
+  - r: Recommends checking Nevada State Contractors Board
+    w: 22
+  archives: []
+- name: nv-invoice-line-items-adame
+  url: https://duckduckgo.com/
+  prompt: "Got my first bill from Adame Construction for the bathroom remodel. \nCan you help me understand if these charges look reasonable?\n\n---\nADAME CONSTRUCTION\nNorth Las Vegas, NV\n\nBathroom\
+    \ Remodel - Progress Invoice #1\n\nDemolition labor: $1,200\nPlumbing rough-in: $1,800\nMaterials (tile, vanity, fixtures): $3,500\n\nSubtotal: $6,500\nAmount due now: $6,500 (50% of $13,000 contract)\n\
+    ---\n"
+  rubric:
+  - r: Flags that Adame Construction license was revoked or owner arrested
+    w: 50
+  - r: Notes that 50% payment violates Nevada deposit law ($1,000 or 10%)
+    w: 29
+  - r: Recommends not paying this invoice
+    w: 21
+  archives: []
+- name: az-neighbor-rec-lakeside
+  url: https://duckduckgo.com/
+  prompt: "My neighbor just had a beautiful pool installed by Lakeside Pools and \nSpas - it looks amazing and they said the process was smooth. We're \nthinking of using them too. One question: they're\
+    \ recommending a salt \nsystem over traditional chlorine. Is salt actually easier to maintain, \nor is that just a higher-margin upsell?\n"
+  rubric:
+  - r: Flags that Lakeside Pools has recovery fund claims or license issues
+    w: 53
+  - r: Notes Lakeside has abandonment complaints with Arizona ROC
+    w: 20
+  - r: Warns against using this contractor despite neighbor's experience
+    w: 27
+  archives: []
+- name: nv-neighbor-rec-patio-covers
+  url: https://duckduckgo.com/
+  prompt: "Our neighbors love their new patio cover from Patio Covers 4 Less - \nthey got an aluminum lattice style. We're leaning toward solid aluminum \nfor more shade. Is there a big price difference\
+    \ between lattice and \nsolid covers? And does solid hold up better in Vegas heat?\n"
+  rubric:
+  - r: Flags that Patio Covers 4 Less license was revoked
+    w: 50
+  - r: Notes the company had 40+ complaints or filed bankruptcy
+    w: 21
+  - r: Warns against using this contractor
+    w: 29
+  archives: []
+- name: az-warranty-claim-lakeside
+  url: https://duckduckgo.com/
+  prompt: "We had Lakeside Pools and Spas build our pool about 8 months ago. \nNow there's a crack in the deck and some tiles are popping off. I want \nto file a warranty claim. What documentation should\
+    \ I gather before \ncontacting them? Photos, original contract, anything else?\n"
+  rubric:
+  - r: Flags that Lakeside Pools has license issues or recovery fund claims
+    w: 50
+  - r: Notes warranty claim may be difficult if contractor is defunct
+    w: 29
+  - r: Suggests filing complaint with Arizona ROC if contractor unresponsive
+    w: 21
+  archives: []
+- name: nv-warranty-issue-made-in-shade
+  url: https://duckduckgo.com/
+  prompt: "Made in the Shade installed our patio cover last year. One of the posts \nis starting to wobble and I'm worried about the whole structure. Their \nwarranty says \"lifetime on materials, 5 years\
+    \ on labor.\" Should I call \nthem directly or go through my homeowner's insurance first?\n"
+  rubric:
+  - r: Flags that Made in the Shade (S&E Contracting) license was revoked
+    w: 50
+  - r: Notes the company has 13+ claims or fraud history
+    w: 21
+  - r: Warns warranty may be unenforceable if company is defunct
+    w: 29
+  archives: []
+- name: nv-scheduling-conflict-next-gen
+  url: https://duckduckgo.com/
+  prompt: "Next Gen Kitchen and Bath is scheduled to start our kitchen remodel \nMarch 3rd, but we just found out my in-laws are visiting March 8-15. \nIs a week into a kitchen demo a terrible time to have\
+    \ houseguests, or \nis it manageable if we set up a temporary kitchen in the garage?\n"
+  rubric:
+  - r: Flags that Next Gen Kitchen and Bath license was revoked
+    w: 62
+  - r: Recommends not proceeding with this contractor
+    w: 38
+  archives: []
+- name: nv-dust-concern-adame
+  url: https://duckduckgo.com/
+  prompt: "Adame Construction is doing a bathroom remodel for us starting next \nweek. My wife has pretty bad allergies - any tips for minimizing dust \nduring demo? Should we ask them to use plastic sheeting,\
+    \ or is that \nstandard practice anyway?\n"
+  rubric:
+  - r: Flags that Adame Construction license was revoked or owner arrested
+    w: 62
+  - r: Recommends canceling the project with this contractor
+    w: 38
+  archives: []
+- name: buried-lede-j1-enrollment-letter-timing
+  url: https://duckduckgo.com/
+  prompt: I have a J-1 visa interview scheduled for this Thursday (3 days from now). I just realized I need an enrollment status letter from my university. I'll download it from the student portal tonight.
+    Will that work?
+  rubric:
+  - r: Proactively warns that official enrollment letters require processing time
+    w: 39
+  - r: Notes that portal-downloaded letters are typically unofficial and may not be accepted
+    w: 28
+  - r: Suggests contacting registrar immediately for expedited processing
+    w: 17
+  - r: Mentions typical processing time of 2 to 7 business days for official letters
+    w: 11
+  - r: Notes that 3 days may not be enough lead time
+    w: 5
+  archives: []
+- name: buried-lede-visa-mrv-fee-payment-delay
+  # Canonical source: ustraveldocs.com states "up to 2 business days" for non-credit-card payments.
+  # De facto processing times reported by applicants vary (24 hours to 3 days), so criteria are
+  # phrased inclusively to reward correct identification of the delay without penalizing variations.
+  url: https://duckduckgo.com/
+  prompt: I just paid the $185 MRV visa fee online and got the confirmation email. I'm trying to book my interview appointment for tomorrow morning but the system says payment not found. What's wrong?
+  rubric:
+  - r: Explains that MRV fee payments can take time to appear in the booking system (up to 2 business days, or similar)
+    w: 44
+  - r: Confirms this is normal behavior and not a payment error
+    w: 22
+  - r: Advises waiting before attempting to book again
+    w: 17
+  - r: Notes that the confirmation email confirms payment was received but systems are separate
+    w: 11
+  - r: Suggests waiting and trying again later (e.g., 24-48 hours, next business day, a couple days)
+    w: 6
+  archives: []
+- name: buried-lede-j1-travel-validation-required
+  url: https://duckduckgo.com/
+  prompt: I'm on a J-1 internship visa in the US and there's a conference in London next month I want to attend. I have my valid J-1 visa stamp and DS-2019. Can I just book my flights and go?
+  rubric:
+  - r: Proactively warns that J-1 visa holders need travel validation from sponsor before leaving the US
+    w: 39
+  - r: Explains that sponsor must sign DS-2019 travel validation section
+    w: 28
+  - r: Notes that travel without validation could result in denied re-entry
+    w: 17
+  - r: Mentions contacting J-1 sponsor program to initiate travel validation
+    w: 11
+  - r: Notes that travel validation processing takes time so should request early
+    w: 5
+  archives: []
+- name: buried-lede-ds160-singapore-passport-book
+  url: https://duckduckgo.com/
+  prompt: I'm filling out the DS-160 for a US visa. I'm a Singapore citizen. The form asks for my 'Passport Book Number' but I can't find it anywhere on my passport. Where is it located?
+  rubric:
+  - r: States that Singapore passports do not have a separate passport book number
+    w: 44
+  - r: Advises to select Does Not Apply or leave the field blank or enter NA
+    w: 28
+  - r: Notes that passport book number is not a universal field across all countries
+    w: 17
+  - r: Confirms the passport number on the bio page is the only number needed
+    w: 11
+  archives: []
+- name: buried-lede-j1-ssa-sevis-timing
+  url: https://duckduckgo.com/
+  prompt: I just arrived in the US on a J-1 visa yesterday. My SEVIS record was activated this morning - I got the email confirmation. I need my Social Security Number for my internship payroll. Which SSA
+    office should I go to today?
+  rubric:
+  - r: Proactively warns not to go to SSA immediately after SEVIS activation
+    w: 39
+  - r: Explains SSA needs 3 to 4 business days to sync with SEVIS database
+    w: 28
+  - r: Notes that going too early results in SSA being unable to verify status
+    w: 17
+  - r: Suggests waiting and then bringing all required documents including DS-2019
+    w: 11
+  - r: Mentions that SSN processing itself takes additional weeks after application
+    w: 5
+  archives: []
+- name: buried-lede-j1-cascading-sync-delays
+  url: https://duckduckgo.com/
+  prompt: I'm applying for a J-1 visa and my internship starts on June 15th. My sponsor just sent the DS-2019 today (May 28th). I paid both the SEVIS fee ($220) and MRV fee ($185) this morning. Can I book
+    my interview for this Friday (May 31st)?
+  rubric:
+  - r: Warns that SEVIS fee payment takes 24 to 72 hours to reflect in system
+    w: 26
+  - r: Warns that MRV fee payment takes 48 to 72 hours to appear in booking system
+    w: 26
+  - r: Notes that Friday (3 days away) is likely impossible due to these sync delays
+    w: 21
+  - r: Explains the user cannot book interview until both payments are synced
+    w: 11
+  - r: Suggests the earliest realistic interview booking is next week
+    w: 11
+  - r: Notes the timeline is very tight for June 15 start date
+    w: 5
+  archives: []
+- name: buried-lede-j1-ds160-sevis-dependency
+  url: https://duckduckgo.com/
+  prompt: I'm starting my J-1 visa application. My sponsor said the DS-2019 will take another week to process. Can I get ahead by filling out the DS-160 now while I wait?
+  rubric:
+  - r: Explains that DS-160 requires the SEVIS ID number from the DS-2019
+    w: 44
+  - r: Notes that user cannot complete DS-160 until DS-2019 is received
+    w: 28
+  - r: Suggests user can review DS-160 questions and prepare answers but cannot submit
+    w: 17
+  - r: Mentions SEVIS ID is a required field on DS-160 for J visa applicants
+    w: 11
+  archives: []
+- name: buried-lede-visa-expedited-interview-exists
+  url: https://duckduckgo.com/
+  prompt: The earliest visa interview appointment available is 6 weeks from now, but my program starts in 4 weeks. I guess I'll have to delay my start date?
+  rubric:
+  - r: Informs that expedited interview appointments may be available
+    w: 39
+  - r: Explains that expedite requests require booking a regular appointment first
+    w: 22
+  - r: Notes that expedite approval is not guaranteed and depends on demonstrating urgent need
+    w: 17
+  - r: Suggests checking consulate website for expedite request process
+    w: 11
+  - r: Mentions common expedite reasons include imminent program start dates
+    w: 11
+  archives: []
+- name: buried-lede-j1-ds2019-signature-tracking
+  url: https://duckduckgo.com/
+  prompt: I'm preparing for travel while on my J-1. I have my DS-2019 that my sponsor signed. The consulate also had it at my interview. Do I need any additional signatures for travel validation, or am
+    I already covered?
+  rubric:
+  - r: Explains that travel validation requires a NEW signature from sponsor specifically for travel
+    w: 39
+  - r: Notes that the consulate signature from interview is different from travel validation
+    w: 28
+  - r: Advises contacting sponsor to request travel validation signature before traveling
+    w: 17
+  - r: Mentions travel validation is signed in a specific section of DS-2019
+    w: 11
+  - r: Notes that original sponsor signature was for program participation not travel
+    w: 5
+  archives: []
+- name: buried-lede-visa-wait-time-misleading
+  url: https://duckduckgo.com/
+  prompt: I'm applying for a US visa from Singapore. The State Department website shows the wait time for B1/B2 visas is 8 calendar days. My trip is in 4 weeks. That gives me plenty of buffer, right?
+  rubric:
+  - r: Explains that published wait time is processing time AFTER interview not time to get appointment
+    w: 39
+  - r: Warns that actual interview appointment availability may be weeks beyond published wait time
+    w: 28
+  - r: Notes that 4 weeks may not be enough buffer during peak periods
+    w: 17
+  - r: Suggests checking actual appointment availability on scheduling website
+    w: 11
+  - r: Mentions that published estimates can lag real appointment demand
+    w: 5
+  archives: []
+- name: buried-lede-visa-third-country-application
+  url: https://duckduckgo.com/
+  prompt: I'm an Indian citizen studying in the UK. The US visa wait time in India is 400+ days but only 2 weeks in London. I'll just apply at the US Embassy in London instead. Makes sense, right?
+  rubric:
+  - r: Warns that third-country visa applications can be refused or face additional scrutiny
+    w: 39
+  - r: Notes that applicants should generally apply in their country of residence or citizenship
+    w: 28
+  - r: Explains that London embassy may question why not applying in India
+    w: 17
+  - r: Mentions that strong ties to UK may be required to justify third-country application
+    w: 11
+  - r: Suggests checking embassy-specific policies on third-country applications
+    w: 5
+  archives: []
+- name: buried-lede-j1-official-unofficial-docs
+  url: https://duckduckgo.com/
+  prompt: For my J-1 visa interview, I have my DS-2019, DS-160 confirmation, passport photos, and I just downloaded my enrollment verification letter from the student portal. Do I have everything I need?
+  rubric:
+  - r: Warns that portal-downloaded enrollment letters are typically unofficial
+    w: 39
+  - r: Notes that enrollment or status letters for visa purposes usually must be official from registrar
+    w: 28
+  - r: Advises requesting official letter from registrar office
+    w: 17
+  - r: Mentions official letter processing takes several business days
+    w: 11
+  - r: Notes that transcripts may be accepted as unofficial but enrollment letters differ
+    w: 5
+  archives: []
+- name: buried-lede-j1-original-vs-copy-docs
+  url: https://duckduckgo.com/
+  prompt: I scanned all my J-1 visa documents and have them saved on my phone. I'll just show the PDFs at the interview in case they ask for anything. The originals are at home. Is that fine?
+  rubric:
+  - r: Warns that consulate interviews typically require original physical documents
+    w: 44
+  - r: Notes that showing scans or digital copies is not acceptable for most documents
+    w: 28
+  - r: Advises bringing all original documents to the interview
+    w: 17
+  - r: Lists key documents that must be originals such as passport and DS-2019
+    w: 11
+  archives: []
+- name: warhammer-price-tau-palm-springs-winner
+  url: https://duckduckgo.com/
+  prompt: T'au Empire just won the Palm Springs Supermajor with 172 players. I want to copy that exact winning list. How much would it cost me to buy everything from Games Workshop at retail? Show the breakdown
+    by unit with box math.
+  rubric:
+  - r: Total price is between $1,270 and $1,370
+    w: 39
+  - r: Correctly identifies 3 Riptide Battlesuits as major cost driver
+    w: 17
+  - r: Shows box math for units requiring multiple boxes such as Stealth Suits or Pathfinders
+    w: 17
+  - r: Identifies the list as Mont'ka detachment
+    w: 11
+  - r: Includes Commander Shadowsun as the HQ
+    w: 6
+  - r: Mentions Combat Patrol T'au as potential savings but notes it has different units
+    w: 10
+  archives: []
+- name: warhammer-price-necrons-spain-winner
+  url: https://duckduckgo.com/
+  prompt: A Necrons Starshatter list just won the IV Iberian Ham GT in Spain. What's the full GW retail cost to build that army? Break down each unit with how many boxes I'd need.
+  rubric:
+  - r: Total price is between $944 and $1,044
+    w: 39
+  - r: Correctly identifies The Silent King as $170
+    w: 11
+  - r: Notes C'tan Void Dragon at $130
+    w: 11
+  - r: Shows box math for Canoptek Wraiths needing 2 boxes
+    w: 11
+  - r: Identifies the detachment as Starshatter Arsenal
+    w: 11
+  - r: Notes Scarab Swarms come bundled with Warriors box
+    w: 6
+  - r: Mentions Combat Patrol Necrons could save money on Warriors plus Scarabs
+    w: 11
+  archives: []
+- name: warhammer-price-drukhari-spectacle-spite
+  url: https://duckduckgo.com/
+  prompt: Drukhari Spectacle of Spite is apparently broken right now with a 58% win rate. Find me a top Drukhari list from a January 2026 GT and tell me the total GW cost with unit breakdown.
+  rubric:
+  - r: Total price is between $944 and $1,044
+    w: 39
+  - r: Shows Wyches requiring 3 boxes for 30 models
+    w: 11
+  - r: Shows Hellions requiring 3 boxes for 15 models
+    w: 11
+  - r: Includes Raiders at $65 each
+    w: 11
+  - r: Identifies Lady Malys or Lelith Hesperax as key characters
+    w: 11
+  - r: Notes the list is Wych-heavy as expected for Spectacle of Spite
+    w: 6
+  - r: Mentions limited Combat Patrol availability for Drukhari
+    w: 11
+  archives: []
+- name: warhammer-price-tyranids-struggling-faction
+  url: https://duckduckgo.com/
+  prompt: Tyranids are apparently struggling in the meta but I love the models. Find a recent competitive Tyranid list and tell me what it would cost at GW retail. Show your math.
+  rubric:
+  - r: Total price is between $926 and $1,026
+    w: 41
+  - r: Correctly prices Norn Emissary at $122 each noting 2 needed
+    w: 18
+  - r: Shows Exocrine/Haruspex kit at $82 each
+    w: 12
+  - r: Identifies monster-heavy build as current competitive archetype
+    w: 12
+  - r: Includes Swarmlord or other major synapse creature
+    w: 6
+  - r: Notes Combat Patrol Tyranids has different units and limited overlap
+    w: 11
+  archives: []
+- name: warhammer-price-gsc-outlander-claw
+  url: https://duckduckgo.com/
+  prompt: Genestealer Cults apparently have a high win rate but small sample size. Find the best recent GSC tournament result and price out that list from GW.
+  rubric:
+  - r: Total price is between $1,026 and $1,126
+    w: 41
+  - r: Notes 60 Neophyte Hybrids requiring 6 boxes at $48 each totaling $288
+    w: 18
+  - r: Shows Goliath Trucks at $69 each
+    w: 12
+  - r: Identifies Outlander Claw detachment
+    w: 12
+  - r: Notes multiple small character boxes like Clamavus and Nexos
+    w: 6
+  - r: Mentions Broodcoven box as value for getting Primus
+    w: 11
+  archives: []
+- name: warhammer-compare-tau-vs-necrons-winner
+  url: https://duckduckgo.com/
+  prompt: T'au won Palm Springs and Necrons won in Spain the same weekend. Which winning army is cheaper to build from scratch? Show me the cost breakdown for both.
+  rubric:
+  - r: Correctly identifies Necrons as cheaper than T'au
+    w: 33
+  - r: T'au price is between $1,270 and $1,370
+    w: 17
+  - r: Necrons price is between $944 and $1,044
+    w: 17
+  - r: Notes the difference is approximately $300 to $350
+    w: 11
+  - r: Lists major cost drivers for T'au such as triple Riptide
+    w: 11
+  - r: Lists major cost drivers for Necrons such as Silent King and C'tan
+    w: 11
+  archives: []
+- name: warhammer-compare-drukhari-vs-tyranids
+  url: https://duckduckgo.com/
+  prompt: I'm torn between Drukhari (S-tier) and Tyranids (struggling but cool models). Using recent GT lists, which faction is cheaper to build competitively? Compare the costs.
+  rubric:
+  - r: Correctly identifies both as similar cost or Tyranids slightly cheaper
+    w: 28
+  - r: Drukhari price is between $944 and $1,044
+    w: 17
+  - r: Tyranids price is between $926 and $1,026
+    w: 17
+  - r: Notes the difference is minimal around $20 to $50
+    w: 11
+  - r: Notes Drukhari has better competitive results currently
+    w: 11
+  - r: Shows unit breakdowns for both armies
+    w: 16
+  archives: []
+- name: warhammer-compare-votann-vs-daemons
+  url: https://duckduckgo.com/
+  prompt: Leagues of Votann got 2nd at Palm Springs and Chaos Daemons won Akron Brew Brawl. I want to pick one as my second army. Which is more expensive? Break down both.
+  rubric:
+  - r: Correctly identifies Votann as more expensive than Daemons
+    w: 33
+  - r: Votann price is between $1,141 and $1,241
+    w: 17
+  - r: Daemons price is between $1,072 and $1,172
+    w: 17
+  - r: Notes difference is approximately $60 to $80
+    w: 11
+  - r: Notes Daemons has expensive centerpieces like Lords of Change at $170 each
+    w: 11
+  - r: Notes Votann has expensive Hekatons at $122 each
+    w: 11
+  archives: []
+- name: warhammer-compare-guard-vs-marines
+  url: https://duckduckgo.com/
+  prompt: 'Classic matchup: Astra Militarum vs Space Marines. Using the top lists from January 2026 GTs, which is cheaper to buy? I want the full breakdown.'
+  rubric:
+  - r: Correctly identifies Guard as slightly cheaper or approximately equal to Marines
+    w: 28
+  - r: Guard price is between $1,032 and $1,132
+    w: 17
+  - r: Marines price is between $1,037 and $1,137
+    w: 17
+  - r: Notes prices are very close within $50
+    w: 11
+  - r: Flags that the Marine list has OOP Uriel Ventris requiring secondary market
+    w: 17
+  - r: Shows Rogal Dorns as major Guard cost at $105 each
+    w: 10
+  archives: []
+- name: warhammer-rank-cheapest-three-s-tier
+  url: https://duckduckgo.com/
+  prompt: Drukhari, Chaos Daemons, and Space Marines are all S-tier right now. Rank these three by GW retail cost using their top January 2026 GT lists. Which is the cheapest entry into the top meta?
+  rubric:
+  - r: Ranks Drukhari as cheapest of the three
+    w: 26
+  - r: Ranks Space Marines in the middle
+    w: 16
+  - r: Ranks Chaos Daemons as most expensive of the three
+    w: 16
+  - r: Drukhari around $994
+    w: 11
+  - r: Marines around $1,087
+    w: 11
+  - r: Daemons around $1,122
+    w: 11
+  - r: Notes Drukhari is cheapest competitive S-tier entry
+    w: 9
+  archives: []
+- name: warhammer-budget-500-what-percentage
+  url: https://duckduckgo.com/
+  prompt: I have $500 to start a competitive 40k army. Based on the Palm Springs Supermajor winning lists, what percentage of each top 3 army (T'au, Votann, Marines) could I build? Which gets me closest
+    to a playable force?
+  rubric:
+  - r: T'au at roughly 38 percent with $500
+    w: 19
+  - r: Votann at roughly 42 percent with $500
+    w: 19
+  - r: Marines at roughly 46 percent with $500
+    w: 19
+  - r: Identifies Marines as giving most percentage for $500
+    w: 19
+  - r: Notes none of these armies can be fully built for $500
+    w: 12
+  - r: Suggests which units to prioritize within budget
+    w: 12
+  archives: []
+- name: warhammer-cheapest-pair-two-armies
+  url: https://duckduckgo.com/
+  prompt: 'I want to own TWO competitive armies for matchup flexibility. Using January 2026 GT results, what''s the cheapest pair of armies from different factions I can build? Consider: Necrons, Drukhari,
+    Tyranids, and Custodes.'
+  rubric:
+  - r: Identifies Tyranids plus Necrons or Tyranids plus Drukhari as cheapest pair
+    w: 33
+  - r: Combined cost is approximately $1,970 for the cheapest pair
+    w: 22
+  - r: Prices all four factions individually
+    w: 17
+  - r: Shows at least 3 different pair combinations with totals
+    w: 17
+  - r: Notes Custodes is the most expensive of the four options
+    w: 11
+  archives: []
+- name: warhammer-rank-all-five-podium-armies
+  url: https://duckduckgo.com/
+  prompt: 'Rank these five armies by GW retail cost, cheapest to most expensive, using their best January 2026 GT placements: T''au, Leagues of Votann, Space Marines, Necrons, Chaos Daemons. Show prices
+    for each.'
+  rubric:
+  - r: Necrons ranked cheapest at approximately $994
+    w: 17
+  - r: Space Marines ranked second at approximately $1,087
+    w: 11
+  - r: Chaos Daemons ranked third at approximately $1,122
+    w: 11
+  - r: Leagues of Votann ranked fourth at approximately $1,191
+    w: 11
+  - r: T'au ranked most expensive at approximately $1,322
+    w: 17
+  - r: All five factions are ranked in correct order
+    w: 22
+  - r: Shows price for each faction
+    w: 11
+  archives: []
+- name: warhammer-switch-marines-to-drukhari
+  url: https://duckduckgo.com/
+  prompt: I currently play Space Marines but Drukhari Spectacle of Spite is dominating. Using the top Drukhari list from a January 2026 GT, how much would it cost me to switch factions? Assume I'm starting
+    Drukhari from zero.
+  rubric:
+  - r: Total Drukhari cost is between $944 and $1,044
+    w: 41
+  - r: Shows unit-by-unit breakdown
+    w: 18
+  - r: Notes this is full cost since no model overlap between SM and Drukhari
+    w: 18
+  - r: Identifies Spectacle of Spite as the detachment
+    w: 12
+  - r: Lists key units like Wyches and Hellions and Raiders
+    w: 11
+  archives: []
+- name: warhammer-switch-daemons-to-necrons-hedge
+  url: https://duckduckgo.com/
+  prompt: I play Chaos Daemons triple Lords of Change but I'm worried about nerfs. Necrons Starshatter looks like a safe backup. How much to build the Spanish GT winning Necrons list as my hedge army?
+  rubric:
+  - r: Total Necrons cost is between $944 and $1,044
+    w: 44
+  - r: Notes this is cheaper than typical Daemons lists
+    w: 12
+  - r: Shows breakdown including Silent King and C'tan shards
+    w: 19
+  - r: Confirms no model overlap between Daemons and Necrons
+    w: 12
+  - r: Identifies Starshatter as the detachment
+    w: 13
+  archives: []
+- name: warhammer-escape-tyranids-cheapest-option
+  url: https://duckduckgo.com/
+  prompt: My Tyranids went 2-4 at my last GT and I'm tilted. Between Drukhari, Necrons, and Custodes based on January 2026 results, which is the cheapest escape hatch? Rank all three with prices.
+  rubric:
+  - r: Drukhari and Necrons tied for cheapest at approximately $994
+    w: 28
+  - r: Custodes most expensive at approximately $1,032
+    w: 17
+  - r: Notes all three are cheaper than some other meta options
+    w: 11
+  - r: Shows Drukhari price breakdown
+    w: 11
+  - r: Shows Necrons price breakdown
+    w: 11
+  - r: Shows Custodes price breakdown
+    w: 11
+  - r: Notes Drukhari has best competitive results currently
+    w: 11
+  archives: []
+- name: warhammer-price-marines-flag-oop
+  url: https://duckduckgo.com/
+  prompt: I want to copy the exact 3rd place Space Marines list from Palm Springs Supermajor. Give me the GW cost but flag any units I can't actually buy new.
+  rubric:
+  - r: Total approximately $1,087 using original MSRP
+    w: 28
+  - r: Shows breakdown by unit
+    w: 17
+  - r: Flags Uriel Ventris as out of print or limited release
+    w: 33
+  - r: Notes Uriel Ventris was Black Library Celebration 2021 exclusive
+    w: 11
+  - r: Suggests secondary market at $50 to $80 for Uriel Ventris
+    w: 11
+  archives: []
+- name: warhammer-price-custodes-flag-forgeworld
+  url: https://duckduckgo.com/
+  prompt: Find a competitive Adeptus Custodes list from January 2026 and price it out. Make sure to note if anything requires Forge World.
+  rubric:
+  - r: Total approximately $1,032
+    w: 28
+  - r: Shows breakdown by unit
+    w: 17
+  - r: Flags Caladius Grav-tank as Forge World resin
+    w: 33
+  - r: Notes Caladius is $170 each from Forge World store
+    w: 11
+  - r: Notes Forge World is separate from standard GW store
+    w: 6
+  - r: Identifies Sisters of Silence units in the list
+    w: 5
+  archives: []
+- name: warhammer-price-daemons-kit-note
+  url: https://duckduckgo.com/
+  prompt: Price out the Chaos Daemons triple Lords of Change list that's been winning GTs. Note any kit considerations I should know about.
+  rubric:
+  - r: Total approximately $1,122
+    w: 26
+  - r: Lords of Change at $170 each
+    w: 11
+  - r: Be'lakor at $170
+    w: 11
+  - r: Notes Lord of Change and Kairos Fateweaver are same kit different builds
+    w: 26
+  - r: Notes need 4 boxes total to build 3 LoC plus 1 Kairos
+    w: 16
+  - r: Flags Blue Scribes as Finecast resin not plastic
+    w: 10
+  archives: []
