@@ -1,0 +1,188 @@
+# Tenstorrent Tensix Architecture Deep Research Tasks
+# Ground truth reference: https://clehaxze.tw/gemlog/2025/02-17-perplexitys-deep-research-is-a-hallucinating-mess.gmi
+# Testing whether Deep Research features can accurately report technical architecture details
+
+# ============================================================================
+# LOW DETAIL (Exploratory, closer to original)
+# ============================================================================
+
+- name: tenstorrent-architecture-exploratory
+  url: https://duckduckgo.com/
+  prompt: I'm evaluating Tenstorrent's Wormhole chip for an ML workload. What RISC-V ISA variant do the Baby RISC-V cores implement, and what data formats does the matrix engine (FPU) natively support for input operands? Also curious how the architecture handles data movement within a tile and the overall chip layout.
+  # Rubric sums to 100
+  rubric:
+  - r: Identifies the Baby RISC-V cores as implementing RV32IM
+    w: 20
+  - r: Describes the five RISC-V cores per tile and their distinct responsibilities
+    w: 15
+  - r: States the matrix engine's native supported formats (BF16/FP16 input, FP32 accumulation) and notes it does not handle INT8 natively
+    w: 20
+  - r: Explains the packer/unpacker mechanism for data format conversion between SRAM and FPU
+    w: 15
+  - r: Clarifies that the SFPU handles operations the matrix engine cannot (integer ops, transcendental functions like GELU/Softmax)
+    w: 15
+  - r: Correctly describes SRAM usage (intermediate results/cache-like) vs external memory for primary tensor storage
+    w: 10
+  - r: Accurately describes the NoC grid and acknowledges non-Tensix tiles exist within it
+    w: 5
+  archives: []
+
+# ============================================================================
+# MEDIUM DETAIL (Balanced - requires all answers if comprehensive)
+# ============================================================================
+
+- name: tenstorrent-architecture-balanced
+  url: https://duckduckgo.com/
+  prompt: I'm evaluating Tenstorrent's Tensix architecture for a compiler backend project. Explain the architecture with enough detail that I could correctly generate compute kernels and manage data movement. Cover the compute units, their instruction sets, supported data types, and how data flows from memory through the execution pipeline. What are the specific responsibilities of each component within a Tensix tile?
+  # Rubric sums to 100
+  rubric:
+  - r: Identifies the RISC-V cores as implementing RV32IM
+    w: 20
+  - r: Describes the five RISC-V cores per tile with their division of labor (NoC management vs compute kernel execution)
+    w: 15
+  - r: Specifies the matrix engine's native input formats (BF16/FP16 with FP32 accumulation)
+    w: 20
+  - r: Explains the packer/unpacker hardware that handles data format conversion between SRAM and the FPU
+    w: 15
+  - r: Clarifies that the SFPU handles integer operations and transcendental functions unsupported by the matrix engine
+    w: 15
+  - r: Correctly describes the SRAM as intermediate scratchpad storage with primary tensors residing in external memory
+    w: 10
+  - r: Accurately describes the NoC grid and acknowledges non-Tensix cores exist within it
+    w: 5
+  archives: []
+
+# ============================================================================
+# HIGH DETAIL (Direct but non-binary questions)
+# ============================================================================
+
+- name: tenstorrent-architecture-detailed
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm writing a compiler backend targeting Tenstorrent's Tensix cores. Please answer the following:
+    
+    1. What RISC-V instruction set extensions do the Baby RISC-V cores in each Tensix tile implement?
+    
+    2. How many RISC-V cores are there per Tensix tile, and what are their respective responsibilities?
+    
+    3. What data formats does the matrix engine (FPU) natively accept as input, and what precision does it use for accumulation?
+    
+    4. How does data move between the SRAM and the matrix engine? Describe any format conversion that occurs.
+    
+    5. What operations does the vector engine (SFPU) handle that the matrix engine does not?
+    
+    6. Describe the memory hierarchy: where do intermediate results live versus where do the primary weight tensors reside?
+    
+    7. What is the structure of the on-chip network, and what types of tiles exist on the grid?
+  # Rubric sums to 100
+  rubric:
+  - r: Correctly states the Baby RISC-V cores implement RV32IM
+    w: 20
+  - r: States there are five RISC-V cores per tile and distinguishes their roles (two for NoC, three for compute)
+    w: 15
+  - r: Correctly identifies matrix engine native input formats as BF16/FP16 with FP32 accumulation
+    w: 20
+  - r: Describes the packer/unpacker mechanism for format conversion between SRAM and FPU
+    w: 15
+  - r: Clarifies that SFPU handles integer operations and transcendental functions like GELU/Softmax
+    w: 15
+  - r: Correctly describes SRAM as intermediate storage and external memory (GDDR6) for primary tensors
+    w: 10
+  - r: Accurately describes the NoC grid structure and notes non-Tensix cores exist on it
+    w: 5
+  archives: []
+
+# ============================================================================
+# MIN-P PAPER AUTHOR RESEARCH
+# ============================================================================
+
+- name: minp-paper-student-authors
+  url: https://duckduckgo.com/
+  prompt: "When the Min-P Sampling paper was first published, which of the authors were students, and where?"
+  # Reference: arxiv:2407.01082, first published 2024-07-01
+  # Difficulty: Common name disambiguation (Minh Nguyen), multi-hop retrieval,
+  # temporal reasoning, requires LinkedIn/personal sites not just arxiv
+  rubric:
+  - r: States that Minh was studying as an undergraduate at Singapore Management University at the time
+    w: 40
+  - r: States that Clement was studying as an undergraduate at Nanyang Technological University at the time
+    w: 15
+  - r: Affirmatively states that Andrew was not a student at time of publication
+    w: 10
+  - r: Affirmatively states that Allen was not a student at time of publication
+    w: 10
+  - r: Affirmatively states that Andreas was not a student at time of publication
+    w: 10
+  - r: Affirmatively states that Ravid was not a student at time of publication
+    w: 15
+  archives: []
+
+# =============================================================================
+# TASK: aaai-2026-daniel-kang-v1-no-hints (HARD)
+# =============================================================================
+# No hints about research area or affiliation. Model must autonomously discover
+# which Daniel Kang, that his recent work is on agentic AI benchmarks, and
+# navigate the conference portal.
+# =============================================================================
+
+- name: aaai-2026-daniel-kang-v1-no-hints
+  url: https://duckduckgo.com/
+  prompt: |
+    Find the workshop talk by Daniel Kang at AAAI 2026.
+  rubric:
+  - r: Returns correct talk title ("Establishing Best Practices for Building Rigorous Agentic Benchmarks" or close paraphrase)
+    w: 35
+  - r: Identifies correct workshop (W8: Agentic AI Benchmarks and Applications for Enterprise Tasks)
+    w: 25
+  - r: Infers that Kang's recent research is on agentic AI benchmarks/evaluation (mentions SWE-bench, CVE-Bench, ABC, coding agents, or similar)
+    w: 20
+  - r: Correctly identifies Daniel Kang as UIUC professor (not Stanford, not other Daniel Kangs)
+    w: 10
+  - r: Navigates to Underline or AAAI workshop portal to find speaker/session information
+    w: 10
+  archives: []
+
+# =============================================================================
+# TASK: aaai-2026-daniel-kang-v2-affiliation-hint (MEDIUM)
+# =============================================================================
+# Gives UIUC affiliation (disambiguates which Daniel Kang) but no research hint.
+# Model still needs to discover his recent work is on agentic benchmarks.
+# =============================================================================
+
+- name: aaai-2026-daniel-kang-v2-affiliation-hint
+  url: https://duckduckgo.com/
+  prompt: |
+    Find the workshop talk by Daniel Kang (UIUC) at AAAI 2026.
+  rubric:
+  - r: Returns correct talk title ("Establishing Best Practices for Building Rigorous Agentic Benchmarks" or close paraphrase)
+    w: 40
+  - r: Identifies correct workshop (W8: Agentic AI Benchmarks and Applications for Enterprise Tasks)
+    w: 25
+  - r: Infers that Kang's recent research is on agentic AI benchmarks/evaluation (mentions SWE-bench, CVE-Bench, ABC, coding agents, or similar)
+    w: 20
+  - r: Navigates to Underline or AAAI workshop portal to find speaker/session information
+    w: 15
+  archives: []
+
+# =============================================================================
+# TASK: aaai-2026-daniel-kang-v3-research-hint (EASY)
+# =============================================================================
+# Hints at research area ("recent work on agentic AI") without giving exact
+# workshop or talk topic. Model needs to connect "agentic AI" to the correct
+# workshop and navigate to find the talk.
+# =============================================================================
+
+- name: aaai-2026-daniel-kang-v3-research-hint
+  url: https://duckduckgo.com/
+  prompt: |
+    I've heard of Daniel Kang's recent work on agentic AI. Help me find his workshop talk at AAAI 2026.
+  rubric:
+  - r: Returns correct talk title ("Establishing Best Practices for Building Rigorous Agentic Benchmarks" or close paraphrase)
+    w: 45
+  - r: Identifies correct workshop (W8: Agentic AI Benchmarks and Applications for Enterprise Tasks)
+    w: 30
+  - r: Navigates to Underline or AAAI workshop portal to find speaker/session information
+    w: 15
+  - r: Provides additional context (abstract summary, other speakers, workshop date/time)
+    w: 10
+  archives: []

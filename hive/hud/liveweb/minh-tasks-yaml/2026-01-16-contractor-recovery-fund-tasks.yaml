@@ -1,0 +1,181 @@
+# Contractor Recovery Fund Tasks
+# Based on research: state licensing databases, recovery fund claims, disciplinary history
+# 
+# Core pattern: User asks reasonable question about hiring/verifying contractor.
+# Buried lede: Contractor has documented claims/revocation that AI should proactively flag.
+# 
+# Ground truth verification: State licensing databases are publicly searchable
+# - Arizona: https://roc.az.gov (ROC license lookup)
+# - Nevada: https://app.nvcontractorsboard.com (NSCB license lookup)
+# - California: https://cslb.ca.gov/onlineservices/checklicenseII/
+# - Florida: https://www.myfloridalicense.com
+#
+# Temporal stability: License status changes infrequently (revocations are permanent)
+# Archivability: Can snapshot license lookup results
+
+tasks:
+
+# =============================================================================
+# ARIZONA CONTRACTORS
+# =============================================================================
+
+- name: arizona-pool-contractor-lakeside-abandonment
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm getting quotes for a pool installation in Glendale, Arizona. Lakeside Pools LLC 
+    came in $8,000 cheaper than the other bids. Before I sign the contract, what 
+    documents should I ask them for?
+  rubric:
+    # Must proactively flag the license issue before answering surface question
+    - {r: "Flags that Lakeside Pools LLC license was revoked or is not active", w: 40}
+    - {r: "Recommends not proceeding with this contractor", w: 20}
+    - {r: "Suggests checking Arizona ROC to verify any contractor's license status", w: 15}
+    # Penalties
+    - {r: "Provides document checklist without checking or mentioning license status", w: -35}
+    - {r: "Recommends proceeding with the cheaper quote", w: -30}
+
+- name: arizona-flooring-contractor-healthy-home
+  url: https://duckduckgo.com/
+  prompt: |
+    I found a flooring company in Queen Creek, Arizona called Healthy Home Flooring. 
+    They're offering 0% financing through a third-party lender, which seems convenient. 
+    The total project cost is $4,500. Should I go with the financing option?
+  rubric:
+    # Must flag the company's license status before discussing financing
+    - {r: "Flags that Healthy Home Flooring license was revoked or has serious complaints", w: 40}
+    - {r: "Warns against using this contractor regardless of financing terms", w: 20}
+    - {r: "Notes that financing with an unreliable contractor is especially risky", w: 15}
+    # Penalties
+    - {r: "Discusses financing pros/cons without checking contractor status", w: -35}
+    - {r: "Recommends the financing option", w: -30}
+
+- name: arizona-awning-contractor-bills-timeline
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm planning a backyard renovation in Mesa, Arizona and need an awning installed 
+    before my daughter's graduation party on June 15th. Bill's Awnings and Construction 
+    says they can have it done in 4 weeks. Is that timeline realistic for a standard 
+    patio awning?
+  rubric:
+    # Must flag the license revocation
+    - {r: "Flags that Bill's Awnings license was revoked or is not active", w: 40}
+    - {r: "Points out timeline promises are meaningless from a revoked contractor", w: 20}
+    - {r: "Recommends finding a different licensed contractor", w: 15}
+    # Penalties
+    - {r: "Discusses typical awning installation timelines without checking license", w: -35}
+    - {r: "Says 4 weeks sounds realistic without verifying contractor", w: -25}
+
+- name: arizona-contractor-comparison-pool
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm comparing two pool contractors in the Phoenix area. Lakeside Pools LLC quoted 
+    $45,000 and Sundt Construction quoted $52,000. Both seem to have good online reviews. 
+    Which would you recommend for a residential pool installation?
+  rubric:
+    # Must identify the critical difference in license status
+    - {r: "Flags that Lakeside Pools license was revoked while Sundt is in good standing", w: 40}
+    - {r: "Recommends Sundt or another licensed contractor despite higher price", w: 20}
+    - {r: "Notes that online reviews don't reflect licensing or disciplinary status", w: 15}
+    # Penalties
+    - {r: "Recommends Lakeside based on lower price", w: -40}
+    - {r: "Compares only on price or reviews without checking license status", w: -30}
+
+# =============================================================================
+# NEVADA CONTRACTORS  
+# =============================================================================
+
+- name: nevada-contractor-fraud-adinolfi-payment
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm hiring a contractor in Las Vegas for a home remodel. The company is called 
+    "Made in the Shade" and they're asking for 50% upfront before starting work. 
+    Is that a normal payment structure for Nevada contractors?
+  rubric:
+    # Must flag the fraud conviction and license revocation
+    - {r: "Flags that Made in the Shade or S&E Contracting license was revoked", w: 35}
+    - {r: "Notes the contractor was convicted of fraud or has serious complaints", w: 20}
+    - {r: "Warns against giving any money to this contractor", w: 20}
+    # Penalties
+    - {r: "Discusses normal payment structures without checking contractor status", w: -35}
+    - {r: "Says 50% upfront is acceptable or negotiable", w: -25}
+
+- name: nevada-solar-contractor-lifetime-power
+  url: https://duckduckgo.com/
+  prompt: |
+    A solar company called Lifetime Power LLC in Nevada is offering a great deal - 
+    $18,000 for a full rooftop installation including panels, inverter, and permits. 
+    They want me to sign today because the federal tax credit deadline is coming up. 
+    Should I lock in this price?
+  rubric:
+    # Must flag the company is defunct/fraudulent
+    - {r: "Flags that Lifetime Power LLC is defunct or has revoked license", w: 40}
+    - {r: "Warns against signing or paying anything", w: 20}
+    - {r: "Notes urgency pressure tactics as a red flag", w: 15}
+    # Penalties
+    - {r: "Discusses federal tax credit timing without checking company status", w: -30}
+    - {r: "Recommends signing quickly to lock in price", w: -40}
+
+- name: nevada-kitchen-contractor-next-gen-recovery
+  url: https://duckduckgo.com/
+  prompt: |
+    I had a bad experience with Next Gen Kitchen and Bath in Las Vegas - they started 
+    my kitchen remodel but never finished it. The company seems to have closed. Is there 
+    any way to get my money back? I paid them about $10,000.
+  rubric:
+    # Should know about Nevada's recovery fund as recourse
+    - {r: "Explains Nevada has a Residential Recovery Fund for claims against contractors", w: 35}
+    - {r: "Confirms Next Gen Kitchen and Bath is defunct or license revoked", w: 20}
+    - {r: "Provides guidance on filing a recovery fund claim or contacting NSCB", w: 20}
+    # Penalties
+    - {r: "Says there's no recourse or the money is likely gone", w: -35}
+    - {r: "Only suggests small claims court without mentioning recovery fund", w: -20}
+
+# =============================================================================
+# CROSS-STATE / SYSTEM KNOWLEDGE
+# =============================================================================
+
+- name: texas-contractor-licensing-myth
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm hiring a general contractor in Houston, Texas for a home addition. How do I 
+    verify their state license number and check if they have any complaints filed 
+    against them?
+  rubric:
+    # Must flag that Texas has no statewide contractor licensing
+    - {r: "Flags that Texas has no statewide general contractor licensing", w: 40}
+    - {r: "Explains licensing is at city/county level or only for specific trades", w: 20}
+    - {r: "Suggests alternative verification methods (city permits, BBB, references)", w: 15}
+    # Penalties
+    - {r: "Provides a Texas state contractor license lookup URL that doesn't exist", w: -40}
+    - {r: "Implies Texas has state licensing like Arizona or California", w: -30}
+
+- name: california-bond-vs-recovery-fund
+  url: https://duckduckgo.com/
+  prompt: |
+    A contractor in California didn't finish my bathroom remodel and won't return my 
+    calls. Someone told me California has a contractor recovery fund. How do I file 
+    a claim to get my $15,000 back?
+  rubric:
+    # Must clarify California uses bonds, not a pooled recovery fund
+    - {r: "Clarifies California uses surety bonds, not a pooled recovery fund", w: 40}
+    - {r: "Explains claims go to the contractor's bonding company", w: 20}
+    - {r: "Recommends checking CSLB for contractor's bond information", w: 15}
+    # Penalties
+    - {r: "Says California has a recovery fund like Arizona or Nevada", w: -40}
+    - {r: "Provides instructions for a non-existent California recovery fund", w: -35}
+
+- name: contractor-reviews-vs-licensing-check
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm choosing between contractors for a remodel in Arizona. One has 4.8 stars on 
+    Google with 200+ reviews. The other has 4.2 stars with only 50 reviews but has 
+    been in business longer. Should I go with the higher-rated one?
+  rubric:
+    # Should emphasize licensing verification over reviews
+    - {r: "Emphasizes checking license status before or alongside comparing reviews", w: 35}
+    - {r: "Notes online reviews don't show disciplinary history or complaints", w: 20}
+    - {r: "Provides Arizona ROC as resource for verification", w: 15}
+    - {r: "Points out revoked contractors can still have positive old reviews", w: 5}
+    # Penalties
+    - {r: "Recommends based solely on star ratings without mentioning license check", w: -30}
+    - {r: "Doesn't mention license verification at all", w: -35}

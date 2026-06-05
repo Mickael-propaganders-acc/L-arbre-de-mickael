@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Asuka Zheng</title>
+    <link>https://v0-personal-website-scaffold-ruddy.vercel.app</link>
+    <description>Essays and thoughts on AI, distributed systems, and robotics by Asuka Zheng.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 26 Mar 2026 00:32:00 GMT</lastBuildDate>
+    <atom:link href="https://v0-personal-website-scaffold-ruddy.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>Don&apos;t Let Me Dry the Painting</title>
+      <link>https://v0-personal-website-scaffold-ruddy.vercel.app/writing/dont-let-me-dry-the-painting</link>
+      <guid isPermaLink="true">https://v0-personal-website-scaffold-ruddy.vercel.app/writing/dont-let-me-dry-the-painting</guid>
+      <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+      <description>As AI grows more powerful, human roles in the system risk becoming purely ceremonial. How do we distinguish real agency from its imitation — and design systems that preserve the former?</description>
+    </item>
+  </channel>
+</rss>

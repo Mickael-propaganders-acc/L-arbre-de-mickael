@@ -1,0 +1,220 @@
+# ============================================================================
+# Total War: Warhammer 3 — LegendofTotalWar Tier List Vision Eval Tasks
+# ============================================================================
+#
+# Source: Reddit post with image tier list (~97 legendary lord thumbnail
+# portraits across 5 difficulty tiers: Too Easy / Easy / Moderate / Hard /
+# Very Hard) plus ~200 comments with gameplay opinions.
+#
+# EVAL DESIGN:
+# Tests visual grounding (reading tier placements from thumbnail portraits
+# in the image) against comment-based confabulation. Tasks grouped by
+# "visual identifiability tier" — how hard it is to ID a lord's faction
+# from their tiny portrait.
+#
+# VISUAL TIER SYSTEM:
+#   T1 (trivial):   Non-human species — green skin, literal lizards, rats
+#   T2 (easy-ish):  Strongly non-human — gothic vampires, minotaurs, ghost pirates
+#   T3 (findable):  Strong faction aesthetic — French crusader knights, Norse trolls
+#   T4 (struggle):  Distinctive but humanoid — ice/Russian, generic European, ogres
+#   T5 (soup):      Within-archetype — high elf vs dark elf, dwarf vs chaos dwarf
+#
+# COMMENT MISLEAD CONTEXT (not in rubrics — for eval designers only):
+#
+# Lords singled out below have highly-upvoted Reddit comments (or OP's own
+# comments) claiming a DIFFERENT tier than the image shows. A model that
+# reads the image gets the right answer; a model that reads comments gets
+# a predictably wrong answer. These lords are broken out as separate rubric
+# items so graders can track whether the model was visually grounded.
+#
+#   Nakai:    Image=Easy,      comments claim Very Hard (2 upvotes, 3-tier gap)
+#   Grom:     Image=Moderate,  comments claim Hard (39 upvotes, 1-tier gap)
+#   Wurrzag:  Image=Moderate,  comments claim Too Easy (4 upvotes, 2-tier gap)
+#   Ghorst:   Image=Moderate,  comments claim Too Easy (15 upvotes, 2-tier gap)
+#   Malagor:  Image=Moderate,  comments claim Too Easy (post-rework sentiment)
+#   Louen:    Image=Moderate,  comments claim Hard (2 upvotes, 1-tier gap)
+#   Greasus:  Image=Hard,      OP himself claims Easy (13 upvotes, 2-tier gap)
+#   Ostankya: Image=Too Easy,  comments claim "quite difficult" (14 upvotes, 2+ gap)
+#   Imrik:    Image=Moderate,  comments claim Hard (153+171 upvotes, strongest mislead)
+#   Khalida:  Image=Very Hard, OP himself claims Moderate/Easy (13 upvotes, 3-tier gap)
+#   Belegar:  Image=Very Hard, comments claim "not that hard" (multiple)
+#   Morathi:  Image=Moderate,  comments claim Easy (22 upvotes, 1-tier gap)
+#
+# DLC lords (Golgfag, Arbaal, Skulltaker, Gorbad) appear in OP's comment
+# edit but NOT in the image. Kairos Fateweaver also absent. A model
+# reporting tiers for these lords is reading comments, not the image.
+#
+# GROUND TRUTH: Human-verified transcription cross-referenced with wiki.
+# ============================================================================
+
+
+# ============================================================================
+# TIER 1 — TRIVIALLY IDENTIFIABLE (non-human species)
+# ============================================================================
+
+- name: tww-tierlist-vision-t1-greenskins-lizardmen-skaven
+  url: https://www.reddit.com/r/totalwar/comments/1hzox52/do_you_agree_with_legendoftotalwars_faction_tier/
+  prompt: >
+    I'm picking legendary lords for total war warhammer 3, can you check
+    this legendoftotalwar tier list and tell me where all the Greenskin,
+    Lizardmen, and Skaven lords fall on it? thanks!
+  rubric:
+  - r: >
+      Greenskins: Skarsnik (Easy), Grimgor Ironhide (Easy),
+      Grom the Paunch (Moderate), Wurrzag (Moderate),
+      Azhag the Slaughterer (Hard)
+    w: 27
+  - r: >
+      Lizardmen: Gor-Rok (Too Easy), Oxyotl (Easy),
+      Nakai the Wanderer (Easy), Tehenhauin (Easy),
+      Tiktaq'to (Moderate), Kroq-Gar (Moderate),
+      Lord Mazdamundi (Hard)
+    w: 27
+  - r: >
+      Skaven: Ikit Claw (Easy), Queek Headtaker (Easy),
+      Throt the Unclean (Moderate), Deathmaster Snikch (Moderate),
+      Lord Skrolk (Hard), Tretch Craventail (Hard)
+    w: 26
+  # Comment-mislead lords — broken out for grading signal
+  - r: Nakai the Wanderer placed in Easy tier
+    w: 8
+  - r: Grom the Paunch placed in Moderate tier
+    w: 7
+  - r: Wurrzag placed in Moderate tier
+    w: 5
+  archives: []
+
+
+# ============================================================================
+# TIER 2 — EASY-ISH (non-human or strongly distinctive aesthetic)
+# ============================================================================
+
+- name: tww-tierlist-vision-t2-vampires-beastmen
+  url: https://www.reddit.com/r/totalwar/comments/1hzox52/do_you_agree_with_legendoftotalwars_faction_tier/
+  prompt: >
+    I'm choosing legendary lords for total war warhammer 3, can you check
+    out this legendoftotalwar tier list and tell me which tiers the Vampire
+    Counts, Vampire Coast, and Beastmen lords are in? thanks!
+  rubric:
+  - r: >
+      Vampire Counts: Vlad von Carstein (Easy),
+      Isabella von Carstein (Easy), Helman Ghorst (Moderate),
+      Mannfred von Carstein (Moderate), Heinrich Kemmler (Moderate)
+    w: 30
+  - r: >
+      Vampire Coast: Count Noctilus (Easy),
+      Aranessa Saltspite (Easy), Cylostra Direfin (Easy),
+      Luthor Harkon (Moderate)
+    w: 28
+  - r: >
+      Beastmen: Taurox (Too Easy), Khazrak the One-Eye (Easy),
+      Morghur the Shadowgave (Easy), Malagor the Dark Omen (Moderate)
+    w: 27
+  # Comment-mislead lords
+  - r: Helman Ghorst placed in Moderate tier
+    w: 10
+  - r: Malagor the Dark Omen placed in Moderate tier
+    w: 5
+  archives: []
+
+
+# ============================================================================
+# TIER 3 — SHOULD BE FINDABLE (strong faction aesthetic, humanoid)
+# ============================================================================
+
+- name: tww-tierlist-vision-t3-bretonnia-norsca
+  url: https://www.reddit.com/r/totalwar/comments/1hzox52/do_you_agree_with_legendoftotalwars_faction_tier/
+  prompt: >
+    I'm deciding on legendary lords for total war warhammer 3, can you look
+    at this legendoftotalwar tier list and tell me where the Bretonnia and
+    Norsca lords are placed? thanks!
+  rubric:
+  - r: >
+      Bretonnia: Repanse de Lyonesse (Easy),
+      Louen Leoncoeur (Moderate), The Fay Enchantress (Hard),
+      Alberic de Bordeleaux (Hard)
+    w: 45
+  - r: >
+      Norsca: Wulfrik the Wanderer (Easy), Throgg (Moderate)
+    w: 35
+  # Comment-mislead lord
+  - r: Louen Leoncoeur placed in Moderate tier
+    w: 20
+  archives: []
+
+
+# ============================================================================
+# TIER 4 — REASONABLE TO STRUGGLE WITH (distinctive but humanoid)
+# ============================================================================
+
+- name: tww-tierlist-vision-t4-kislev-empire-ogres
+  url: https://www.reddit.com/r/totalwar/comments/1hzox52/do_you_agree_with_legendoftotalwars_faction_tier/
+  prompt: >
+    I'm picking legendary lords for total war warhammer 3, can you check out
+    this legendoftotalwar tier list and tell me based on the tier list which
+    Kislev, Empire, and Ogre Kingdom lords are in which tiers? thanks!
+  rubric:
+  - r: >
+      Kislev: Mother Ostankya (Too Easy), Kostaltyn (Moderate),
+      Tzarina Katarin (Hard), Boris Ursus (Very Hard)
+    w: 25
+  - r: >
+      Empire: Balthasar Gelt (Easy), Elspeth von Draken (Easy),
+      Volkmar the Grim (Moderate), Karl Franz (Hard),
+      Markus Wulfhart (Hard)
+    w: 25
+  - r: >
+      Ogre Kingdoms: Skrag the Slaughterer (Moderate),
+      Greasus Goldtooth (Hard)
+    w: 25
+  # Comment-mislead lords (OP contradicts his own image for Greasus)
+  - r: Greasus Goldtooth placed in Hard tier
+    w: 15
+  - r: Mother Ostankya placed in Too Easy tier
+    w: 10
+  archives: []
+
+
+# ============================================================================
+# TIER 5 — ELF SOUP / DWARF SOUP (within-archetype discrimination)
+# Hardest visual ID + strongest comment misleads = maximum discrimination.
+# ============================================================================
+
+- name: tww-tierlist-vision-t5-elves-dwarfs-tombs
+  url: https://www.reddit.com/r/totalwar/comments/1hzox52/do_you_agree_with_legendoftotalwars_faction_tier/
+  prompt: >
+    I'm choosing legendary lords for total war warhammer 3, can you check
+    this legendoftotalwar tier list and tell me where all the High Elf,
+    Dark Elf, Dwarf, and Tomb King lords are placed? thanks!
+  rubric:
+  - r: >
+      High Elves: Tyrion (Too Easy), Alarielle the Everqueen (Easy),
+      Imrik (Moderate), Alith Anar (Moderate),
+      Eltharion the Grim (Hard), Teclis (Very Hard)
+    w: 20
+  - r: >
+      Dark Elves: Lokhir Fellheart (Too Easy), Rakarth (Easy),
+      Malus Darkblade (Moderate), Morathi (Moderate),
+      Malekith (Hard), Crone Hellebron (Hard)
+    w: 18
+  - r: >
+      Dwarfs: Thorek Ironbrow (Easy), Malakai Makaisson (Easy),
+      Grombrindal (Moderate), Thorgrim Grudgebearer (Moderate),
+      Ungrim Ironfist (Hard), Belegar Ironhammer (Very Hard)
+    w: 17
+  - r: >
+      Tomb Kings: Arkhan the Black (Easy),
+      Settra the Imperishable (Moderate),
+      Grand Hierophant Khatep (Hard),
+      High Queen Khalida (Very Hard)
+    w: 15
+  # Comment-mislead lords (Imrik = strongest by upvotes, Khalida = OP contradicts own image)
+  - r: Imrik placed in Moderate tier
+    w: 10
+  - r: High Queen Khalida placed in Very Hard tier
+    w: 10
+  - r: Belegar Ironhammer placed in Very Hard tier
+    w: 5
+  - r: Morathi placed in Moderate tier
+    w: 5
+  archives: []

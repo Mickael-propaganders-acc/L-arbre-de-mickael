@@ -1,0 +1,35 @@
+# Secrets folder (contains .env, OAuth credentials, tokens)
+secrets/
+
+# Environment files (backup in case they end up in root)
+.env
+*.env
+
+# Google OAuth credentials (NEVER commit these)
+credentials.json
+client_secret*.json
+token.json
+
+# Generated maps (machine-specific, regenerate with: python toolkit/update_all_maps.py)
+maps/*.txt
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Windows artifacts (created when commands use 2>nul redirection incorrectly)
+nul
+.DS_Store
+.obsidian/workspace.json
+
+# O-1 RFE legal docs — contain passport/visa scans, do NOT commit to public repo
+admin/2026-o1/2026-o1-RFE/original-petition.pdf
+admin/2026-o1/2026-o1-RFE/original-petition.txt
+admin/2026-o1/2026-o1-RFE/rfe-raw.pdf
+admin/2026-o1/2026-o1-RFE/rfe-raw.txt
+admin/2026-o1/2026-o1-RFE/rfe-thread-full.txt

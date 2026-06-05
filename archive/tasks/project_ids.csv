@@ -1,0 +1,7 @@
+id,path,description
+ehoy,Projects/ehoy,Personal AI infrastructure and agent coordination
+hud,Projects/work/job/hud,HUD job (parent project)
+liveweb,Projects/work/job/hud/liveweb,LiveWeb benchmark project
+personal,Projects/personal,Personal life (health/admin/social)
+side-projects,Projects/side-projects,Side projects parent (rarely used directly)
+work,Projects/work,Work parent (rarely used directly)

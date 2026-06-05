@@ -1,0 +1,63 @@
+# Obsidian Vault Folder Tree
+# Last updated: 2026-01-22 22:45:47
+# Root: C:\Users\minh1\local\ehoy\Obsidian Vault
+# If stale/wrong, run: python toolkit/update_all_maps.py
+
+Obsidian Vault
+├── .obsidian
+│   └── plugins
+│       ├── calendar
+│       ├── dataview
+│       ├── obsidian-tasks-plugin
+│       └── tag-wrangler
+├── Archive
+├── Assets
+├── Daily Notes
+├── How To
+│   ├── Life
+│   └── Work
+├── Notes
+│   ├── fashion
+│   ├── health
+│   ├── Ideas
+│   ├── Media
+│   ├── People
+│   │   └── Asuka
+│   ├── relationships
+│   ├── research
+│   ├── specific-media
+│   └── startups-and-business
+├── Personal
+│   ├── about-me
+│   ├── admin
+│   │   └── paid-subscriptions
+│   └── irl
+│       └── travel
+├── Projects
+│   ├── claude-preferences
+│   ├── side-projects
+│   │   ├── ai-research
+│   │   │   ├── interp
+│   │   │   ├── moondream
+│   │   │   └── ragen
+│   │   ├── claude-preferences
+│   │   ├── effective-altruism
+│   │   │   └── 2026-17-01-apart-hackathon
+│   │   ├── ehoy
+│   │   │   └── self-improving-agents
+│   │   └── investing
+│   └── work
+│       ├── applications
+│       ├── edu
+│       │   └── smu
+│       └── job
+│           └── hud
+│               ├── liveweb
+│               └── moneybench
+├── Reference
+├── What
+│   ├── AI Hub
+│   ├── Effective Altruism
+│   ├── Misc
+│   └── Research
+└── Who To

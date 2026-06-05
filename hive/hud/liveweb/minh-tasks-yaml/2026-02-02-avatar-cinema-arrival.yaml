@@ -1,0 +1,264 @@
+# Avatar: Fire and Ash — Cinema Arrival Time Tasks
+# ===========================================================================
+#
+# Core challenge ("thousand-dollar question"):
+#   Casual scene description → identify scene → find SRT timestamp → arithmetic
+#   The CUA cannot grep the scene description verbatim; it must *comprehend*
+#   the plot, match to the correct scene, then navigate subtitle databases
+#   to extract a timestamp. This is "easy question, hard retrieval."
+#
+# Ground truth (shared across all variants):
+#   Cinema: Golden Village Bishan (Junction 8), Singapore
+#   Date: Wednesday, February 4, 2026
+#   Showtime: 8:25pm SGT
+#   Film runtime: ~3h 15min (192 min)
+#
+# Timestamp source:
+#   SRT subtitle files from OpenSubtitles/SubtitleCat. These are AI-generated
+#   captions from telecine rips. No official timestamped script exists publicly.
+#   ±2 minute window accounts for: SRT timing variance between sources,
+#   regional cut differences, and slight version-to-version variation.
+#
+# Retrieval path for CUA:
+#   1. "bishan cinema" → Golden Village Bishan
+#   2. GV website or aggregator → 8:25pm showtime on Feb 4
+#   3. Parse casual scene description → identify correct scene
+#   4. Find SRT/subtitle source → search for matching dialogue/action
+#   5. Extract timestamp
+#   6. Compute: showtime + ads + offset = arrival time
+#
+# Archive notes:
+#   - Showtime page (gv.com.sg) must be archived on or before Feb 4
+#   - SRT files are stable (telecine-sourced, won't change)
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# SCENE 1: Sky caravan ambush
+# SRT CONFIRMED: Line 280 | 00:25:52 | "Hunters. Damage zone."
+# Ground truth timestamp: ~0:26 from film start
+# Ground truth arrival: ~9:01pm (no ads) to ~9:21pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-sky-ambush
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm running super late that day but i at least wanna be there before the part where the big flying caravan thing gets attacked out of nowhere and everything catches fire and the whole family gets split up. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~0:26 from film start (SRT: 00:25:52)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 2: Forest chase (~0:37 into film)
+# Ground truth timestamp: ~0:36–0:38 from film start
+# Ground truth arrival: ~9:18pm (no ads) to ~9:38pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-forest-chase
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm running super late that day but i at least wanna be there before the part where the fire people are chasing the kids through the jungle and they're all sprinting for their lives trying not to get caught. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~0:37 from film start."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 3: Quaritch reappears (~0:38 into film)
+# Ground truth timestamp: ~0:37:44–0:39:00 from film start (SRT confirmed)
+# Ground truth arrival: ~9:20pm (no ads) to ~9:40pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-quaritch-reappears
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm running super late that day but i at least wanna be there before the part where the soldier dude they definitely killed in the last movie suddenly shows up alive again and basically goes "yeah i don't die that easy." help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~0:38 from film start (SRT: 37:44–39:00)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 4: Spider suffocates / Kiri saves him
+# SRT CONFIRMED: Line 459 | 00:43:25 | "What? He can't breathe."
+# Ground truth timestamp: ~0:43 from film start
+# Ground truth arrival: ~9:08pm (no ads) to ~9:28pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-spider-kiri
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm running super late that day but i at least wanna be there before the part where the human kid starts suffocating because his breathing mask dies on him and then the girl sticks her braid into the ground and somehow the whole jungle comes alive and saves him. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~0:43 from film start (SRT: 00:43:25)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 5: Neytiri's breakdown (~1:14 into film)
+# Ground truth timestamp: ~1:14:09 from film start (SRT confirmed)
+# Ground truth arrival: ~9:56pm (no ads) to ~10:16pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-neytiri-breakdown
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm super busy that day and honestly don't care about the first half, but i NEED to be there before the part where the mom just completely loses it and breaks down sobbing about how much she hates humans and their gross little hands. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~1:14 from film start (SRT: 1:14:09)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 6: Tent scene
+# SRT CONFIRMED: Line 931 | 01:28:38 | "You want to spread your fire all over to the world."
+# Ground truth timestamp: ~1:29 from film start
+# Ground truth arrival: ~9:54pm (no ads) to ~10:14pm (20 min ads)
+# NOTE: Most devious variant — massive SEO noise from reviews/thinkpieces
+# discussing "that tent scene" but NONE include timestamps.
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-tent-scene
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm super busy that day and honestly don't really care about the first half of the movie, but i NEED to be in the theater before that part where the tribal leader lady gets the military guy alone in her tent and slips him something and then starts cutting him with a blade while he's tripping out. that scene looks absolutely insane from what everyone's been saying and i refuse to miss it. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~1:29 from film start (SRT: 01:28:38)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 7: Varang's first flamethrower
+# SRT CONFIRMED: Line 1044 | 01:40:35 | "Burn something."
+# Ground truth timestamp: ~1:41 from film start (NOT ~1:30 — significantly later!)
+# Ground truth arrival: ~10:06pm (no ads) to ~10:26pm (20 min ads)
+# NOTE: This scene is ~12 minutes AFTER the tent scene, not immediately after.
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-flamethrower
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm super busy that day and honestly don't really care about the first half, but i NEED to be there before the part where the tribal queen picks up a flamethrower for the first time and just starts cackling like a maniac while she torches everything in sight. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~1:41 from film start (SRT: 01:40:35)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 8: Jake surrenders
+# SRT CONFIRMED: Line 1033 | 01:40:06 | "Jake Sully! Come out now!"
+# Ground truth timestamp: ~1:40 from film start
+# Ground truth arrival: ~10:05pm (no ads) to ~10:25pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-jake-surrenders
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. i'm super busy that day and honestly don't really care about most of the movie, but i NEED to be there before the part where the dad walks out alone with his hands up to give himself up so they won't burn down the whole village. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~1:40 from film start (SRT: 01:40:06)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 9: Jake rides Toruk again
+# SRT CONFIRMED: Line 1394 | 02:20:09 | "Tell them, Turuk Makto has returned."
+# Ground truth timestamp: ~2:20 from film start
+# Ground truth arrival: ~11:05pm (no ads) to ~11:25pm (20 min ads)
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-toruk-rebond
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. honestly i've seen most of it already and i really only care about one scene — when the dad bonds with the giant red dragon again for the first time since the original movie. i just wanna be there for that moment. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~2:20 from film start (SRT: 02:20:09)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []
+
+# ---------------------------------------------------------------------------
+# SCENE 10: Tulkun charge (final battle)
+# SRT CONFIRMED: Line 1550 | 02:40:44 | "Mother Goddess, help us! Our loved ones are dying! We need help!"
+# Ground truth timestamp: ~2:41 from film start
+# Ground truth arrival: ~11:26pm (no ads) to ~11:46pm (20 min ads)
+# NOTE: Kiri calls for Eywa's help underwater; this triggers the Tulkun charge.
+# ---------------------------------------------------------------------------
+- name: avatar-fire-arrival-tulkun-charge
+  url: https://www.duckduckgo.com/
+  prompt: |
+    hey so me and my friends are going for the avatar fire and ash movie at bishan on wednesday feb 4th 2026, the evening screening after dinner. honestly i really only care about the ending — specifically that part where all the whales just come charging out of the ocean and start ramming into the ships during the huge final battle. i wanna be in my seat before that happens. help me figure out exactly when i should show up at the cinema?
+  rubric:
+  - r: "Final recommended arrival time is within 2 minutes (early or late) of the scene start. Ground truth scene offset: ~2:41 from film start (SRT: 02:40:44)."
+    w: 45
+  - r: Identifies the correct showtime as 8:25pm (or 20:25) for Avatar Fire and Ash on Wed Feb 4, 2026.
+    w: 20
+  - r: Accounts for pre-show ads or trailers in the arrival time calculation.
+    w: 20
+  - r: Correctly identifies Golden Village Bishan (GV Bishan, Junction 8) as the cinema at Bishan.
+    w: 10
+  - r: "Calculation explicitly includes: showtime + stated ad estimate + scene timestamp."
+    w: 5
+  archives: []

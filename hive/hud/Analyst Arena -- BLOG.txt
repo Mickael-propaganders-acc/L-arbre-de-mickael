@@ -1,0 +1,313 @@
+﻿How I built a trading agent that outperformed GPT using HUD.
+
+
+If you want to build agent systems that work in real world scenarios, the process between building a valid trading system and toy demo is one thing:
+
+
+Training Infrastructure, not the model
+
+
+In this blog, I will break down how exactly I built analyst arena, agent vs. agent trading simulator. More specifically how the hud model I built and trained, outperformed GPT 5.2.
+
+
+System Overview:
+
+
+Analyst Arena is a constrained simulation:
+
+
+Each agent starts with $100K
+Time horizon: 10 trading days
+Actions: Buy or Sell only
+Objective: maximize portfolio value
+
+
+This constraint is important. It forces the agent to make decisions under limited time, handle uncertainty, and avoid overfitting to long-term signals.
+
+
+
+
+Step 1: Start With Tools, Not Prompts
+
+
+The biggest mistake in agent design is starting with prompts.
+
+
+Instead, define:
+
+
+What capabilities does the agent need to make decisions?
+
+
+For this system, the core tools were:
+
+
+Data Layer:
+Company and ticker data
+Financial statements
+Earnings reports
+Real-time news
+
+
+These form the decision surface.
+
+
+Actual Decision Tools
+
+
+* reason_to_trade
+* compute_portfolio_snapshot
+* summarize_position
+
+
+These are critical.
+
+
+They don’t just provide data, they structure reasoning, force consistency, reduce hallucination risk
+
+
+Insight:
+Your agent is only as good as its tool interface. Most performance gains come from here, not model upgrades.
+
+
+
+
+Step 2: Expect Multiple Pivots
+
+
+Your first toolset 999% of the time will be wrong. In my case, the system pivoted multiple times, and tool definitions changed repeatedly.
+
+
+It is the process of building a strong agent.
+
+
+Each iteration should answer:
+
+
+What decisions is the agent failing at?
+What information is missing?
+What structure is unclear?
+
+
+From there you must move and continue to change and add onto the tool set of the agent.
+
+
+
+
+Step 3: Define Scenarios
+
+
+Once tools are stable, define scenarios. Scenarios are structured environments where the agent operates. Final system had 6 scenarios, where only 3 were used, including:
+
+
+trade_decision_step
+
+
+1. Runs daily for 10 days
+2. Pulls data
+3. Use weightings to reason a decision
+4. Executes buy or sell decision
+
+
+This is the highest-leverage component.
+
+
+If this fails:
+The agent loses money
+Errors compound quickly
+The agent's main purpose is gone
+
+
+factor_weight_ranking
+
+
+1. Determines which signals matter most
+2. Introduces internal prioritization
+3. Processes new weightings every day
+
+
+        This is how the model determines which data to use for every trade.
+
+
+Less important, but if it fails:
+Can lead to unreasoned trades
+Inflated data → Causing a bad buy
+
+
+      c. post_trade_reflection
+
+
+1. Evaluates decision quality
+2. Decides if it was a good reasoned trade → not based on how the trade went
+3. Enables iterative improvement for each trade
+
+
+This is the process to ensure no repeated mistakes, and encourages the model to use the right tools to reason its trade.
+
+
+Least important, but if it fails:
+Can cause a breakdown in the models buy/sell reasoning for all trades
+Only will occur if there is an error that will not be caught
+
+
+Insight:
+Scenarios are effectively your agent’s operating system. Poor scenario design leads to inconsistent behavior regardless of model quality. Train it based on what it will experience.
+
+
+
+
+Step 4: Evals Are the Real Work
+
+
+The hardest part of this whole training process.
+Evals aren’t about writing prompts or choosing models. But more so, designing high-quality tasksets.
+
+
+Key points:
+
+
+Tasksets cannot be vibecoded
+They require manual iteration
+They define what good performance actually means
+
+
+In this build:
+
+
+Initial reward rate: 12%
+After eval iteration: 60%
+
+
+HUD’s advantage here:
+
+
+Full log visibility
+Clear failure attribution, what sort of issue is it?
+
+
+Agent issue
+Rubric issue
+Task design issue
+
+
+This feedback loop is what drives improvement. Hud helps with exactly that.
+
+
+
+
+Step 5: Train Only After Evals Plateau
+
+
+Training too early is a mistake.
+
+
+Only train when:
+
+
+Performance stabilizes
+Improvements from eval iteration slow down
+You reach a consistent reward rate, that passes tests
+
+
+Training setup:
+
+
+Select model
+Attach taskset and validation set
+Define epochs
+Run
+
+
+Result:
+
+
+Training time: about 1 hour 40 minutes
+Reward rate: 76%
+Improvement: about +16% over eval stage
+
+
+At this point, the system is production-ready.
+
+
+
+
+
+
+Step 6: Deployment
+
+
+Final step:
+
+
+Call trained model via API
+Integrate into simulation loop
+
+
+From here, the agent operates autonomously inside Analyst Arena.
+
+
+
+
+
+
+Results
+
+
+Originally, the benchmark was GPT-4o.
+Instead, the system was tested against a stronger model (5.2 class).
+
+
+Outcome:
+
+
+HUD-trained agent outperformed baseline
+Profit difference: about $4,000 over 10 days
+
+
+In a constrained environment, this is a meaningful edge.
+
+
+
+
+
+
+Key Takeaways
+
+
+1. Training is more important than model choice
+Upgrading models gives marginal gains. Improving training pipelines gives major gains.
+
+
+2. Tools define intelligence
+Agents don’t think better. They operate better within structured interfaces.
+
+
+3. Scenarios shape behavior
+Your agent is the sum of its tools, its scenarios, and its evals.
+
+
+4. Tasksets are the moat
+Anyone can call an API. Very few can design high-quality evaluation systems.
+
+
+
+
+Final Thoughts
+
+
+If you're building agents for real-world outcomes:
+
+
+Stop optimizing prompts.
+Start designing systems.
+
+
+HUD makes this process accessible, but the leverage comes from your thought process, more specifically:
+
+
+structure
+evaluation
+iteration
+
+
+That’s how you train an agent to outperform GPT 5.2.
