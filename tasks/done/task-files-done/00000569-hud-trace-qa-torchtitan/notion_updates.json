@@ -1,0 +1,317 @@
+[
+  {
+    "page_id": "3300ab86437b80f5be97e4f6a6860974",
+    "new_trace_url": "https://www.hud.ai/trace/e9056f60-1bd6-4741-989c-fc33fd7b3509",
+    "new_score": "0.8",
+    "task_name": "tt_deepseek_set_device",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b804696f0d9cf06c5975f",
+    "new_trace_url": "https://www.hud.ai/trace/169601a7-f543-4754-9535-82c3f037a5d1",
+    "new_score": "0.8",
+    "task_name": "tt_deepseek_set_device",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b80599367f182a6de0d79",
+    "new_trace_url": "https://www.hud.ai/trace/e0fbb374-3c87-4072-ab60-b9cc10cc9311",
+    "new_score": "0.8",
+    "task_name": "tt_deepseek_set_device",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b8052ae72e55fcaacf331",
+    "new_trace_url": "https://www.hud.ai/trace/24505524-d1f1-4585-b305-1acb12cb83cc",
+    "new_score": "0.8",
+    "task_name": "tt_deepseek_set_device",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b8061acecfed1d39f8680",
+    "new_trace_url": "https://www.hud.ai/trace/210ae8f1-e098-4002-8bf9-cc64877ce47b",
+    "new_score": "0.25",
+    "task_name": "tt_deepseek_set_device",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b80f19017cd114ef22cca",
+    "new_trace_url": "https://www.hud.ai/trace/17b85cfb-b754-4ca2-ad92-a2e333a6ba28",
+    "new_score": "0.15",
+    "task_name": "tt_ep_memory_leak",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b805894abdf201b94abef",
+    "new_trace_url": "https://www.hud.ai/trace/364fc484-725b-4a0e-bea0-38f55287bcbc",
+    "new_score": "0.75",
+    "task_name": "tt_ep_memory_leak",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b80dda1a3cdf9eb2e1c59",
+    "new_trace_url": "https://www.hud.ai/trace/40f0acb6-2d8a-4f76-8d00-4b7a779b591a",
+    "new_score": "0.15",
+    "task_name": "tt_ep_memory_leak",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b80ee950bf131487b0371",
+    "new_trace_url": "https://www.hud.ai/trace/9cedfa57-0e42-466a-afcc-51dc63a38345",
+    "new_score": "0.0",
+    "task_name": "tt_ep_memory_leak",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b80b49ae6f281b3fa73b2",
+    "new_trace_url": "https://www.hud.ai/trace/02fef21e-ffb1-438d-8d3c-c6737e04efef",
+    "new_score": "0.15",
+    "task_name": "tt_ep_memory_leak",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b80119fc2e185a9fa308e",
+    "new_trace_url": "https://www.hud.ai/trace/7da2c9d4-f8f3-42cd-affc-27fdf73b98dc",
+    "new_score": "0.0",
+    "task_name": "tt_sac_save_list",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b8071b79bdfac463a5e85",
+    "new_trace_url": "https://www.hud.ai/trace/9d1993fc-b3ff-4d7a-996f-c269de6135d6",
+    "new_score": "0.0",
+    "task_name": "tt_sac_save_list",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b80aba4a6fdf59b284bc7",
+    "new_trace_url": "https://www.hud.ai/trace/87313dca-e745-4e74-bb45-f0e4716e77e3",
+    "new_score": "0.0",
+    "task_name": "tt_sac_save_list",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b80cdbc4df4b04118ed28",
+    "new_trace_url": "https://www.hud.ai/trace/e4004cec-55f7-462e-b1ea-bcbcddcde194",
+    "new_score": "0.0",
+    "task_name": "tt_sac_save_list",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b803891dee8b2abfc7f38",
+    "new_trace_url": "https://www.hud.ai/trace/655fec2d-583f-46ed-a3c6-3d5cc112f5ae",
+    "new_score": "0.0",
+    "task_name": "tt_sac_save_list",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b80c4b76ec146859b8382",
+    "new_trace_url": "https://www.hud.ai/trace/2db581fa-6099-4ab9-844e-bf40a3615ac6",
+    "new_score": "0.45",
+    "task_name": "tt_val_skip_batch",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b8015977cfdf4ce713495",
+    "new_trace_url": "https://www.hud.ai/trace/c2ceee5f-6049-440b-9a77-9bf371fdd1fa",
+    "new_score": "0.45",
+    "task_name": "tt_val_skip_batch",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b801ab8d6e29e0bc64c19",
+    "new_trace_url": "https://www.hud.ai/trace/9e66a798-a5d1-4956-989f-a74d37353220",
+    "new_score": "0.0",
+    "task_name": "tt_val_skip_batch",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b80df82d2fecf2b47c4be",
+    "new_trace_url": "https://www.hud.ai/trace/cc629b8f-acdc-491d-8b44-2cc85403b511",
+    "new_score": "0.0",
+    "task_name": "tt_val_skip_batch",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b80fd86a6e4586379c325",
+    "new_trace_url": "https://www.hud.ai/trace/ff2b9bf6-09a1-4650-a342-daf5745d22d0",
+    "new_score": "1.0",
+    "task_name": "tt_val_skip_batch",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b807eaf80f76bfe45fde9",
+    "new_trace_url": "https://www.hud.ai/trace/e406a8d1-fdf9-4bc0-a14c-e56f1b0a119a",
+    "new_score": "0.4",
+    "task_name": "tt_autocast_tp",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b8091aae4caf5563a7ef9",
+    "new_trace_url": "https://www.hud.ai/trace/b45efbac-7cbd-4a84-bf61-adf512b09594",
+    "new_score": "0.7",
+    "task_name": "tt_autocast_tp",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b804aba24d160ad7f3e52",
+    "new_trace_url": "https://www.hud.ai/trace/27d4cdd3-45d7-42a9-9528-fca5bbc3cf7d",
+    "new_score": "0.4",
+    "task_name": "tt_autocast_tp",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b80f7b694cfc3d5a4e3a6",
+    "new_trace_url": "https://www.hud.ai/trace/295c57ea-6e7a-47fd-a495-e31492a8ef08",
+    "new_score": "0.7",
+    "task_name": "tt_autocast_tp",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b806ebd16fb24fe98be64",
+    "new_trace_url": "https://www.hud.ai/trace/ba5bc5fc-7d60-4b53-9a36-36efc1d079f3",
+    "new_score": "0.1",
+    "task_name": "tt_autocast_tp",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b800184d0d4025fe94a35",
+    "new_trace_url": "https://www.hud.ai/trace/9545b13e-f11a-4c28-a1eb-d1b8b07dccfa",
+    "new_score": "0.75",
+    "task_name": "tt_flash_attn_validation",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b807094ddd02467b53eb0",
+    "new_trace_url": "https://www.hud.ai/trace/cee0d234-b667-434d-b0b1-e9a05d5be14c",
+    "new_score": "0.75",
+    "task_name": "tt_flash_attn_validation",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b8072ac7fc727252b0636",
+    "new_trace_url": "https://www.hud.ai/trace/81169358-9bd4-45b1-8938-4d229eadf372",
+    "new_score": "0.25",
+    "task_name": "tt_flash_attn_validation",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b800fbe7ecbdbefb098b5",
+    "new_trace_url": "https://www.hud.ai/trace/da78f32d-7c6b-4f51-bd4b-b35e96a6a332",
+    "new_score": "0.25",
+    "task_name": "tt_flash_attn_validation",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b8045acbff079e77de035",
+    "new_trace_url": "https://www.hud.ai/trace/053410d5-f601-4881-87c6-d4760f979a14",
+    "new_score": "0.25",
+    "task_name": "tt_flash_attn_validation",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b80bd8056d22430b4c9de",
+    "new_trace_url": "https://www.hud.ai/trace/1b48e53a-e8e1-498d-8aa6-810f92d6db53",
+    "new_score": "0.4",
+    "task_name": "tt_flux_exif",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b801a8cd8e82d1b66f729",
+    "new_trace_url": "https://www.hud.ai/trace/56f513c2-3c48-45aa-81df-b6a7db8c31ff",
+    "new_score": "0.4",
+    "task_name": "tt_flux_exif",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b802480fcda9aa8270e19",
+    "new_trace_url": "https://www.hud.ai/trace/0bd91054-1536-461e-8a38-fa7dc7dcd5e3",
+    "new_score": "0.4",
+    "task_name": "tt_flux_exif",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b807db5c5e61bb65e0fcb",
+    "new_trace_url": "https://www.hud.ai/trace/e8496825-8f7d-4458-ad50-8748d55df50d",
+    "new_score": "0.4",
+    "task_name": "tt_flux_exif",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b800bbf61c7fc0c03956d",
+    "new_trace_url": "https://www.hud.ai/trace/b0330e68-5730-4b99-8170-d741b85e1f89",
+    "new_score": "0.0",
+    "task_name": "tt_flux_exif",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b80b093a5e7525be72b40",
+    "new_trace_url": "https://www.hud.ai/trace/4d26a55e-d36d-41f7-877b-4c6574a71bc6",
+    "new_score": "0.75",
+    "task_name": "tt_moe_grad_tp",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b800ca046fae30abf4473",
+    "new_trace_url": "https://www.hud.ai/trace/a2bb7098-220d-4de4-9ca8-18583571d302",
+    "new_score": "0.75",
+    "task_name": "tt_moe_grad_tp",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b80aea033e04cff9e0e58",
+    "new_trace_url": "https://www.hud.ai/trace/ff29623a-0a56-40e5-ace8-1adc8604fc93",
+    "new_score": "1.0",
+    "task_name": "tt_moe_grad_tp",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b80b6b0bbe192198d49ab",
+    "new_trace_url": "https://www.hud.ai/trace/bf9ac24e-ead3-41b3-a372-efaf56d77eec",
+    "new_score": "0.75",
+    "task_name": "tt_moe_grad_tp",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b8047b52ffb8b592bb98e",
+    "new_trace_url": "https://www.hud.ai/trace/e18e041d-c6ce-4222-b23e-4d72805dbb28",
+    "new_score": "1.0",
+    "task_name": "tt_moe_grad_tp",
+    "run": 5
+  },
+  {
+    "page_id": "3300ab86437b809ba6e9fa9297569410",
+    "new_trace_url": "https://www.hud.ai/trace/b54ba7fd-6205-49a0-a13a-6b09ac05ebb4",
+    "new_score": "0.0",
+    "task_name": "tt_rope_inductor_cast",
+    "run": 1
+  },
+  {
+    "page_id": "3300ab86437b805b84e2d60dbb27a8f6",
+    "new_trace_url": "https://www.hud.ai/trace/fa4683ce-cc59-422e-9857-4ee27722d727",
+    "new_score": "0.0",
+    "task_name": "tt_rope_inductor_cast",
+    "run": 2
+  },
+  {
+    "page_id": "3300ab86437b80df9971e75c4254e5d9",
+    "new_trace_url": "https://www.hud.ai/trace/367bc993-2e99-48f1-91a8-aece824fd90b",
+    "new_score": "0.0",
+    "task_name": "tt_rope_inductor_cast",
+    "run": 3
+  },
+  {
+    "page_id": "3300ab86437b809ba3eae340098920ea",
+    "new_trace_url": "https://www.hud.ai/trace/aa17d334-088d-4318-aea6-ad4a6d3bfe5d",
+    "new_score": "0.0",
+    "task_name": "tt_rope_inductor_cast",
+    "run": 4
+  },
+  {
+    "page_id": "3300ab86437b8094bb16d18ae9940431",
+    "new_trace_url": "https://www.hud.ai/trace/550d99ff-c7f0-4804-a1a2-044541681aaa",
+    "new_score": "0.9",
+    "task_name": "tt_rope_inductor_cast",
+    "run": 5
+  }
+]

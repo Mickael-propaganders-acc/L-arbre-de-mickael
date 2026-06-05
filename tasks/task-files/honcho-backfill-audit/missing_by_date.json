@@ -1,0 +1,668 @@
+{
+  "missing_by_date": {
+    "2026-05-09": {
+      "count": 716,
+      "total_size": 7851827,
+      "total_files": 716,
+      "examples": [
+        {
+          "hid": "agent-main-cron-100dffb1-672a-42d4-8e06-818c85de0fa2-run-fc91f37b-aadf-49bc-b695-11-38f4f7d77b9cd47a",
+          "sk": "agent:main:cron:100dffb1-672a-42d4-8e06-818c85de0fa2:run:fc91f37b-aadf-49bc-b695-11848a60a108",
+          "files_size": 90178
+        },
+        {
+          "hid": "agent-main-cron-4a412ce7-7461-4306-9033-01e7f50ff2c4-run-e87fb6f6-349f-40bd-b0e3-f6-54106ee027cd6a0b",
+          "sk": "agent:main:cron:4a412ce7-7461-4306-9033-01e7f50ff2c4:run:e87fb6f6-349f-40bd-b0e3-f66bf1b882cb",
+          "files_size": 5451
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-76af2e76-2fa9-4c89-82b5-08-0d82d6fc294833c2",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:76af2e76-2fa9-4c89-82b5-08ccef7d8d13",
+          "files_size": 436786
+        }
+      ]
+    },
+    "2026-05-02": {
+      "count": 381,
+      "total_size": 2464075,
+      "total_files": 381,
+      "examples": [
+        {
+          "hid": "agent-main-cron-14681f0e-0120-492e-b626-030c9eb8fa68-run-de740d5f-ca63-4c15-ac2f-ec-d46f0425bdaaa64a",
+          "sk": "agent:main:cron:14681f0e-0120-492e-b626-030c9eb8fa68:run:de740d5f-ca63-4c15-ac2f-eccbb0f49379",
+          "files_size": 35948
+        },
+        {
+          "hid": "agent-main-cron-c864b0bf-b916-4f8a-87f9-80e1c222465c-run-e7ddaed4-8f56-46d9-af99-72-bde954c3916e9e2f",
+          "sk": "agent:main:cron:c864b0bf-b916-4f8a-87f9-80e1c222465c:run:e7ddaed4-8f56-46d9-af99-72aa3866435c",
+          "files_size": 5517
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-019d6549-aa91-4ced-b17b-3a-c8ab9a78c9db2b1a",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:019d6549-aa91-4ced-b17b-3aeddecab18b",
+          "files_size": 6183
+        }
+      ]
+    },
+    "2026-05-13": {
+      "count": 662,
+      "total_size": 8220399,
+      "total_files": 662,
+      "examples": [
+        {
+          "hid": "agent-main-cron-1ce4b90b-425b-452f-935f-32386ab2589d-run-bfddae4e-fe0c-4670-8427-18-c1bc65448fcfb9b6",
+          "sk": "agent:main:cron:1ce4b90b-425b-452f-935f-32386ab2589d:run:bfddae4e-fe0c-4670-8427-182f7826338f",
+          "files_size": 5549
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-07ef1314-d3e9-4e18-ae8c-fe-7208e73cd28e5f92",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:07ef1314-d3e9-4e18-ae8c-feaf0797e7b5",
+          "files_size": 487236
+        },
+        {
+          "hid": "agent-main-cron-9c3e1d35-776a-4935-b670-ba2abc958482-run-eae9832e-0831-4087-af8a-e8-542f6c4c87fe6ba4",
+          "sk": "agent:main:cron:9c3e1d35-776a-4935-b670-ba2abc958482:run:eae9832e-0831-4087-af8a-e86458c05bd0",
+          "files_size": 6914
+        }
+      ]
+    },
+    "2026-05-12": {
+      "count": 668,
+      "total_size": 6654500,
+      "total_files": 668,
+      "examples": [
+        {
+          "hid": "agent-main-cron-28282c81-17d9-4220-bc5f-39d48f76a141-run-88156338-103a-4ae4-91c7-73-4ac34ba71a7a68d9",
+          "sk": "agent:main:cron:28282c81-17d9-4220-bc5f-39d48f76a141:run:88156338-103a-4ae4-91c7-7317ba8bf6ef",
+          "files_size": 203356
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7728c525-7655-4229-8ee4-6c-6c3f1d274747b9e6",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7728c525-7655-4229-8ee4-6c6e08d6541a",
+          "files_size": 427084
+        },
+        {
+          "hid": "agent-main-cron-c6c576e0-6a7c-4f27-9c76-ab495e404dce-run-9950e094-84dd-48ba-bf05-5b-f0a2170ff68cf162",
+          "sk": "agent:main:cron:c6c576e0-6a7c-4f27-9c76-ab495e404dce:run:9950e094-84dd-48ba-bf05-5b97afad5cf8",
+          "files_size": 238798
+        }
+      ]
+    },
+    "2026-05-05": {
+      "count": 471,
+      "total_size": 3873933,
+      "total_files": 471,
+      "examples": [
+        {
+          "hid": "agent-main-cron-2c20cee6-5f41-4032-9ecb-66a718cf5477-run-1eaaa63b-ea3e-49c5-a934-b4-f7e2de65f737990c",
+          "sk": "agent:main:cron:2c20cee6-5f41-4032-9ecb-66a718cf5477:run:1eaaa63b-ea3e-49c5-a934-b41b5ed4d596",
+          "files_size": 6520
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-5b5cf343-9074-4e8c-9e16-f5-dd5c5d209f57539b",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:5b5cf343-9074-4e8c-9e16-f5efebb3da50",
+          "files_size": 72205
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-734f66f0-8fde-46dd-9294-68-9b380cc8cf5a5b0a",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:734f66f0-8fde-46dd-9294-6849a1a2b46b",
+          "files_size": 255654
+        }
+      ]
+    },
+    "2026-05-14": {
+      "count": 728,
+      "total_size": 6119619,
+      "total_files": 728,
+      "examples": [
+        {
+          "hid": "agent-main-cron-43eb202e-2715-4b3d-aa31-70a474aa257a-run-a39161fa-90fb-46e9-bc19-5f-9f256c5468c99b9c",
+          "sk": "agent:main:cron:43eb202e-2715-4b3d-aa31-70a474aa257a:run:a39161fa-90fb-46e9-bc19-5f897df94b4a",
+          "files_size": 18370
+        },
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-12e60f79-1ca3-47c0-aee6-d6-7e5b57214a8f45ac",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:12e60f79-1ca3-47c0-aee6-d67f65bfb839",
+          "files_size": 508128
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00cb8680-f272-4d1b-b533-d1-88f3f73f3e517fc3",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00cb8680-f272-4d1b-b533-d16cb0e5c1e5",
+          "files_size": 7965
+        }
+      ]
+    },
+    "2026-05-16": {
+      "count": 718,
+      "total_size": 5656384,
+      "total_files": 718,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-010c4364-08be-4008-89a5-45-327949b1807be799",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:010c4364-08be-4008-89a5-45a62fa2e406",
+          "files_size": 438764
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00c58ce3-d139-4d6b-8db6-e6-fb9b6ec951621604",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00c58ce3-d139-4d6b-8db6-e663c3e3f25f",
+          "files_size": 5989
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-015df7f1-5248-4ead-aae4-ed-9394fc2a9a677b4d",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:015df7f1-5248-4ead-aae4-edd554f7b601",
+          "files_size": 6090
+        }
+      ]
+    },
+    "2026-05-19": {
+      "count": 445,
+      "total_size": 4004975,
+      "total_files": 445,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-1727660b-1bf3-480b-9a5a-5a-ae3fc8cc8cdf9e61",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:1727660b-1bf3-480b-9a5a-5a57bcb17ccc",
+          "files_size": 428920
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-02730c98-df37-49c0-9efe-0c-f3d9ad6a291e40a3",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:02730c98-df37-49c0-9efe-0ceaf7396e37",
+          "files_size": 8356
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0501bc2d-3b83-4d63-a0f3-3a-904ab1597859785a",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0501bc2d-3b83-4d63-a0f3-3a975b518012",
+          "files_size": 6449
+        }
+      ]
+    },
+    "2026-05-17": {
+      "count": 299,
+      "total_size": 2824048,
+      "total_files": 299,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-75107140-46ed-4b98-8d1f-24-b537560c556974d5",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:75107140-46ed-4b98-8d1f-243f2ef35e9c",
+          "files_size": 375236
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-01f9a4e7-4fe3-4049-800f-a7-b67ab080943b5ed9",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:01f9a4e7-4fe3-4049-800f-a74057636e57",
+          "files_size": 5906
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-021e4c06-d95f-4d98-aec3-3d-ed23b768c6c73ab0",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:021e4c06-d95f-4d98-aec3-3d57cf74baa7",
+          "files_size": 6553
+        }
+      ]
+    },
+    "2026-05-08": {
+      "count": 744,
+      "total_size": 6111189,
+      "total_files": 744,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7b3b8707-db55-4f96-a9cd-ec-5716b799239d7995",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7b3b8707-db55-4f96-a9cd-ecfedd58df98",
+          "files_size": 614192
+        },
+        {
+          "hid": "agent-main-cron-cbd6af5a-e293-44ba-af65-6fcadbe3ac84-run-df9d6a9e-e326-461d-a221-cd-3c78be5e0819e52b",
+          "sk": "agent:main:cron:cbd6af5a-e293-44ba-af65-6fcadbe3ac84:run:df9d6a9e-e326-461d-a221-cd2a052e2884",
+          "files_size": 4477
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0166f221-ccc7-4fc2-b165-f2-fc0646186afb847d",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0166f221-ccc7-4fc2-b165-f2ad41f1867b",
+          "files_size": 5780
+        }
+      ]
+    },
+    "2026-05-07": {
+      "count": 717,
+      "total_size": 5542515,
+      "total_files": 717,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7e82fa0b-a643-4fd3-8860-37-3cb9cfe53c2c6ae6",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7e82fa0b-a643-4fd3-8860-37e87bc9fd05",
+          "files_size": 564014
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0025f248-98ee-4d8d-80e6-3a-c8e338f406fc6f2f",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0025f248-98ee-4d8d-80e6-3a4321f67371",
+          "files_size": 5980
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-004ea43a-22f3-42d2-ba20-52-8c32887ed6867efd",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:004ea43a-22f3-42d2-ba20-52932ed1c58b",
+          "files_size": 5719
+        }
+      ]
+    },
+    "2026-05-15": {
+      "count": 714,
+      "total_size": 5915955,
+      "total_files": 714,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-83bdfc8f-5a0a-41d9-a634-b5-b22f25f376ad3ea9",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:83bdfc8f-5a0a-41d9-a634-b598e4786d7d",
+          "files_size": 345344
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00774826-58ee-4146-944f-9e-5ee4b56455e4dc33",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00774826-58ee-4146-944f-9ea70ab2140f",
+          "files_size": 8176
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00930f42-7008-4e6c-9a9f-2a-66c80551a82d7a0d",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00930f42-7008-4e6c-9a9f-2a8f748d6464",
+          "files_size": 5822
+        }
+      ]
+    },
+    "2026-05-01": {
+      "count": 710,
+      "total_size": 4875641,
+      "total_files": 710,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-99b8f157-5a2a-4cea-ae01-73-b493b72d98ac153d",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:99b8f157-5a2a-4cea-ae01-73fa95c89722",
+          "files_size": 337820
+        },
+        {
+          "hid": "agent-main-cron-cbd9cc70-df92-4592-a876-1656a944b45f-run-2b17927a-4592-47cf-9ff1-97-61c0620d70e2c369",
+          "sk": "agent:main:cron:cbd9cc70-df92-4592-a876-1656a944b45f:run:2b17927a-4592-47cf-9ff1-97bda4205755",
+          "files_size": 19515
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0012ba3f-3292-4f49-94ba-b1-8996d85203b9d8c5",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0012ba3f-3292-4f49-94ba-b1e53e6735d5",
+          "files_size": 6648
+        }
+      ]
+    },
+    "2026-04-30": {
+      "count": 723,
+      "total_size": 5433621,
+      "total_files": 723,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-bd3953e6-9799-4c91-ab37-14-0a8be6860776e68e",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:bd3953e6-9799-4c91-ab37-145369f0ac88",
+          "files_size": 453662
+        },
+        {
+          "hid": "agent-main-cron-4f70bc18-82e4-4ea2-9df1-5cbde1217999-run-eec24dfd-6456-45c8-8ca4-3c-df351a46a8233573",
+          "sk": "agent:main:cron:4f70bc18-82e4-4ea2-9df1-5cbde1217999:run:eec24dfd-6456-45c8-8ca4-3c8e35442e75",
+          "files_size": 5887
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00238fa4-2d89-4ed8-98c7-95-0257601a02cc48dc",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00238fa4-2d89-4ed8-98c7-95ef4e42c054",
+          "files_size": 7876
+        }
+      ]
+    },
+    "2026-05-03": {
+      "count": 13,
+      "total_size": 172897,
+      "total_files": 13,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-d0a3b660-58b0-4f41-bc40-f0-3923af6088b965ee",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:d0a3b660-58b0-4f41-bc40-f0d201f06b6b",
+          "files_size": 100642
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-31a4986e-6210-4b2b-9126-8c-6d2c7efc16d14ff2",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:31a4986e-6210-4b2b-9126-8c6a265080c9",
+          "files_size": 5822
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-347ef322-6d40-4c0c-9143-e9-6bf89d4f87c35f1d",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:347ef322-6d40-4c0c-9143-e910d5b86aa0",
+          "files_size": 6068
+        }
+      ]
+    },
+    "2026-05-11": {
+      "count": 714,
+      "total_size": 5214931,
+      "total_files": 714,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-e075826c-0afe-443f-8907-25-a8a9fc844fe0665a",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:e075826c-0afe-443f-8907-25d2265e6072",
+          "files_size": 386194
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-000e3dac-48d2-401f-b580-21-e4cf59ae650e9a51",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:000e3dac-48d2-401f-b580-215b5e797b62",
+          "files_size": 6043
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00a0908a-a14a-4761-b0a7-90-6aaabf27d3cf7cfe",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00a0908a-a14a-4761-b0a7-90afbc67f316",
+          "files_size": 6322
+        }
+      ]
+    },
+    "2026-05-06": {
+      "count": 705,
+      "total_size": 6806336,
+      "total_files": 705,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-efb70146-3d2b-474b-b327-1e-22341b6e6b191bc1",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:efb70146-3d2b-474b-b327-1e5b90b711b9",
+          "files_size": 484503
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00089ded-4794-4bd3-b43c-86-ddaac6b4c734b6d6",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00089ded-4794-4bd3-b43c-86f6a7fc7ec9",
+          "files_size": 6430
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-002682e3-96f6-4c92-bafd-3d-c5121e175e7422a6",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:002682e3-96f6-4c92-bafd-3d7446bf1259",
+          "files_size": 7343
+        }
+      ]
+    },
+    "2026-05-10": {
+      "count": 749,
+      "total_size": 7180687,
+      "total_files": 749,
+      "examples": [
+        {
+          "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-f444aa0a-218a-4e9c-bbe5-b9-65bbe23bc3386f50",
+          "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:f444aa0a-218a-4e9c-bbe5-b9bf5c8a1933",
+          "files_size": 423906
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0055d937-e4a5-46e5-a952-d7-7f9d48c471768db4",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0055d937-e4a5-46e5-a952-d70bdc42f976",
+          "files_size": 5590
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-00e8e6fb-42ea-49d8-8510-f5-beb67ab2c6f2270b",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:00e8e6fb-42ea-49d8-8510-f59931b55283",
+          "files_size": 6575
+        }
+      ]
+    },
+    "2026-05-18": {
+      "count": 719,
+      "total_size": 7588598,
+      "total_files": 719,
+      "examples": [
+        {
+          "hid": "agent-main-cron-66d40cf8-3055-4dfb-b608-2f84e920c9ad-run-46000638-04c0-42e0-adb1-4f-9081850a85b3817c",
+          "sk": "agent:main:cron:66d40cf8-3055-4dfb-b608-2f84e920c9ad:run:46000638-04c0-42e0-adb1-4ff248c2e94a",
+          "files_size": 4910
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0036ce6e-cb8b-46d0-89b3-ca-30226bd4bfc0baf2",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0036ce6e-cb8b-46d0-89b3-ca9a52fe4fe9",
+          "files_size": 6427
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-0148d35b-2a22-4625-890d-24-361dbcf3e1c2844d",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:0148d35b-2a22-4625-890d-245229dae9c1",
+          "files_size": 8108
+        }
+      ]
+    },
+    "2026-04-29": {
+      "count": 68,
+      "total_size": 513659,
+      "total_files": 68,
+      "examples": [
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-075db238-bf20-4b1b-b6d8-69-29a079c9c5642739",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:075db238-bf20-4b1b-b6d8-696300cfa10d",
+          "files_size": 6831
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-1f3a38e9-48e9-4376-a59a-72-88d0f3565f59a75a",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:1f3a38e9-48e9-4376-a59a-72f8b1a6427a",
+          "files_size": 5560
+        },
+        {
+          "hid": "agent-main-cron-cfc15c38-9712-4708-b851-bbb026af8139-run-20a5d019-6384-4419-9d42-f7-fdbfce37e1fd1d2b",
+          "sk": "agent:main:cron:cfc15c38-9712-4708-b851-bbb026af8139:run:20a5d019-6384-4419-9d42-f72fa97d0be9",
+          "files_size": 6339
+        }
+      ]
+    },
+    "2026-04-26": {
+      "count": 3,
+      "total_size": 237073,
+      "total_files": 3,
+      "examples": [
+        {
+          "hid": "agent-main-slack-channel-c0abmv03njf-thread-1777173081-102059-slack",
+          "sk": "agent:main:slack:channel:c0abmv03njf:thread:1777173081.102059",
+          "files_size": 50817
+        },
+        {
+          "hid": "agent-main-slack-channel-c0aq6b95ujk-thread-1777173016-616109-slack",
+          "sk": "agent:main:slack:channel:c0aq6b95ujk:thread:1777173016.616109",
+          "files_size": 47117
+        },
+        {
+          "hid": "agent-main-slack-channel-c0aqfd7bc91-thread-1777180592-255839-slack",
+          "sk": "agent:main:slack:channel:c0aqfd7bc91:thread:1777180592.255839",
+          "files_size": 139139
+        }
+      ]
+    },
+    "2026-04-18": {
+      "count": 1,
+      "total_size": 7540,
+      "total_files": 1,
+      "examples": [
+        {
+          "hid": "agent-main-slack-channel-c0ajze4jytb-thread-1776511082-505309-slack",
+          "sk": "agent:main:slack:channel:c0ajze4jytb:thread:1776511082.505309",
+          "files_size": 7540
+        }
+      ]
+    },
+    "2026-04-25": {
+      "count": 2,
+      "total_size": 778707,
+      "total_files": 2,
+      "examples": [
+        {
+          "hid": "agent-main-slack-channel-c0aqfd7bc91-thread-1777125388-739229-slack",
+          "sk": "agent:main:slack:channel:c0aqfd7bc91:thread:1777125388.739229",
+          "files_size": 65788
+        },
+        {
+          "hid": "agent-main-subagent-d45c4f71-693f-4fa2-bdc1-4453300bb08b-unknown",
+          "sk": "agent:main:subagent:d45c4f71-693f-4fa2-bdc1-4453300bb08b",
+          "files_size": 712919
+        }
+      ]
+    },
+    "2026-04-22": {
+      "count": 1,
+      "total_size": 296071,
+      "total_files": 1,
+      "examples": [
+        {
+          "hid": "agent-main-slack-channel-c0arg5d8g3c-thread-1776798860-280769-slack",
+          "sk": "agent:main:slack:channel:c0arg5d8g3c:thread:1776798860.280769",
+          "files_size": 296071
+        }
+      ]
+    },
+    "2026-04-11": {
+      "count": 1,
+      "total_size": 632930,
+      "total_files": 2,
+      "examples": [
+        {
+          "hid": "agent-main-slack-channel-slack-thread-1775213211-782949-slack",
+          "sk": "agent:main:slack:channel:slack:thread:1775213211.782949",
+          "files_size": 632930
+        }
+      ]
+    }
+  },
+  "present_by_date": {
+    "2026-04-06": 10,
+    "2026-04-21": 9,
+    "2026-04-02": 9,
+    "2026-04-11": 4,
+    "2026-04-16": 5,
+    "2026-04-17": 7,
+    "2026-04-19": 3,
+    "2026-04-13": 9,
+    "2026-04-03": 7,
+    "2026-05-18": 2,
+    "2026-05-19": 33,
+    "2026-04-09": 10,
+    "2026-04-22": 5,
+    "2026-03-31": 9,
+    "2026-04-20": 6,
+    "2026-04-01": 4,
+    "2026-04-15": 6,
+    "2026-04-18": 4,
+    "2026-04-04": 10,
+    "2026-03-30": 14,
+    "2026-04-08": 15,
+    "2026-04-24": 5,
+    "2026-05-05": 5,
+    "2026-04-05": 3,
+    "2026-04-07": 2,
+    "2026-04-10": 3,
+    "2026-04-12": 2,
+    "2026-04-23": 3,
+    "2026-04-29": 7,
+    "2026-04-30": 8,
+    "2026-05-03": 3,
+    "2026-05-02": 3,
+    "2026-05-06": 6,
+    "2026-05-10": 8,
+    "2026-04-14": 4,
+    "2026-04-25": 2,
+    "2026-04-28": 2,
+    "2026-05-07": 5,
+    "2026-05-12": 1,
+    "2026-05-11": 1,
+    "2026-05-08": 4,
+    "2026-05-01": 2,
+    "2026-05-17": 1,
+    "2026-04-26": 1,
+    "2026-05-09": 1
+  },
+  "unresolved_by_date": {
+    "2026-04-03": {
+      "count": 36,
+      "total_size": 7550045
+    },
+    "2026-04-04": {
+      "count": 9,
+      "total_size": 1727812
+    },
+    "2026-04-14": {
+      "count": 13,
+      "total_size": 3164453
+    },
+    "2026-04-13": {
+      "count": 18,
+      "total_size": 2081442
+    },
+    "2026-04-10": {
+      "count": 11,
+      "total_size": 921201
+    },
+    "2026-04-11": {
+      "count": 11,
+      "total_size": 2015568
+    },
+    "2026-04-05": {
+      "count": 17,
+      "total_size": 2443128
+    },
+    "2026-04-07": {
+      "count": 22,
+      "total_size": 1447322
+    },
+    "2026-04-12": {
+      "count": 11,
+      "total_size": 2663229
+    },
+    "2026-03-31": {
+      "count": 16,
+      "total_size": 2904759
+    },
+    "2026-03-30": {
+      "count": 5,
+      "total_size": 354375
+    },
+    "2026-04-02": {
+      "count": 15,
+      "total_size": 3326977
+    },
+    "2026-04-27": {
+      "count": 1,
+      "total_size": 1930
+    },
+    "2026-04-08": {
+      "count": 11,
+      "total_size": 1351420
+    },
+    "2026-04-19": {
+      "count": 5,
+      "total_size": 721837
+    },
+    "2026-04-09": {
+      "count": 15,
+      "total_size": 1799112
+    },
+    "2026-04-15": {
+      "count": 13,
+      "total_size": 3003139
+    },
+    "2026-04-26": {
+      "count": 6,
+      "total_size": 245052
+    },
+    "2026-04-16": {
+      "count": 9,
+      "total_size": 1984108
+    },
+    "2026-04-06": {
+      "count": 34,
+      "total_size": 5358241
+    },
+    "2026-04-24": {
+      "count": 1,
+      "total_size": 13474
+    },
+    "2026-04-22": {
+      "count": 3,
+      "total_size": 25002
+    },
+    "2026-04-17": {
+      "count": 1,
+      "total_size": 13334
+    },
+    "2026-04-25": {
+      "count": 1,
+      "total_size": 95234
+    },
+    "2026-04-01": {
+      "count": 1,
+      "total_size": 209590
+    }
+  }
+}

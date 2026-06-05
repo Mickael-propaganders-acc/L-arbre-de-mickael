@@ -1,0 +1,145 @@
+#!/bin/bash
+# Daily Usage Export — knowledgeC.db + Chrome History
+# Runs at midnight via launchd. Exports yesterday's data.
+# Output: ~/local/ehoy-data/raw/{app-usage,screen-state,google-chrome}/daily/
+#
+# Data sources:
+#   1. knowledgeC.db /app/usage     → app focus timeline (every cmd-tab)
+#   2. knowledgeC.db /display/isBacklit → screen on/off events
+#   3. Chrome History SQLite        → URL-level browsing detail
+#
+# Replaces: active-window-tracker.sh (polling) + chrome-history-export.sh (standalone)
+# Created: 2026-03-14 for #403
+# launchd: com.ehoy.daily-usage-export (midnight daily)
+
+set -euo pipefail
+
+# Use yesterday's date by default, or accept DATE=YYYY-MM-DD override
+DATE=${DATE:-$(date -v-1d +%Y-%m-%d)}
+
+EHOY_DATA="$HOME/local/ehoy-data/raw"
+KNOWLEDGE_DB="$HOME/Library/Application Support/Knowledge/knowledgeC.db"
+CHROME_DB="$HOME/Library/Application Support/Google/Chrome/Default/History"
+
+# Mac epoch offset (2001-01-01 in unix time)
+MAC_EPOCH=978307200
+
+log() { echo "[$(date '+%H:%M:%S')] $1"; }
+
+log "Daily usage export for $DATE"
+
+# ============================================================
+# 1. App usage from knowledgeC.db
+# ============================================================
+APP_DIR="$EHOY_DATA/app-usage/daily"
+mkdir -p "$APP_DIR"
+
+log "Exporting app usage from knowledgeC.db..."
+sqlite3 -readonly -header -csv "$KNOWLEDGE_DB" "
+SELECT 
+  datetime(ZOBJECT.ZCREATIONDATE + $MAC_EPOCH, 'unixepoch', 'localtime') as focus_start,
+  ZOBJECT.ZVALUESTRING as app_bundle_id,
+  CASE ZOBJECT.ZSTREAMNAME
+    WHEN '/app/usage' THEN 'focus'
+    WHEN '/app/intents' THEN 'intent'
+    ELSE ZOBJECT.ZSTREAMNAME
+  END as event_type
+FROM ZOBJECT
+WHERE ZOBJECT.ZSTREAMNAME IN ('/app/usage', '/app/intents')
+  AND date(ZOBJECT.ZCREATIONDATE + $MAC_EPOCH, 'unixepoch', 'localtime') = '$DATE'
+ORDER BY ZOBJECT.ZCREATIONDATE;
+" > "$APP_DIR/$DATE-apps.csv" 2>/dev/null
+
+APP_COUNT=$(wc -l < "$APP_DIR/$DATE-apps.csv" | tr -d ' ')
+APP_COUNT=$((APP_COUNT - 1))  # subtract header
+log "  → $APP_COUNT app events → $APP_DIR/$DATE-apps.csv"
+
+# ============================================================
+# 2. Screen state from knowledgeC.db
+# ============================================================
+SCREEN_DIR="$EHOY_DATA/screen-state/daily"
+mkdir -p "$SCREEN_DIR"
+
+log "Exporting screen state from knowledgeC.db..."
+sqlite3 -readonly -header -csv "$KNOWLEDGE_DB" "
+SELECT 
+  datetime(ZOBJECT.ZCREATIONDATE + $MAC_EPOCH, 'unixepoch', 'localtime') as time,
+  ZOBJECT.ZSTREAMNAME as stream,
+  ZOBJECT.ZVALUEINTEGER as value
+FROM ZOBJECT
+WHERE ZOBJECT.ZSTREAMNAME IN ('/display/isBacklit', '/notification/usage')
+  AND date(ZOBJECT.ZCREATIONDATE + $MAC_EPOCH, 'unixepoch', 'localtime') = '$DATE'
+ORDER BY ZOBJECT.ZCREATIONDATE;
+" > "$SCREEN_DIR/$DATE-screen.csv" 2>/dev/null
+
+SCREEN_COUNT=$(wc -l < "$SCREEN_DIR/$DATE-screen.csv" | tr -d ' ')
+SCREEN_COUNT=$((SCREEN_COUNT - 1))
+log "  → $SCREEN_COUNT screen events → $SCREEN_DIR/$DATE-screen.csv"
+
+# ============================================================
+# 3. Chrome browsing history
+# ============================================================
+CHROME_DIR="$EHOY_DATA/google-chrome/daily"
+mkdir -p "$CHROME_DIR"
+
+if [ -f "$CHROME_DB" ]; then
+  TMP_DB="/tmp/chrome-history-$DATE.sqlite"
+  log "Exporting Chrome history..."
+  
+  # Copy DB (Chrome locks it while running)
+  cp "$CHROME_DB" "$TMP_DB"
+  
+  sqlite3 "$TMP_DB" <<SQL > "$CHROME_DIR/$DATE-visits.csv"
+.headers on
+.mode csv
+SELECT 
+  datetime(v.visit_time/1000000-11644473600, 'unixepoch', 'localtime') as visit_time,
+  u.title,
+  u.url,
+  v.visit_duration/1000000 as duration_seconds,
+  CASE v.transition & 0xFF
+    WHEN 0 THEN 'link'
+    WHEN 1 THEN 'typed'
+    WHEN 2 THEN 'auto_bookmark'
+    WHEN 3 THEN 'auto_subframe'
+    WHEN 4 THEN 'manual_subframe'
+    WHEN 5 THEN 'generated'
+    WHEN 6 THEN 'auto_toplevel'
+    WHEN 7 THEN 'form_submit'
+    WHEN 8 THEN 'reload'
+    WHEN 9 THEN 'keyword'
+    WHEN 10 THEN 'keyword_generated'
+    ELSE 'other'
+  END as transition_type
+FROM visits v
+JOIN urls u ON v.url = u.id
+WHERE date(v.visit_time/1000000-11644473600, 'unixepoch', 'localtime') = '$DATE'
+ORDER BY v.visit_time DESC;
+SQL
+  
+  rm -f "$TMP_DB"
+  
+  CHROME_COUNT=$(wc -l < "$CHROME_DIR/$DATE-visits.csv" | tr -d ' ')
+  CHROME_COUNT=$((CHROME_COUNT - 1))
+  log "  → $CHROME_COUNT visits → $CHROME_DIR/$DATE-visits.csv"
+else
+  log "  Chrome History DB not found, skipping"
+fi
+
+log "Done. Exported data for $DATE"
+
+# ============================================================
+# 4. Auto-push to GitHub
+# ============================================================
+log "Pushing to GitHub..."
+cd "$HOME/local/ehoy-data"
+git add -A
+if git diff --cached --quiet; then
+  log "  → No changes to push"
+else
+  git commit -m "auto-sync: daily usage export $DATE"
+  git push origin main 2>&1 || log "  → Push failed (will retry next run)"
+  log "  → Pushed to GitHub"
+fi
+
+log "All done."

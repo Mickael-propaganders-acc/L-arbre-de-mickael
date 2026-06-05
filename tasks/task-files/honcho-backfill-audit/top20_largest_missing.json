@@ -1,0 +1,267 @@
+[
+  {
+    "hid": "agent-main-slack-channel-c0b0u1qglcc-thread-1778681990-993169-slack",
+    "sk": "agent:main:slack:channel:c0b0u1qglcc:thread:1778681990.993169",
+    "files": [
+      {
+        "sid": "67134ce2-cd4d-4ae9-a34f-2e29c9b43a85-topic-1778681990.993169",
+        "btime": 1778682688.586852,
+        "size": 1484310
+      }
+    ],
+    "size": 1484310,
+    "date": "2026-05-13 22:31"
+  },
+  {
+    "hid": "agent-main-slack-channel-c0aqfb1gz7d-thread-1778756114-339369-slack",
+    "sk": "agent:main:slack:channel:c0aqfb1gz7d:thread:1778756114.339369",
+    "files": [
+      {
+        "sid": "91a206bc-7661-4fa5-9eea-53820bb17dc0-topic-1778756114.339369",
+        "btime": 1779087404.817294,
+        "size": 833055
+      }
+    ],
+    "size": 833055,
+    "date": "2026-05-18 14:56"
+  },
+  {
+    "hid": "agent-main-slack-channel-c0arg5d8g3c-thread-1778924465-855129-slack",
+    "sk": "agent:main:slack:channel:c0arg5d8g3c:thread:1778924465.855129",
+    "files": [
+      {
+        "sid": "956d7d8e-7781-4359-9a5f-5c8f9384eb37-topic-1778924465.855129",
+        "btime": 1779106862.6450043,
+        "size": 754166
+      }
+    ],
+    "size": 754166,
+    "date": "2026-05-18 20:21"
+  },
+  {
+    "hid": "agent-main-subagent-d45c4f71-693f-4fa2-bdc1-4453300bb08b-unknown",
+    "sk": "agent:main:subagent:d45c4f71-693f-4fa2-bdc1-4453300bb08b",
+    "files": [
+      {
+        "sid": "7ea190e8-4cad-4f6e-952e-125991e97754-topic-1777058817.705729",
+        "btime": 1777126649.4431193,
+        "size": 712919
+      }
+    ],
+    "size": 712919,
+    "date": "2026-04-25 22:17"
+  },
+  {
+    "hid": "agent-main-slack-channel-slack-thread-1775213211-782949-slack",
+    "sk": "agent:main:slack:channel:slack:thread:1775213211.782949",
+    "files": [
+      {
+        "sid": "64be079f-2980-4eb8-b1b4-9c08c566b5f9-topic-1775213211.782949",
+        "btime": 1775866657.0737517,
+        "size": 265104
+      },
+      {
+        "sid": "70fad7e8-968d-4686-9641-13fce31c6327-topic-1775213211.782949",
+        "btime": 1775866657.979785,
+        "size": 367826
+      }
+    ],
+    "size": 632930,
+    "date": "2026-04-11 08:17"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7b3b8707-db55-4f96-a9cd-ec-5716b799239d7995",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7b3b8707-db55-4f96-a9cd-ecfedd58df98",
+    "files": [
+      {
+        "sid": "7b3b8707-db55-4f96-a9cd-ecfedd58df98",
+        "btime": 1778169633.4818132,
+        "size": 614192
+      }
+    ],
+    "size": 614192,
+    "date": "2026-05-08 00:00"
+  },
+  {
+    "hid": "agent-main-slack-channel-c0b0u1qglcc-thread-1778826892-141969-slack",
+    "sk": "agent:main:slack:channel:c0b0u1qglcc:thread:1778826892.141969",
+    "files": [
+      {
+        "sid": "d5bd7009-ded5-4151-8426-14b8ffb863e5-topic-1778826892.141969",
+        "btime": 1778827110.8619156,
+        "size": 568572
+      }
+    ],
+    "size": 568572,
+    "date": "2026-05-15 14:38"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7e82fa0b-a643-4fd3-8860-37-3cb9cfe53c2c6ae6",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7e82fa0b-a643-4fd3-8860-37e87bc9fd05",
+    "files": [
+      {
+        "sid": "7e82fa0b-a643-4fd3-8860-37e87bc9fd05",
+        "btime": 1778083255.1750443,
+        "size": 564014
+      }
+    ],
+    "size": 564014,
+    "date": "2026-05-07 00:00"
+  },
+  {
+    "hid": "agent-main-slack-channel-c08hls8n831-thread-1778611627-632719-slack",
+    "sk": "agent:main:slack:channel:c08hls8n831:thread:1778611627.632719",
+    "files": [
+      {
+        "sid": "fe668776-c926-402a-9aa8-0d739031c62e-topic-1778611627.632719",
+        "btime": 1778616325.5256736,
+        "size": 554525
+      }
+    ],
+    "size": 554525,
+    "date": "2026-05-13 04:05"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-12e60f79-1ca3-47c0-aee6-d6-7e5b57214a8f45ac",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:12e60f79-1ca3-47c0-aee6-d67f65bfb839",
+    "files": [
+      {
+        "sid": "12e60f79-1ca3-47c0-aee6-d67f65bfb839",
+        "btime": 1778688009.4420063,
+        "size": 508128
+      }
+    ],
+    "size": 508128,
+    "date": "2026-05-14 00:00"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-07ef1314-d3e9-4e18-ae8c-fe-7208e73cd28e5f92",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:07ef1314-d3e9-4e18-ae8c-feaf0797e7b5",
+    "files": [
+      {
+        "sid": "07ef1314-d3e9-4e18-ae8c-feaf0797e7b5",
+        "btime": 1778608777.7442958,
+        "size": 487236
+      }
+    ],
+    "size": 487236,
+    "date": "2026-05-13 01:59"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-efb70146-3d2b-474b-b327-1e-22341b6e6b191bc1",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:efb70146-3d2b-474b-b327-1e5b90b711b9",
+    "files": [
+      {
+        "sid": "efb70146-3d2b-474b-b327-1e5b90b711b9",
+        "btime": 1778042473.8928638,
+        "size": 484503
+      }
+    ],
+    "size": 484503,
+    "date": "2026-05-06 12:41"
+  },
+  {
+    "hid": "agent-main-subagent-d2ab2e46-b44f-45b8-ba94-bb5d588a1bd0-unknown",
+    "sk": "agent:main:subagent:d2ab2e46-b44f-45b8-ba94-bb5d588a1bd0",
+    "files": [
+      {
+        "sid": "2a2e6f1d-c592-4bf4-bb44-dc78d4109c02-topic-1777959408.994379",
+        "btime": 1778063727.641723,
+        "size": 483853
+      }
+    ],
+    "size": 483853,
+    "date": "2026-05-06 18:35"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-bd3953e6-9799-4c91-ab37-14-0a8be6860776e68e",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:bd3953e6-9799-4c91-ab37-145369f0ac88",
+    "files": [
+      {
+        "sid": "bd3953e6-9799-4c91-ab37-145369f0ac88",
+        "btime": 1777532450.754373,
+        "size": 453662
+      }
+    ],
+    "size": 453662,
+    "date": "2026-04-30 15:00"
+  },
+  {
+    "hid": "agent-main-slack-channel-c0abmv03njf-thread-1778843145-090059-slack",
+    "sk": "agent:main:slack:channel:c0abmv03njf:thread:1778843145.090059",
+    "files": [
+      {
+        "sid": "a60ce2f0-8f81-4046-a7eb-5d12c3a5ef9f-topic-1778843145.090059",
+        "btime": 1779091009.9198208,
+        "size": 442108
+      }
+    ],
+    "size": 442108,
+    "date": "2026-05-18 15:56"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-010c4364-08be-4008-89a5-45-327949b1807be799",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:010c4364-08be-4008-89a5-45a62fa2e406",
+    "files": [
+      {
+        "sid": "010c4364-08be-4008-89a5-45a62fa2e406",
+        "btime": 1778860827.155586,
+        "size": 438764
+      }
+    ],
+    "size": 438764,
+    "date": "2026-05-16 00:00"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-76af2e76-2fa9-4c89-82b5-08-0d82d6fc294833c2",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:76af2e76-2fa9-4c89-82b5-08ccef7d8d13",
+    "files": [
+      {
+        "sid": "76af2e76-2fa9-4c89-82b5-08ccef7d8d13",
+        "btime": 1778256010.955475,
+        "size": 436786
+      }
+    ],
+    "size": 436786,
+    "date": "2026-05-09 00:00"
+  },
+  {
+    "hid": "agent-main-subagent-8df38b6c-e2e9-43ec-a0f5-4405f7ca81ea-unknown",
+    "sk": "agent:main:subagent:8df38b6c-e2e9-43ec-a0f5-4405f7ca81ea",
+    "files": [
+      {
+        "sid": "9ac8818e-eab5-4b18-987f-4d05f5f7e570-topic-1777959408.994379",
+        "btime": 1778293892.106997,
+        "size": 430451
+      }
+    ],
+    "size": 430451,
+    "date": "2026-05-09 10:31"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-1727660b-1bf3-480b-9a5a-5a-ae3fc8cc8cdf9e61",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:1727660b-1bf3-480b-9a5a-5a57bcb17ccc",
+    "files": [
+      {
+        "sid": "1727660b-1bf3-480b-9a5a-5a57bcb17ccc",
+        "btime": 1779120009.567962,
+        "size": 428920
+      }
+    ],
+    "size": 428920,
+    "date": "2026-05-19 00:00"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-7728c525-7655-4229-8ee4-6c-6c3f1d274747b9e6",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:7728c525-7655-4229-8ee4-6c6e08d6541a",
+    "files": [
+      {
+        "sid": "7728c525-7655-4229-8ee4-6c6e08d6541a",
+        "btime": 1778515208.6791294,
+        "size": 427084
+      }
+    ],
+    "size": 427084,
+    "date": "2026-05-12 00:00"
+  }
+]

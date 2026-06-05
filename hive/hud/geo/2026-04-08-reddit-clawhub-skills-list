@@ -1,0 +1,221 @@
+Skill
+Summary
+Author
+Stats
+Reddit (read only - no auth)
+Browse and search Reddit in read-only mode using public JSON endpoints. Use when the user asks to browse subreddits, search for posts by topic, inspect comment threads, or build a shortlist of links to review and reply to manually.
+
+@buksan1950
+13.8k
+★ 33
+1 v
+Reddit Cli
+Reddit CLI using cookies for authentication. Read posts, search, and get subreddit info.
+
+@kelsia14
+3.6k
+★ 4
+3 v
+Reddit Scraper
+Read and search Reddit posts via web scraping of old.reddit.com. Use when Clawdbot needs to browse Reddit content - read posts from subreddits, search for topics, monitor specific communities. Read-only access with no posting or comments.
+
+@javicasper
+5.1k
+★ 8
+1 v
+Reddit (read only - no auth)
+Browse and search Reddit in read-only mode using public JSON endpoints. Use when the user asks to browse subreddits, search for posts by topic, inspect comment threads, or build a shortlist of links to review and reply to manually.
+
+@tristanmanchester
+3.4k
+★ 8
+1 v
+Search Reddit
+Search Reddit in real time using OpenAI web_search with enrichment (engagement + top comments). Use when you need recent Reddit threads, subreddit-filtered results, or quick link lists.
+
+@arkaydeus
+3.3k
+★ 1
+1 v
+Reddit Researcher
+Search and analyze Reddit posts and comments to summarize user opinions, troubleshoot issues, and track trends across communities and topics.
+
+@zachgodsell93
+1.3k
+★ 6
+2 v
+reddit-post-lab
+Create high-value, subreddit-native Reddit posts with hooks, practical payload, and low-friction CTAs.
+
+@xammarie
+770
+★ 2
+1 v
+Reddit Research
+Extracts and summarizes trending topics, recurring issues, and content gaps across targeted Reddit subreddits using JSON data for research purposes only.
+
+@lknezic
+1.1k
+★ 2
+1 v
+Reddit Search But Free
+Reddit research skill — zero auth, zero dependencies, three data providers. Search posts, read threads with comments, monitor subreddits, analyze users, trac...
+
+@minilozio
+482
+★ 0
+1 v
+Reddit Marketing and GEO Skill
+Spawns a specialized sub-agent to monitor Reddit and optimize for GEO. Runs on a scheduled cron job (9 AM/6 PM default) to deliver lead drafts.
+
+@muhammedilyasy
+615
+★ 0
+3 v
+Reddit Research But Free
+Reddit research skill — zero auth, zero dependencies, three data providers. Search posts, read threads with comments, monitor subreddits, analyze users, trac...
+
+@minilozio
+386
+★ 0
+1 v
+Reddit 主题洞察
+输入研究主题，自动采集 Reddit 讨论，提炼爆款角度，产出 X 推文、小红书笔记、公众号文章三平台成品。7 步流水线：需求收集 → 关键词设计 → 数据采集 → 详情获取 → 角度规划 → 成品生产 → 合并输出。
+
+@wbule
+350
+★ 1
+2 v
+Reddit (Agent-First)
+Reddit intelligence CLI for AI agents. Use when working with reddit posts, subreddit research, comments, user profiles, wiki pages, domain mentions, marketin...
+
+@yahavf6
+251
+★ 0
+1 v
+Reddit
+Browse, search, post, and moderate Reddit. Read-only works without auth; posting/moderation requires OAuth setup.
+
+@theglove44
+9.5k
+★ 45
+1 v
+Reddit Intelligence For Agents
+Reddit intelligence CLI for AI agents. Use when working with reddit posts, subreddit research, comments, user profiles, wiki pages, domain mentions, marketin...
+
+@yahavf6
+233
+★ 1
+1 v
+reddit-ads
+When the user wants to set up, optimize, or manage Reddit Ads. Also use when the user mentions "Reddit Ads," "Promoted Posts," "subreddit targeting," "Reddit...
+
+@kostja94
+174
+★ 0
+2 v
+Reddit Marketing
+Reddit marketing strategy including subreddit selection, post framing, and self-promotion approach. Use when someone wants help marketing on Reddit without g...
+
+@c0ldsmi1e
+133
+★ 0
+1 v
+reddit-posts
+When the user wants to create Reddit post copy, comments, or optimize for Reddit. Also use when the user mentions "Reddit post," "subreddit," "r/," "Reddit m...
+
+@kostja94
+103
+★ 0
+2 v
+Reddit Master — The Complete Agent Playbook
+Master Reddit growth by patiently building karma through authentic, rule-abiding comments before posting links or promotions after 60 days.
+
+@tenlifejosh
+93
+★ 0
+1 v
+Reddit Pain Point Scanner
+Reddit market research agent. Scans subreddits and keywords for recurring user complaints, unmet needs, and product gaps. Clusters pain points by frequency a...
+
+@mguozhen
+98
+★ 0
+1 v
+Reddit Lead Prospecting
+Find buying-intent leads on Reddit via Brave Search — no Reddit account or OAuth needed. Score posts and generate value-first comments.
+
+@3rdbrain
+109
+★ 0
+2 v
+Reddit Research 1.0.0
+Automatically scans and summarizes Reddit posts in target subreddits to identify trending topics, recurring questions, and content gaps for research purposes.
+
+@nickolaslab
+74
+★ 0
+1 v
+Reddit Pain Finder
+Mine Reddit for real user pain points, product complaints, and unmet needs. Identify micro-SaaS opportunities, content gaps, and service demands by analyzing...
+
+@tktk-ai
+22
+★ 0
+1 v
+WitPulse-redditnews
+主动式 Reddit 科技热点感知，结合当前会话上下文，以毒舌幽默风格生成科技圈热点点评。
+
+@qianyushi
+211
+★ 0
+8 v
+RedditRank
+Find Reddit threads ranking on Google Page 1 for your keywords. AI drafts contextual replies that naturally mention your product. Copy, paste, post. Free org...
+
+@aces1up
+111
+★ 0
+3 v
+ApeWisdom Reddit Scanner
+Scan Reddit for trending stocks and sentiment spikes using the ApeWisdom API (free). Use this to find "meme stocks", retail momentum, and sentiment shifts on r/wallstreetbets.
+
+@stuhorsman
+2.8k
+★ 3
+1 v
+Piadas Reddit
+Busca e retorna piadas reais recentes e limpas do subreddit r/tiodopave com score > 5, evitando repetições e conteúdo NSFW.
+
+@runawaydevil
+271
+★ 1
+1 v
+reddapi
+Use this skill to access Reddit's full data archive via reddapi.dev API. Features semantic search, subreddit discovery, and real-time trend analysis. Perfect for market research, competitive analysis, and niche opportunity discovery.
+
+@dowands
+1.9k
+★ 1
+2 v
+Pain Point Finder
+Discover pain points, frustrations, and unmet needs on Reddit using PullPush API. No API keys required. Use to find startup ideas backed by real user complai...
+
+@yanji84
+330
+★ 0
+1 v
+Cross Poster
+Write and adapt content for multiple social platforms. Drafts posts for Twitter/X, LinkedIn, Reddit, Dev.to, and Hacker News with platform-specific tone and...
+
+@vanthienha199
+70
+★ 0
+1 v
+Neovim Daily Digest
+Build a filtered Markdown digest of important r/neovim posts by combining Reddit RSS feeds (`top/day`, `new`, and `hot`) and prioritizing Neovim tips, plugin...
+
+@smile618
+59
+★ 0
+1 v

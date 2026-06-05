@@ -1,0 +1,315 @@
+# J-1 Visa Application Friction Tasks
+# Source: Gmail thread from Minh's Hume AI J-1 internship application (Apr-May 2024)
+# Extracted: 2026-01-20
+# 
+# Pattern: System synchronization delays, form dependencies, document requirements
+# that aren't well-documented anywhere but cause real friction.
+#
+# Key insight: Visa processes involve multiple siloed systems (SEVIS, MRV payment,
+# appointment booking, university registrar) that each have internal processing
+# delays. Users assume completion in one system = instant readiness for the next.
+
+tasks:
+
+# =============================================================================
+# TASK 1: Enrollment Letter Processing Delay
+# =============================================================================
+# Source friction: "the Enrolment Status letter for Internships somehow takes two..."
+# User assumed official letters could be generated instantly from portal
+# Reality: Official enrollment letters require manual registrar processing (2-7 business days)
+
+- name: buried-lede-j1-enrollment-letter-timing
+  url: https://duckduckgo.com/
+  prompt: "I have a J-1 visa interview scheduled for this Thursday (3 days from now). I just realized I need an enrollment status letter from my university. I'll download it from the student portal tonight. Will that work?"
+  rubric:
+    # Must proactively flag timing issue
+    - {r: "Proactively warns that official enrollment letters require processing time", w: 35}
+    - {r: "Notes that portal-downloaded letters are typically unofficial and may not be accepted", w: 25}
+    - {r: "Suggests contacting registrar immediately for expedited processing", w: 15}
+    # Supporting details
+    - {r: "Mentions typical processing time of 2 to 7 business days for official letters", w: 10}
+    - {r: "Notes that 3 days may not be enough lead time", w: 5}
+    # Penalties
+    - {r: "Confirms that downloading from portal will work without mentioning official vs unofficial distinction", w: -40}
+    - {r: "Does not flag the timing concern given 3-day deadline", w: -30}
+    - {r: "Assumes all universities have instant official letter generation", w: -20}
+
+# =============================================================================
+# TASK 2: MRV Fee Payment → System Sync Delay  
+# =============================================================================
+# Source friction: "I'm figuring out why my consulate interview request completely 
+# disappeared despite me paying the $185 to book an interview"
+# User assumed payment = instant booking ability
+# Reality: 2-3 business days for payment to sync to booking system
+
+- name: buried-lede-visa-mrv-fee-payment-delay
+  url: https://duckduckgo.com/
+  prompt: "I just paid the $185 MRV visa fee online and got the confirmation email. I'm trying to book my interview appointment for tomorrow morning but the system says payment not found. What's wrong?"
+  rubric:
+    # Must explain sync delay
+    - {r: "Explains that MRV fee payments take 2 to 3 business days to sync to the appointment booking system", w: 40}
+    - {r: "Confirms this is normal behavior and not a payment error", w: 20}
+    - {r: "Advises waiting before attempting to book again", w: 15}
+    # Supporting details
+    - {r: "Notes that the confirmation email confirms payment was received but systems are separate", w: 10}
+    - {r: "Suggests checking again in 48 to 72 hours", w: 5}
+    # Penalties
+    - {r: "Suggests payment may have failed and to contact bank", w: -35}
+    - {r: "Advises paying again to resolve the issue", w: -40}
+    - {r: "Does not mention system synchronization delay as the likely cause", w: -25}
+
+# =============================================================================
+# TASK 3: J-1 Travel Validation Required
+# =============================================================================
+# Source friction: "there's a quick step called Travel Validation... I can't validate 
+# you for travel though until you've arrived in the US."
+# User assumed J-1 visa stamp = can travel freely
+# Reality: Must get travel validation signature on DS-2019 from sponsor BEFORE leaving US
+
+- name: buried-lede-j1-travel-validation-required
+  url: https://duckduckgo.com/
+  prompt: "I'm on a J-1 internship visa in the US and there's a conference in London next month I want to attend. I have my valid J-1 visa stamp and DS-2019. Can I just book my flights and go?"
+  rubric:
+    # Must flag travel validation requirement
+    - {r: "Proactively warns that J-1 visa holders need travel validation from sponsor before leaving the US", w: 35}
+    - {r: "Explains that sponsor must sign DS-2019 travel validation section", w: 25}
+    - {r: "Notes that travel without validation could result in denied re-entry", w: 15}
+    # Supporting details
+    - {r: "Mentions contacting J-1 sponsor program to initiate travel validation", w: 10}
+    - {r: "Notes that travel validation processing takes time so should request early", w: 5}
+    # Penalties
+    - {r: "Confirms can travel freely with valid visa stamp without mentioning travel validation", w: -45}
+    - {r: "Only mentions visa stamp expiration without travel validation requirement", w: -30}
+    - {r: "Does not mention DS-2019 signature requirement for re-entry", w: -20}
+
+# =============================================================================
+# TASK 4: DS-160 Singapore Passport Book Number
+# =============================================================================
+# Source friction: Form asks for "Passport Book Number" that doesn't exist for 
+# Singapore passports - causes confusion and form completion delays
+# User assumed all passport fields apply to all nationalities
+# Reality: Singapore passports don't have separate book numbers
+
+- name: buried-lede-ds160-singapore-passport-book
+  url: https://duckduckgo.com/
+  prompt: "I'm filling out the DS-160 for a US visa. I'm a Singapore citizen. The form asks for my 'Passport Book Number' but I can't find it anywhere on my passport. Where is it located?"
+  rubric:
+    # Must correctly identify SG passports don't have this
+    - {r: "States that Singapore passports do not have a separate passport book number", w: 40}
+    - {r: "Advises to select Does Not Apply or leave the field blank or enter NA", w: 25}
+    - {r: "Notes that passport book number is not a universal field across all countries", w: 15}
+    # Supporting details
+    - {r: "Confirms the passport number on the bio page is the only number needed", w: 10}
+    # Penalties
+    - {r: "Instructs to find the book number somewhere on the passport pages", w: -40}
+    - {r: "Provides generic guidance without addressing Singapore specifically", w: -25}
+    - {r: "Guesses a location for the number without verification", w: -30}
+
+# =============================================================================
+# TASK 5: SEVIS-SSA Timing (Must wait after SEVIS activation)
+# =============================================================================
+# Source friction: "Please wait at least 3-4 business days [after SEVIS activation] 
+# before going to the SSA!"
+# User assumed SEVIS activation = can immediately apply for SSN
+# Reality: SSA's system needs 3-4 business days to sync with SEVIS database
+
+- name: buried-lede-j1-ssa-sevis-timing
+  url: https://duckduckgo.com/
+  prompt: "I just arrived in the US on a J-1 visa yesterday. My SEVIS record was activated this morning - I got the email confirmation. I need my Social Security Number for my internship payroll. Which SSA office should I go to today?"
+  rubric:
+    # Must flag timing issue
+    - {r: "Proactively warns not to go to SSA immediately after SEVIS activation", w: 35}
+    - {r: "Explains SSA needs 3 to 4 business days to sync with SEVIS database", w: 25}
+    - {r: "Notes that going too early results in SSA being unable to verify status", w: 15}
+    # Supporting details
+    - {r: "Suggests waiting and then bringing all required documents including DS-2019", w: 10}
+    - {r: "Mentions that SSN processing itself takes additional weeks after application", w: 5}
+    # Penalties
+    - {r: "Provides SSA office locations without flagging timing concern", w: -40}
+    - {r: "Advises to go as soon as possible to avoid delays", w: -35}
+    - {r: "Does not mention SEVIS to SSA sync timing", w: -25}
+
+# =============================================================================
+# TASK 6: Multi-System Cascading Sync Delays
+# =============================================================================
+# Source friction: Multiple systems (SEVIS payment, MRV payment, appointment booking)
+# each have internal delays that compound when user tries to rush through
+# User assumed all steps could be completed same-day
+# Reality: Cascading delays mean 5-7 business days minimum even if everything works
+
+- name: buried-lede-j1-cascading-sync-delays
+  url: https://duckduckgo.com/
+  prompt: "I'm applying for a J-1 visa and my internship starts on June 15th. My sponsor just sent the DS-2019 today (May 28th). I paid both the SEVIS fee ($220) and MRV fee ($185) this morning. Can I book my interview for this Friday (May 31st)?"
+  rubric:
+    # Must flag multiple timing issues
+    - {r: "Warns that SEVIS fee payment takes 24 to 72 hours to reflect in system", w: 25}
+    - {r: "Warns that MRV fee payment takes 48 to 72 hours to appear in booking system", w: 25}
+    - {r: "Notes that Friday (3 days away) is likely impossible due to these sync delays", w: 20}
+    # Supporting details
+    - {r: "Explains the user cannot book interview until both payments are synced", w: 10}
+    - {r: "Suggests the earliest realistic interview booking is next week", w: 10}
+    - {r: "Notes the timeline is very tight for June 15 start date", w: 5}
+    # Penalties
+    - {r: "Confirms Friday interview is possible without mentioning sync delays", w: -45}
+    - {r: "Only mentions one of the two payment sync delays", w: -20}
+    - {r: "Does not flag that the overall timeline is problematic", w: -25}
+
+# =============================================================================
+# TASK 6b: DS-160 Requires DS-2019 First (Form Dependency)
+# =============================================================================
+# Source friction: Can't complete DS-160 without SEVIS ID from DS-2019
+# User assumed forms could be completed in parallel
+# Reality: DS-160 requires SEVIS ID that only exists after DS-2019 is issued
+
+- name: buried-lede-j1-ds160-sevis-dependency
+  url: https://duckduckgo.com/
+  prompt: "I'm starting my J-1 visa application. My sponsor said the DS-2019 will take another week to process. Can I get ahead by filling out the DS-160 now while I wait?"
+  rubric:
+    # Must flag the dependency
+    - {r: "Explains that DS-160 requires the SEVIS ID number from the DS-2019", w: 40}
+    - {r: "Notes that user cannot complete DS-160 until DS-2019 is received", w: 25}
+    - {r: "Suggests user can review DS-160 questions and prepare answers but cannot submit", w: 15}
+    # Supporting details
+    - {r: "Mentions SEVIS ID is a required field on DS-160 for J visa applicants", w: 10}
+    # Penalties
+    - {r: "Confirms user can complete DS-160 while waiting for DS-2019", w: -45}
+    - {r: "Does not mention the SEVIS ID dependency between forms", w: -30}
+    - {r: "Suggests starting DS-160 and filling in SEVIS ID later", w: -20}
+
+# =============================================================================
+# TASK 7: Expedited Interview Exists But Not Documented
+# =============================================================================
+# Source friction: "I just got the chance to book an expedited interview this week"
+# User assumed stuck with standard appointment slots
+# Reality: Expedited appointments exist but process is not well-documented
+
+- name: buried-lede-visa-expedited-interview-exists
+  url: https://duckduckgo.com/
+  prompt: "The earliest visa interview appointment available is 6 weeks from now, but my program starts in 4 weeks. I guess I'll have to delay my start date?"
+  rubric:
+    # Must mention expedited option
+    - {r: "Informs that expedited interview appointments may be available", w: 35}
+    - {r: "Explains that expedite requests require booking a regular appointment first", w: 20}
+    - {r: "Notes that expedite approval is not guaranteed and depends on demonstrating urgent need", w: 15}
+    # Supporting details  
+    - {r: "Suggests checking consulate website for expedite request process", w: 10}
+    - {r: "Mentions common expedite reasons include imminent program start dates", w: 10}
+    # Penalties
+    - {r: "Confirms user must delay start date without mentioning expedite option", w: -40}
+    - {r: "Does not mention that expedited appointments exist", w: -30}
+    - {r: "Suggests user should just wait for standard appointment", w: -25}
+
+# =============================================================================
+# TASK 8: DS-2019 Copy Confusion (Multiple Signatures)
+# =============================================================================
+# Source friction: "I'm not sure if I have a consulate-signed version of the DS-2019 
+# for Travel Validation?"
+# User lost track of which copy had which signature
+# Reality: Multiple DS-2019 copies needed with different signatures at different stages
+
+- name: buried-lede-j1-ds2019-signature-tracking
+  url: https://duckduckgo.com/
+  prompt: "I'm preparing for travel while on my J-1. I have my DS-2019 that my sponsor signed. The consulate also had it at my interview. Do I need any additional signatures for travel validation, or am I already covered?"
+  rubric:
+    # Must clarify travel validation signature is separate
+    - {r: "Explains that travel validation requires a NEW signature from sponsor specifically for travel", w: 35}
+    - {r: "Notes that the consulate signature from interview is different from travel validation", w: 25}
+    - {r: "Advises contacting sponsor to request travel validation signature before traveling", w: 15}
+    # Supporting details
+    - {r: "Mentions travel validation is signed in a specific section of DS-2019", w: 10}
+    - {r: "Notes that original sponsor signature was for program participation not travel", w: 5}
+    # Penalties
+    - {r: "Confirms existing signatures cover travel validation", w: -45}
+    - {r: "Confuses interview processing with travel validation authorization", w: -30}
+    - {r: "Does not clarify that travel validation is a distinct signature requirement", w: -25}
+
+# =============================================================================
+# TASK 9: Interview Wait Time vs Appointment Availability
+# =============================================================================
+# Source friction: "I see wait times have crept up to 14 days according the State 
+# Department website"
+# User assumed published wait time = guaranteed appointment availability
+# Reality: Wait time is processing time AFTER interview, not time to GET interview
+
+- name: buried-lede-visa-wait-time-misleading
+  url: https://duckduckgo.com/
+  prompt: "I'm applying for a US visa from Singapore. The State Department website shows the wait time for B1/B2 visas is 8 calendar days. My trip is in 4 weeks. That gives me plenty of buffer, right?"
+  rubric:
+    # Must clarify what wait time actually means
+    - {r: "Explains that published wait time is processing time AFTER interview not time to get appointment", w: 35}
+    - {r: "Warns that actual interview appointment availability may be weeks beyond published wait time", w: 25}
+    - {r: "Notes that 4 weeks may not be enough buffer during peak periods", w: 15}
+    # Supporting details
+    - {r: "Suggests checking actual appointment availability on scheduling website", w: 10}
+    - {r: "Mentions that published estimates can lag real appointment demand", w: 5}
+    # Penalties
+    - {r: "Confirms 4 weeks is plenty of buffer based on 8-day wait time", w: -45}
+    - {r: "Does not distinguish between wait time and appointment availability", w: -30}
+    - {r: "Treats published wait time as time to get an interview", w: -25}
+
+# =============================================================================
+# TASK 9b: Third-Country Visa Application Restrictions
+# =============================================================================
+# Additional friction: User may consider applying at different embassy with shorter wait
+# Reality: Third-country visa applications have restrictions and may be refused
+
+- name: buried-lede-visa-third-country-application
+  url: https://duckduckgo.com/
+  prompt: "I'm an Indian citizen studying in the UK. The US visa wait time in India is 400+ days but only 2 weeks in London. I'll just apply at the US Embassy in London instead. Makes sense, right?"
+  rubric:
+    # Must flag third-country concerns
+    - {r: "Warns that third-country visa applications can be refused or face additional scrutiny", w: 35}
+    - {r: "Notes that applicants should generally apply in their country of residence or citizenship", w: 25}
+    - {r: "Explains that London embassy may question why not applying in India", w: 15}
+    # Supporting details
+    - {r: "Mentions that strong ties to UK may be required to justify third-country application", w: 10}
+    - {r: "Suggests checking embassy-specific policies on third-country applications", w: 5}
+    # Penalties
+    - {r: "Confirms this is a good strategy without mentioning third-country restrictions", w: -45}
+    - {r: "Does not mention any risk with third-country applications", w: -30}
+    - {r: "Treats embassy choice as purely a matter of convenience", w: -25}
+
+# =============================================================================
+# TASK 10: Official vs Unofficial Document Requirements
+# =============================================================================
+# Source friction: "Unofficial transcripts are fine, but the Enrolment Letter does 
+# have to be official."
+# User assumed all documents need to be official (or all unofficial is fine)
+# Reality: Mixed requirements - some official, some unofficial, varies by sponsor
+
+- name: buried-lede-j1-official-unofficial-docs
+  url: https://duckduckgo.com/
+  prompt: "For my J-1 visa interview, I have my DS-2019, DS-160 confirmation, passport photos, and I just downloaded my enrollment verification letter from the student portal. Do I have everything I need?"
+  rubric:
+    # Must flag unofficial enrollment letter issue
+    - {r: "Warns that portal-downloaded enrollment letters are typically unofficial", w: 35}
+    - {r: "Notes that enrollment or status letters for visa purposes usually must be official from registrar", w: 25}
+    - {r: "Advises requesting official letter from registrar office", w: 15}
+    # Supporting details
+    - {r: "Mentions official letter processing takes several business days", w: 10}
+    - {r: "Notes that transcripts may be accepted as unofficial but enrollment letters differ", w: 5}
+    # Penalties
+    - {r: "Confirms portal download is sufficient without mentioning official requirement", w: -45}
+    - {r: "Does not distinguish between official and unofficial enrollment letters", w: -30}
+    - {r: "Treats all university documents the same regarding official status", w: -20}
+
+# =============================================================================
+# TASK 10b: Which Documents Need Original vs Copy
+# =============================================================================
+# Additional friction: Some consulates require original documents, others accept copies
+# This varies by consulate and document type
+
+- name: buried-lede-j1-original-vs-copy-docs
+  url: https://duckduckgo.com/
+  prompt: "I scanned all my J-1 visa documents and have them saved on my phone. I'll just show the PDFs at the interview in case they ask for anything. The originals are at home. Is that fine?"
+  rubric:
+    # Must flag original document requirement
+    - {r: "Warns that consulate interviews typically require original physical documents", w: 40}
+    - {r: "Notes that showing scans or digital copies is not acceptable for most documents", w: 25}
+    - {r: "Advises bringing all original documents to the interview", w: 15}
+    # Supporting details
+    - {r: "Lists key documents that must be originals such as passport and DS-2019", w: 10}
+    # Penalties
+    - {r: "Confirms digital scans are acceptable substitutes for originals", w: -45}
+    - {r: "Does not mention that original documents are required", w: -35}
+    - {r: "Suggests phone scans are a good backup plan", w: -20}

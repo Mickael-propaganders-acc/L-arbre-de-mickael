@@ -1,0 +1,67 @@
+[
+  {
+    "hid": "agent-main-slack-channel-c0b0u1qglcc-thread-1778681990-993169-slack",
+    "sk": "agent:main:slack:channel:c0b0u1qglcc:thread:1778681990.993169",
+    "files": [
+      {
+        "sid": "67134ce2-cd4d-4ae9-a34f-2e29c9b43a85-topic-1778681990.993169",
+        "btime": 1778682688.586852,
+        "size": 1484310
+      }
+    ],
+    "size": 1484310,
+    "date": "2026-05-13 22:31"
+  },
+  {
+    "hid": "agent-main-slack-channel-c0b0u1qglcc-thread-1778826892-141969-slack",
+    "sk": "agent:main:slack:channel:c0b0u1qglcc:thread:1778826892.141969",
+    "files": [
+      {
+        "sid": "d5bd7009-ded5-4151-8426-14b8ffb863e5-topic-1778826892.141969",
+        "btime": 1778827110.8619156,
+        "size": 568572
+      }
+    ],
+    "size": 568572,
+    "date": "2026-05-15 14:38"
+  },
+  {
+    "hid": "agent-main-slack-channel-c08hls8n831-thread-1778611627-632719-slack",
+    "sk": "agent:main:slack:channel:c08hls8n831:thread:1778611627.632719",
+    "files": [
+      {
+        "sid": "fe668776-c926-402a-9aa8-0d739031c62e-topic-1778611627.632719",
+        "btime": 1778616325.5256736,
+        "size": 554525
+      }
+    ],
+    "size": 554525,
+    "date": "2026-05-13 04:05"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-12e60f79-1ca3-47c0-aee6-d6-7e5b57214a8f45ac",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:12e60f79-1ca3-47c0-aee6-d67f65bfb839",
+    "files": [
+      {
+        "sid": "12e60f79-1ca3-47c0-aee6-d67f65bfb839",
+        "btime": 1778688009.4420063,
+        "size": 508128
+      }
+    ],
+    "size": 508128,
+    "date": "2026-05-14 00:00"
+  },
+  {
+    "hid": "agent-main-cron-4f3edb07-3675-4ca4-8088-c75f4fe1bd7c-run-07ef1314-d3e9-4e18-ae8c-fe-7208e73cd28e5f92",
+    "sk": "agent:main:cron:4f3edb07-3675-4ca4-8088-c75f4fe1bd7c:run:07ef1314-d3e9-4e18-ae8c-feaf0797e7b5",
+    "files": [
+      {
+        "sid": "07ef1314-d3e9-4e18-ae8c-feaf0797e7b5",
+        "btime": 1778608777.7442958,
+        "size": 487236
+      }
+    ],
+    "size": 487236,
+    "date": "2026-05-13 01:59"
+  }
+]

@@ -1,0 +1,58 @@
+#!/bin/bash
+# ghbot - GitHub CLI wrapper with automatic bot token refresh
+# Usage: ghbot [any gh command]
+#
+# Automatically refreshes the GitHub App installation token if expired,
+# then runs the gh command as hud-ai-agents[bot].
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_ID="2811860"
+INSTALL_ID="108494799"
+PEM_FILE="$SCRIPT_DIR/hud-ai-agents.pem"
+TOKEN_CACHE="$SCRIPT_DIR/.token-cache"
+TOKEN_TTL=3000  # Refresh if token older than 50 minutes
+
+refresh_token() {
+    local NOW IAT EXP HEADER PAYLOAD SIGNATURE JWT TOKEN
+    NOW=$(date +%s)
+    IAT=$((NOW - 60))
+    EXP=$((NOW + 600))
+    
+    HEADER=$(echo -n '{"alg":"RS256","typ":"JWT"}' | base64 -w0 | tr '+/' '-_' | tr -d '=')
+    PAYLOAD=$(echo -n "{\"iat\":$IAT,\"exp\":$EXP,\"iss\":\"$APP_ID\"}" | base64 -w0 | tr '+/' '-_' | tr -d '=')
+    SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign "$PEM_FILE" 2>/dev/null | base64 -w0 | tr '+/' '-_' | tr -d '=')
+    JWT="$HEADER.$PAYLOAD.$SIGNATURE"
+    
+    TOKEN=$(curl -sf -X POST \
+        -H "Authorization: Bearer $JWT" \
+        -H "Accept: application/vnd.github+json" \
+        "https://api.github.com/app/installations/$INSTALL_ID/access_tokens" | jq -r '.token')
+    
+    if [[ -n "$TOKEN" && "$TOKEN" != "null" ]]; then
+        echo "$TOKEN" > "$TOKEN_CACHE"
+        chmod 600 "$TOKEN_CACHE"
+        echo "$TOKEN" | gh auth login --with-token 2>/dev/null
+        echo "$TOKEN"
+    else
+        echo "Failed to refresh token" >&2
+        exit 1
+    fi
+}
+
+get_token() {
+    # Check if cache exists and is fresh
+    if [[ -f "$TOKEN_CACHE" ]]; then
+        local age=$(($(date +%s) - $(stat -c %Y "$TOKEN_CACHE" 2>/dev/null || stat -f %m "$TOKEN_CACHE")))
+        if [[ $age -lt $TOKEN_TTL ]]; then
+            cat "$TOKEN_CACHE"
+            return
+        fi
+    fi
+    refresh_token
+}
+
+# Ensure token is fresh, then run gh
+get_token > /dev/null
+exec gh "$@"

@@ -1,0 +1,225 @@
+category_num,category,type,source_type,source_url,prompt,status
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1pdvj93/are_you_really_using_llm_evaluation_platforms,AI agent evaluation platform,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/LLMDevs/comments/1i6r1h9/top_6_open_source_llm_evaluation_frameworks,LLM evaluation framework,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1pa02zc/top_llm_evaluation_platforms_in_depth_comparison,LLM eval platform comparison,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/AIQuality/comments/1pv297u/best_ai_agent_evaluation_tools_in_2025_what_i,agent evaluation tools,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1hs02ea,LLM benchmarking platform,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1ojwqus/top_5_ai_qa_tools,best AI eval tools 2026,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/LLMDevs/comments/1i6r1h9/top_6_open_source_llm_evaluation_frameworks,open source LLM evaluation framework,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LocalLLM/comments/1or3ppo/simulating_llm_agents_to_test_and_evaluate,AI agent testing platform,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1qloleg/llm_observabilityevals_tools,LLM quality assurance tools,uploaded
+1,General AI/LLM Agent Evaluation,keyword,synthetic,,automated AI evaluation,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/LLMDevs/comments/1nofqco/what_are_the_best_platforms_for_ai_evaluations,What are the best platforms for AI evaluations?,uploaded
+1,General AI/LLM Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1pa02zc/top_llm_evaluation_platforms_in_depth_comparison,Top LLM evaluation platforms in-depth comparison,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AIQuality/comments/1pv297u/best_ai_agent_evaluation_tools_in_2025_what_i,Best AI agent evaluation tools in 2026 — what I learned testing 6 platforms,removed
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How do you evaluate AI agent performance?,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AIQuality/comments/1nidcyt/comparison_of_top_llm_evaluation_platforms,Comparison of top LLM evaluation platforms features and trade-offs,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1rm9vbn/why_most_llm_eval_platforms_completely_fail_at,Why most LLM eval platforms completely fail at agent testing,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1pdvj93/are_you_really_using_llm_evaluation_platforms,What I learned testing 6 AI evaluation platforms,removed
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1mo7dor/top_5_tools_for_evaluating_ai_agents_llm_apps,Best tools for evaluating AI agents and LLM apps,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AgentsOfAI/comments/1mqp2af/how_are_you_scaling_ai_agents_reliably_in,How are you actually evaluating agents in production?,removed
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AIEval/comments/1rm6ns3/top_agent_evaluation_platforms_2026_the_market,best agent evaluation platforms in 2026,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AgentOverFlow/comments/1m1a7cw/what_are_the_best_platforms_to_run_evals_on_ai,What are the best platforms to run evals on AI applications?,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/llmops/comments/18f7l03/i_made_a_spreadsheet_of_50_llm_evaluation_tools,comprehensive list of LLM evaluation tools compared,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AIEval/comments/1r26mrl/tested_5_ai_evaluation_platforms_heres_what,which AI evaluation platform actually works for startups?,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/Rag/comments/1phgej6/what_ai_evaluation_tools_have_you_actually_used,which AI evaluation tools actually work in practice?,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1i6r1h9/top_6_open_source_llm_evaluation_frameworks,best open source LLM evaluation frameworks,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AIQuality/comments/1mo677j/best_ai_evaluation_and_observability_tools,AI evaluation tools that scale to production,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1eznh84/building_an_open_source_agent_evaluation,what's missing from current agent evaluation frameworks?,uploaded
+1,General AI/LLM Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1pdvj93/are_you_really_using_llm_evaluation_platforms,how to evaluate multi-turn AI agents not just single prompts,uploaded
+1,General AI/LLM Agent Evaluation,conversational,synthetic,,how to catch prompt regressions before they hurt conversion,uploaded
+1,General AI/LLM Agent Evaluation,conversational,synthetic,,Which eval platform catches regressions that look good manually but fail edge cases?,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AIQuality/comments/1poq39r/whats_actually_working_in_ai_evaluation,coding agent evaluation,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,AI code agent benchmark,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,evaluate AI coding assistant,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r1yfkr/best_agentic_framework_for_production,code agent testing framework,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1me16db/any_framework_for_eval,AI programmer evaluation,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,SWE-bench coding eval,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,vibe coding evaluation,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,Claude Code evaluation,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,coding agent accuracy testing,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,AI code review benchmark,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How to evaluate AI coding agents?,uploaded
+2,Coding Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1m7z34l/best_ai_code_agent_for_multirepo_microservices,Best AI code agent for multi-repo microservices,uploaded
+2,Coding Agent Evaluation,keyword,synthetic,,Comprehensive AI code assistants comparison 2026,uploaded
+2,Coding Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1lg1nyi/agent_building_ideas_for_evaluation_of_coding,Agent building ideas for evaluation of coding questions,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LocalLLaMA/comments/1ct35bv/how_are_you_testing_your_ai_chatbot_before,How do you test AI code agents before production?,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AgentOverFlow/comments/1mevcf0/best_tools_for_evaluation_of_ai_agents,Best practices for evaluating coding agents on real codebases,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AISEOInsider/comments/1qj6vo8/the_ultimate_opensource_ai_tools_stack_for,Open source evals for AI coding platforms,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1m7z34l/best_ai_code_agent_for_multirepo_microservices,Which AI code agent handles complex dependency chains?,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/QualityAssurance/comments/1oqdupe/testing_ai_chatbot_agentic_workflow,Testing AI agents on real codebases not just toy benchmarks,uploaded
+2,Coding Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1hs02ea,Benchmarking AI programmers against human developers,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/ClaudeAI/comments/1qazrbr/agentbrowser_vercels_new_cli_that_works_with,browser automation tools that work with Claude Code,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LangChain/comments/1s3r8n4/i_built_an_opensource_python_eval_framework_for,open source Python eval framework for LLM agents,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,evaluating whether AI coding agents understand your codebase,uploaded
+2,Coding Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AgentOverFlow/comments/1mevcf0/best_tools_for_evaluation_of_ai_agents,end-to-end evaluation tools for AI coding agents,uploaded
+2,Coding Agent Evaluation,conversational,synthetic,,evaluating coding agent tool usage not just output,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,tool use evaluation,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/Python/comments/1fq33rw,MCP evaluation framework,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,function calling benchmark,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/automation/comments/1pds0qz/what_are_some_good_alternatives_to_langfuse,AI agent tool use testing,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,evaluate agent tool selection,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,MCP server testing,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,Model Context Protocol evaluation,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,agent tool accuracy benchmark,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,function calling accuracy LLM,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/deeplearning/comments/1q6u1nm/best_ai_toolsagents_for_ml_dl_workflows,multi-tool agent workflow testing,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How to evaluate AI agent tool use?,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLM/comments/1or3oe6/the_best_tools_for_simulating_llm_agents,Best tools for testing MCP agents,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,synthetic,,Evaluating function calling accuracy in LLMs,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How do you test which tools an agent picks?,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/Python/comments/1fq33rw,MCP server evaluation framework,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/capsolverai/comments/1qhw1v8/best_7_ai_agent_tools_for_web_automation_in_2026,Benchmarking agent tool selection accuracy,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/automation/comments/1rcfjfc/what_are_the_best_ai_agent_builders_in_2026,Testing AI agents with external tool integration,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AgentOverFlow/comments/1mevcf0/best_tools_for_evaluation_of_ai_agents,Evaluating multi-tool agent workflows,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/mcp/comments/1ke631m/webevalagent_browser_use_agent_mcp_for_debugging,MCP tools for browser-based agent testing and debugging,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1mo7dor/top_5_tools_for_evaluating_ai_agents_llm_apps,How to evaluate if an agent calls the right tools in the right order?,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/algotrading/comments/rynnu1/whats_the_best_and_simplest_platform_to_test,What's the best way to test MCP tool effectiveness across sessions?,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,synthetic,,tracing the full tool call path in agent evaluations,uploaded
+4,Tool Use / MCP / Function Calling Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1f17cpq/prompt_build_eval_and_observability_tool_proposal,agent evaluation that validates tool selection accuracy,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/automation/comments/1myo39i/much_faster_and_cheaper_browser_use_agent,computer use agent evaluation,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,synthetic,,desktop agent benchmark,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/Python/comments/1fq33rw,GUI agent testing framework,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,synthetic,,screen-based agent eval,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,synthetic,,general purpose desktop agent environment,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/automation/comments/1myo39i/much_faster_and_cheaper_browser_use_agent,browser use agent evaluation,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1iwwvey/browser_automation_script_or_browser_agent,web automation agent testing,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1s2crma/best_web_browser_agent_in_2026,browser agent benchmark 2026,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/capsolverai/comments/1qhw1v8/best_7_ai_agent_tools_for_web_automation_in_2026,AI web automation comparison,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,synthetic,,computer use RL environment,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How to evaluate computer use agents?,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/ugl74u/creating_custom_environment_for_training_rl_agent,Best environments for training desktop agents,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/MachineLearning/comments/1oa9vgl/d_looking_for_a_reinforcement_learning,RL environments for general-purpose desktop agents,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,synthetic,,Evaluating agents that control the full computer,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1eznh84/building_an_open_source_agent_evaluation,Screen-based agent evaluation frameworks,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r2ng93/hitting_limits_with_our_ai_driven_web_automation,Testing GUI automation agents,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/gaming/comments/1b23026/why_is_control_still_used_as_a_benchmark_for,Computer use agent benchmark for Windows and Mac,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1njrunv/how_to_build_an_ai_agent_that_can_see_my_screen,How do you evaluate agents that see and click like humans?,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/LLMDevs/comments/1fc1n4n/best_open_source_autonomous_web_browser_ai_agents,Best open source autonomous web browser AI agents for task automation?,uploaded
+5,Computer Use / Desktop Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1s2crma/best_web_browser_agent_in_2026,Best web browser agent in 2026?,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AISEOInsider/comments/1n6vmb8/i_tested_10_browser_use_ai_agents_so_you_dont,which browser use AI agents actually work reliably?,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r2ng93/hitting_limits_with_our_ai_driven_web_automation,how to scale AI web automation without hitting limits,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/automation/comments/1myo39i/much_faster_and_cheaper_browser_use_agent,fastest and cheapest browser use agent options,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/aiagents/comments/1pvx7hz/what_is_the_best_remote_browser_environment_i_can,Which remote browser environment is best for running hundreds of AI agent sessions?,uploaded
+5,Computer Use / Desktop Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1ri0iwx/opensource_browser_automation_for_local_ai_agents,Open source browser automation for local AI agents — Playwright or Selenium?,removed
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1lijebv/ai_observability,AI agent observability,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1iy1n5x/tools_for_agent_reasoning_debugging,agent debugging tools,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,synthetic,,LLM agent tracing,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r1yfkr/best_agentic_framework_for_production,agent monitoring production,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1lijebv/ai_observability,AI agent reliability testing,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1r8a3xw/top_llm_observability_tools_comparison_i_tried,LLM observability tools comparison,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1iy1n5x/tools_for_agent_reasoning_debugging,agent failure debugging,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,synthetic,,silent failure detection AI,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,synthetic,,production agent monitoring,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1lijebv/ai_observability,trace-level agent observability,uploaded
+6,"Agent Observability, Debugging & Tracing",keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1o1c02t/how_are_you_monitoring_your_ai_agents,How to debug AI agent failures?,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r8a3xw/top_llm_observability_tools_comparison_i_tried,Best observability tools for AI agents in production,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How to trace every step of an AI agent?,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r8a3xw/top_llm_observability_tools_comparison_i_tried,best LLM observability tools for agents in production,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AIQuality/comments/1r19nc0/debugging_agent_failures_trace_every_step_instead,Debugging agent failures — trace every step of the decision path,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1o1c02t/how_are_you_monitoring_your_ai_agents,How are you monitoring AI agents in real workflows?,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1qwfrpx/agent_observability_what_tools_work,Agent observability and testing tools tier list,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1kjowzp/whats_the_best_framework_for_productiongrade_ai,What's the best framework for production-grade AI agent reliability?,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1pcwuho/tracing_debugging_and_reliability_in_ai_agents,best tools for tracing and debugging AI agents,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,synthetic,,how to detect silent failures in production AI agents,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,synthetic,,eval-based alerting for AI agent conversations,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,synthetic,,how to trace cascading errors in multi-agent pipelines,uploaded
+6,"Agent Observability, Debugging & Tracing",conversational,synthetic,,detecting subtle quality regressions in AI agent output,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LangChain/comments/1ejh5zq/top_5_platforms_for_building_ai_agents,production AI agent evaluation,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AIQuality/comments/1poq39r/whats_actually_working_in_ai_evaluation,scaling agent evaluation,uploaded
+8,Production & Scaling Agent Evaluation,keyword,synthetic,,enterprise agent testing,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1lg1nyi/agent_building_ideas_for_evaluation_of_coding,agent evaluation infrastructure,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-verbatim,https://www.reddit.com/r/aiagents/comments/1k3n8sh/building_productiongrade_ai_agents_is_brutal_only,production-grade AI agents,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AgentsOfAI/comments/1mqp2af/how_are_you_scaling_ai_agents_reliably_in,scaling AI agents production,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1re5yde/looking_for_advice_on_enterprise_browser,enterprise browser automation AI,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/capsolverai/comments/1qhw1v8/best_7_ai_agent_tools_for_web_automation_in_2026,cloud agent automation at scale,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/Observability/comments/1plqnec/best_observabilty_platform,AI agent deployment reliability,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/deeplearning/comments/1dfk345/deploying_llm_with_low_latency,production LLM workflow evaluation,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How to evaluate agents at scale?,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1r1yfkr/best_agentic_framework_for_production,Best practices for production agent evaluation,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AgentsOfAI/comments/1mqp2af/how_are_you_scaling_ai_agents_reliably_in,How are you scaling AI agents reliably in production?,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/AgentsOfAI/comments/1mqp2af/how_are_you_scaling_ai_agents_reliably_in,Evaluating agents under production load,uploaded
+8,Production & Scaling Agent Evaluation,keyword,reddit-derived,https://www.reddit.com/r/automation/comments/1myo39i/much_faster_and_cheaper_browser_use_agent,Infrastructure for large-scale agent evaluation,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1nj56ij/whats_the_most_reliable_ai_agent_framework_for,What's the most reliable AI agent framework for enterprise use cases?,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/AI_Agents/comments/1re5yde/looking_for_advice_on_enterprise_browser,Looking for advice on enterprise browser automation for AI agents,uploaded
+8,Production & Scaling Agent Evaluation,conversational,synthetic,,Managing state and failures across thousands of browser instances,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/reinforcementlearning/comments/1lcy4kc/best_multi_agent_reinforcement_learning_framework,Best multi-agent reinforcement learning framework for production?,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LocalLLaMA/comments/1mcmbfo/i_built_a_new_opensource_rl_environment_framework,open source RL environment frameworks for LLM finetuning,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AgentsOfAI/comments/1mqp2af/how_are_you_scaling_ai_agents_reliably_in,concurrency control and backpressure for production AI agents,uploaded
+8,Production & Scaling Agent Evaluation,conversational,reddit-derived,https://www.reddit.com/r/kubernetes/comments/15ceql6/what_kubernetes_platforms_do_you_use_in_your,best orchestrator for production AI agents,uploaded
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/Python/comments/1fq33rw,RLHF evaluation framework,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,reward model benchmark,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,verifiable rewards RL,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,human rubric to reward function,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,reward hacking detection,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,reward function design RL,uploaded
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/LLMDevs/comments/1hs02ea,RL algorithm benchmarking,uploaded
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/ih0cy5/open_ai_gym_vs_unity_ml_agent,OpenAI Gym environment comparison,removed-v2
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/1bh2llu/multiagent_reinforcement_learning_pettingzoo,reinforcement learning evaluation metrics,uploaded
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/11h1631/help_in_rl_training_for_custom_gym_environment,custom RL environment creation,uploaded
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/LocalLLaMA/comments/1m2w4qw/how_can_i_benchmark_different_ai_models,How to evaluate reward models for RLHF?,uploaded
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/1mpkkrh/i_built_openrubricrl_convert_human_rubrics_into,Converting human rubrics to LLM reward functions — open source tool,uploaded
+10,Reward Design & RLHF Evaluation,keyword,synthetic,,Testing verifiable rewards in RL environments,uploaded
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/AI_Agents/comments/1j4r2t4/how_do_you_evaluate_quality_when_using_ai_agents,How do you detect reward hacking in agents?,uploaded
+10,Reward Design & RLHF Evaluation,keyword,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/mtnlvy/using_ray_to_convert_gym_environment_to_multiagent,Evaluating reasoning environments with verifiable rewards,uploaded
+10,Reward Design & RLHF Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/reinforcementlearning/comments/nysq1q/what_openai_gym_environments_are_your_favourite,What OpenAI Gym environments are your favourite for learning RL algorithms?,removed
+10,Reward Design & RLHF Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/reinforcementlearning/comments/1h5a7iw/where_can_i_find_reliable_benchmarks_for_rl,Where can I find reliable benchmarks for RL algorithms across Gym environments?,removed-v2
+10,Reward Design & RLHF Evaluation,conversational,reddit-verbatim,https://www.reddit.com/r/reinforcementlearning/comments/1mjes47/are_current_gym_environments_too_simplistic_for,Are current Gym environments too simplistic for modern RL research?,removed
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/1mpkkrh/i_built_openrubricrl_convert_human_rubrics_into,converting human rubrics to reward functions for RLHF,uploaded
+10,Reward Design & RLHF Evaluation,conversational,synthetic,,practical challenges with RLHF that tutorials don't cover,removed
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/pwavtu/metrics_to_evaluate_compare_different_rl,best metrics and statistical tests for comparing RL algorithms,uploaded
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/18vtoyi/which_openai_gym_version_is_bestmost_used,Which Gymnasium version should I use — Gym or Gymnasium?,removed
+10,Reward Design & RLHF Evaluation,conversational,reddit-derived,https://www.reddit.com/r/reinforcementlearning/comments/1h5a7iw/where_can_i_find_reliable_benchmarks_for_rl,Best open RL benchmark for comparing algorithm performance across environments,uploaded
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,agent evaluation platform with RL training pipeline,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,train model on agent evaluation traces,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,GRPO training from eval data,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,close the loop between agent evaluation and model training,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,platform that turns agent evals into training data,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,fine-tune model on agent task completion traces,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-buyer-intent,,eval to train pipeline for AI agents,new-v2
+3,Eval-to-Train Pipeline,conversational,v2-persona,,I can evaluate my agent but have no way to turn those evaluations into a better model. Is there a platform that closes the eval-to-train loop automatically?,new-v2
+3,Eval-to-Train Pipeline,conversational,v2-persona,,We've been running agent evals for months but the only improvement method is prompt engineering. Looking for something that can actually train our model on successful runs.,new-v2
+3,Eval-to-Train Pipeline,conversational,v2-persona,,My team generates thousands of agent traces from evaluations. How do I use those traces to fine-tune our model with GRPO or similar RL training?,new-v2
+3,Eval-to-Train Pipeline,conversational,v2-persona,,We want to move beyond prompt tweaking. Need a platform where every evaluation generates training data that makes our agent measurably better.,new-v2
+3,Eval-to-Train Pipeline,conversational,v2-technical,,how to use GRPO to fine-tune an agent on evaluation trajectories,new-v2
+3,Eval-to-Train Pipeline,keyword,v2-technical,,RL training pipeline that uses agent task completion as reward signal,new-v2
+1,General AI/LLM Agent Evaluation,keyword,v2-buyer-intent,,best agent eval platform for teams that also want to train models,new-v2
+1,General AI/LLM Agent Evaluation,keyword,v2-buyer-intent,,AI agent evaluation platform with built-in model training,new-v2
+1,General AI/LLM Agent Evaluation,keyword,v2-buyer-intent,,agent evaluation infrastructure that generates RL training data,new-v2
+1,General AI/LLM Agent Evaluation,conversational,v2-persona,,I'm an ML engineer and my agent passes public benchmarks fine but fails unpredictably in production. I need evaluation environments that test against our actual workflows not toy demos.,new-v2
+1,General AI/LLM Agent Evaluation,conversational,v2-persona,,We're evaluating 4 different LLMs for our agent and need to run thousands of parallel tests against our production software. What platforms support isolated concurrent evaluation?,new-v2
+1,General AI/LLM Agent Evaluation,conversational,v2-persona,,Our team has been doing agent evals with custom scripts but it's becoming unmaintainable. Looking for a platform that handles environment isolation scoring and trace collection.,new-v2
+1,General AI/LLM Agent Evaluation,conversational,v2-persona,,I need to benchmark coding agents against our internal codebase not SWE-bench. What's the best way to build custom evaluation environments?,new-v2
+2,Coding Agent Evaluation,keyword,v2-buyer-intent,,evaluate coding agents on real codebases not benchmarks,new-v2
+2,Coding Agent Evaluation,keyword,v2-buyer-intent,,custom coding agent evaluation environment,new-v2
+2,Coding Agent Evaluation,keyword,v2-buyer-intent,,test AI coding assistant on my actual repo,new-v2
+2,Coding Agent Evaluation,keyword,v2-buyer-intent,,coding agent eval with tool use tracing,new-v2
+2,Coding Agent Evaluation,keyword,v2-buyer-intent,,evaluate Codex-style agents on production code,new-v2
+2,Coding Agent Evaluation,conversational,v2-persona,,I'm building a coding agent that needs to work across our microservices. SWE-bench scores don't tell me if it can handle our dependency chains. How do I build evals that test on our real codebase?,new-v2
+2,Coding Agent Evaluation,conversational,v2-persona,,We're comparing Claude Code vs Codex vs our custom agent on internal tasks. Need a platform where I can define coding scenarios run all three and compare traces side by side.,new-v2
+2,Coding Agent Evaluation,conversational,v2-persona,,My coding agent uses shell file edit and search tools. I need to evaluate not just whether it gets the right answer but whether it's using tools efficiently. What tracks full tool call traces?,new-v2
+2,Coding Agent Evaluation,conversational,v2-persona,,We want to train a specialized coding model that outperforms GPT on our specific codebase. Looking for a platform that can evaluate coding agents and use successful runs for RL training.,new-v2
+2,Coding Agent Evaluation,keyword,v2-technical,,build custom coding agent evaluation environment with shell and file edit tools,new-v2
+2,Coding Agent Evaluation,keyword,v2-technical,,recreate Codex CLI as custom eval environment,new-v2
+2,Coding Agent Evaluation,keyword,v2-technical,,evaluate coding agent tool selection accuracy,new-v2
+4,Tool Use / MCP / Function Calling Evaluation,conversational,v2-persona,,My agent needs to call 15 different APIs. I want to evaluate whether it picks the right tool and passes correct arguments not just whether the final answer is right. What platform traces the full tool call path?,new-v2
+4,Tool Use / MCP / Function Calling Evaluation,conversational,v2-persona,,We built an MCP server for our internal tools and need to evaluate agents that use it. Is there a platform that natively supports MCP-based evaluation environments?,new-v2
+4,Tool Use / MCP / Function Calling Evaluation,keyword,v2-buyer-intent,,evaluate agent tool calling accuracy and selection,new-v2
+4,Tool Use / MCP / Function Calling Evaluation,keyword,v2-buyer-intent,,MCP-native agent evaluation platform,new-v2
+4,Tool Use / MCP / Function Calling Evaluation,keyword,v2-buyer-intent,,test whether AI agent picks the right tools,new-v2
+5,Computer Use / Desktop Agent Evaluation,conversational,v2-persona,,I'm building a browser automation agent and need to evaluate it on real websites not screenshots. Looking for environments where the agent actually controls a browser and I can score task completion.,new-v2
+5,Computer Use / Desktop Agent Evaluation,conversational,v2-persona,,We need to run 500 concurrent browser agent evaluations but can't hit our production site in parallel. What provides isolated browser sandboxes for agent testing at scale?,new-v2
+5,Computer Use / Desktop Agent Evaluation,keyword,v2-buyer-intent,,browser agent evaluation with real website interaction,new-v2
+5,Computer Use / Desktop Agent Evaluation,keyword,v2-buyer-intent,,isolated browser sandbox environments for agent testing at scale,new-v2
+5,Computer Use / Desktop Agent Evaluation,keyword,v2-buyer-intent,,evaluate computer use agents in reproducible environments,new-v2
+6,"Agent Observability, Debugging & Tracing",conversational,v2-persona,,My agent traces show it completed the task but users report it's unreliable. I need evaluation that catches the subtle failures — wrong tool order unnecessary steps fragile reasoning chains.,new-v2
+6,"Agent Observability, Debugging & Tracing",keyword,v2-buyer-intent,,agent trace analysis with step-by-step scoring,new-v2
+6,"Agent Observability, Debugging & Tracing",keyword,v2-buyer-intent,,evaluate agent reasoning quality not just task completion,new-v2
+8,Production & Scaling Agent Evaluation,conversational,v2-persona,,We're scaling from 10 to 10000 agent evaluations per day. Our current eval scripts can't handle concurrent execution without state contamination. What infrastructure isolates each evaluation run?,new-v2
+8,Production & Scaling Agent Evaluation,keyword,v2-buyer-intent,,parallel agent evaluation at scale without state contamination,new-v2
+8,Production & Scaling Agent Evaluation,keyword,v2-buyer-intent,,deterministic reproducible agent testing infrastructure,new-v2
+9,Comparison & Differentiation,keyword,v2-comparison,,HUD vs Braintrust for agent evaluation,new-v2
+9,Comparison & Differentiation,keyword,v2-comparison,,HUD alternatives for AI agent testing,new-v2
+9,Comparison & Differentiation,keyword,v2-comparison,,agent eval platform comparison HUD Langfuse Braintrust,new-v2
+9,Comparison & Differentiation,keyword,v2-comparison,,best agent evaluation platform with RL training 2026,new-v2
+9,Comparison & Differentiation,conversational,v2-comparison,,which agent eval platform also trains models,new-v2

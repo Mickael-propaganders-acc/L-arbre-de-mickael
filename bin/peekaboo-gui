@@ -1,0 +1,31 @@
+#!/bin/bash
+# Runs peekaboo in GUI context via launchd (needed for Screen Recording on Sequoia)
+LOG=/tmp/peekaboo-gui.log
+PLIST=~/Library/LaunchAgents/com.peekaboo.gui.plist
+
+# Build the command
+CMD="/opt/homebrew/bin/peekaboo $@ > $LOG 2>&1"
+
+cat > $PLIST << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.peekaboo.gui</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>-c</string>
+        <string>$CMD</string>
+    </array>
+</dict>
+</plist>
+EOF
+
+launchctl unload $PLIST 2>/dev/null
+launchctl load $PLIST 2>/dev/null
+launchctl kickstart gui/$(id -u)/com.peekaboo.gui 2>/dev/null
+sleep 2
+cat $LOG 2>/dev/null
+launchctl unload $PLIST 2>/dev/null

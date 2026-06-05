@@ -1,0 +1,863 @@
+{
+  "jobs": [
+    {
+      "id": "cfc15c38-9712-4708-b851-bbb026af8139",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0abmv03njf:thread:1776031353.752159",
+      "name": "pocket-webhook-processor",
+      "description": "Check for new Pocket AI webhook events and process them (fetch transcript, summarize, notify Minh)",
+      "enabled": true,
+      "createdAtMs": 1776032975778,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 * * * *",
+        "tz": "Asia/Singapore"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check for new Pocket AI webhook events in ~/.openclaw/pocket-webhooks/received/. If there are any JSON files:\n1. Read each file to get the event type and recording ID\n2. For summary.completed or transcription.completed events, fetch the full recording details from the Pocket API: curl -s -H 'Authorization: Bearer <key from op read op://Personal - Safe/ajcq4p4f5737otw2d46uagvrue/credential>' 'https://public.heypocketai.com/api/v1/public/recordings/{recording_id}'\n3. Search for the transcript: curl -s -X POST -H 'Authorization: Bearer <key>' -H 'Content-Type: application/json' -d '{\"query\":\"*\"}' 'https://public.heypocketai.com/api/v1/public/search'\n4. Summarize the key points, action items, and decisions\n5. Post a summary to Slack channel C0ABMV03NJF (carnie-the-carnifex) with the recording title, duration, key points, and action items\n6. Move the processed JSON file to ~/.openclaw/pocket-webhooks/processed/ (create dir if needed)\n\nIf no files are present, respond with just 'No new Pocket events.' and do nothing else.",
+        "model": "hud/claude-sonnet-4-5",
+        "timeoutSeconds": 120
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "lastRunAtMs": 1779649283499,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 20453,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0,
+        "consecutiveSkipped": 0,
+        "lastFailureNotificationDeliveryStatus": "not-requested",
+        "nextRunAtMs": 1779652883486
+      },
+      "updatedAtMs": 1779649303952,
+      "status": "ok"
+    },
+    {
+      "id": "a553be1c-83dd-47b6-9838-a89c438ad1a0",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c08hls8n831:thread:1779477946.197479",
+      "name": "hermes-migration test cron (OpenClaw-Carnie ping)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779649604779,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-24T20:10:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Pre-Hermes-migration test cron. Confirm OpenClaw-Carnie cron infra is alive while Hermes-Lily is being brought up side-by-side. Post a single message to Slack #automations (C0ACD2BU01X) using the message tool with action=send, channel=slack, target=C0ABMV03NJF... wait actually target=C0ACD2BU01X. Message body: ':crab: OpenClaw-Carnie cron heartbeat @ '+(current SGT time)+' SGT. Pre-Hermes-migration test fire. If you see this in #automations, OpenClaw cron is healthy during the bring-up window.'\n\nDo this in one tool call, do not chain investigation. Then end your turn.",
+        "timeoutSeconds": 120
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1779653400000
+      },
+      "updatedAtMs": 1779649604779,
+      "status": "idle"
+    },
+    {
+      "id": "bb6b4766-4b59-4ec2-9ebb-3466b94bb5b8",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0acd2bu01x:thread:1779467128.592259",
+      "name": "Reminder: Tally reimbursements (HUD + Asuka)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779486978718,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-25T02:00:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder (set Fri 2026-05-23 05:56 SGT in #automations): Tally up reimbursements today — HUD ~$6k + Asuka ~$6k. Context: PM auto-promotion landed 2026-05-22, current $4k margin debit, reimbursements landing this week extend backstop stack from ~$15k to ~$27k. Goal is to get both reimbursements moved/settled before they accumulate further. Margin doc reference: hive/investing/2026-05-22-margin-status.md (Backstop Stack section)."
+      },
+      "state": {
+        "nextRunAtMs": 1779674400000
+      },
+      "updatedAtMs": 1779486978718,
+      "status": "idle"
+    },
+    {
+      "id": "4f3edb07-3675-4ca4-8088-c75f4fe1bd7c",
+      "name": "daily-review",
+      "enabled": true,
+      "createdAtMs": 1771801127344,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *",
+        "tz": "Asia/Singapore",
+        "staggerMs": 0
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Read the cron prompt at ehoy/crons/daily-review.md and execute it. Flag immediately if you cannot read this file.",
+        "timeoutSeconds": 1800
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "lastRunAtMs": 1779638400036,
+        "lastStatus": "ok",
+        "lastDurationMs": 1797193,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested",
+        "nextRunAtMs": 1779724800000,
+        "consecutiveSkipped": 0,
+        "lastFailureNotificationDeliveryStatus": "not-requested"
+      },
+      "updatedAtMs": 1779640197229,
+      "status": "ok"
+    },
+    {
+      "id": "74817a1d-4cbb-47cc-932c-fc4a6b3b7a5b",
+      "agentId": "main",
+      "name": "Skill review #626: deep-research-orchestration v1",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779368307106,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-27T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "carnie, time for the 6-day review of the deep-research-orchestration skill (task #626 v1). Reply in thread 1779350732.924789 in #automations.\n\nSkill: ~/.openclaw/workspace/skills/deep-research-orchestration/SKILL.md\nSource artifact: ~/local/ehoy-data/processed/research-reports/exa/2026-05-21-meta-prompt-recursion/\n\nPlease assess:\n1. Did the skill actually get loaded before deep research runs this week? Grep #automations / other channels for Exa Agent calls since 2026-05-21.\n2. Did the pre-launch clarification protocol fire appropriately, or did it under/over-ask?\n3. Were orchestration heuristics applied (single-call vs fanout decisions)? Any cases where the skill was clearly wrong?\n4. Any anti-patterns observed? (section fetishism, over-prescriptive workflows, schema-shaped content, etc.)\n5. Any axes that should have been clarified but weren't, or vice versa?\n6. What needs refinement before v2?\n\nPost review summary back to thread 1779350732.924789 in #automations and decide whether to keep #626 in-progress or close."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1779843600000
+      },
+      "updatedAtMs": 1779368307106,
+      "status": "idle"
+    },
+    {
+      "id": "8f192d48-3cca-4992-9040-c2fce313904f",
+      "name": "Reminder: retry O-1 visa portal + log creds in 1Password (task #682)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779276366522,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-27T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: retry the O-1 visa application portal (was erroring 2026-05-20) and create the 1Password item for the petition.\n\nKey fields to use on the portal:\n• A-Number: N/A (first I-129 — will be assigned at adjudication)\n• Receipt Number: IOE8457308710\n• Address: 1 Lorong 5 Toa Payoh, Singapore 319458 (Gem Residences Tower 1)\n• SEVIS ID: N0035644645\n• J-1 Program Number: P-4-29642\n• Petitioner: Human Union Data Inc (HUD)\n• Service Center: Vermont (Premium Processing)\n• Attorney: Plymouth Street (Olivia Zacks / Katie / Lisa Wehden)\n\nFull task brief: ehoy/tasks/task-files/00000682-o1-portal-retry.md\nOriginal thread: https://menhguin.slack.com/archives/C0ARG5D8G3C/p1779274603307669\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1779843600000
+      },
+      "updatedAtMs": 1779276366522,
+      "status": "idle"
+    },
+    {
+      "id": "c38d938f-9837-41b0-a741-ea51691499e0",
+      "name": "Reminder #00000684: ping Jeffrey re: Exa equity",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779297260033,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-28T02:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh (task #00000684): ping Jeffrey Wang (Exa co-founder) again about that equity investment.\n\nContext: you DMed him on Twitter; he said he'll look into it. Set May 20 in #investing right after Exa announced their $250M Series C @ $2.2B (a16z lead). Secondary/SPV is probably the realistic path now.\n\nOriginal thread: https://menhguin.slack.com/archives/C0AQFD7BC91/p1779296885539859?thread_ts=1779296717.237389&cid=C0AQFD7BC91\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1779933600000
+      },
+      "updatedAtMs": 1779297260033,
+      "status": "idle"
+    },
+    {
+      "id": "d57da6b9-c707-4c33-a132-6dc2ea46f19f",
+      "name": "Reminder #00000672: Sweep of raw data exports",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779098625176,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-28T03:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh (task #00000672): Thursday sweep of raw data exports.\n\nQuick refresh pass on the stale archives:\n• Telegram (last full export Jan 2026 — re-run telegram exporter)\n• Twitter full archive (last Dec 2025 — request new official export)\n• ChatGPT conversations (last Jan 2026 — re-export)\n\nThen decide for each critical gap (Beeper, Pocket AI raw, Slack messages, Gmail, Calendar, Apple Voice Memos): escalate to dedicated task / defer / accept live-API-only. Update architecture/ehoy-data.md freshness dates when done.\n\nFull audit context: https://menhguin.slack.com/archives/C0ACD2BU01X/p1779034764882369?thread_ts=1779034764.882369&cid=C0ACD2BU01X\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1779937200000
+      },
+      "updatedAtMs": 1779292179037,
+      "status": "idle"
+    },
+    {
+      "id": "1ccf4899-322b-4392-a9a5-2897a5816f48",
+      "name": "Reminder: backfill historical health data (#669)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779090688226,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-28T04:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: pull together those historical health forms (past lab reports, dental/vision records, immunization history, mom's ADHD notes if accessible) and we'll file them into the FHIR-aligned chart at hive/health/. Task #00000669 tracks this. Two related tracks to tackle in the same sitting:\n\n1. Historical data backfill — the original ask. Related to #00000667 (genomics deep-dive) — overlap on family-history granularity, prior bloodwork to triangulate against PRS scores, immunization records to resolve the Hep B question.\n\n2. Best-practices audit gaps — see hive/health/best-practices.md 'Chart audit' section for the 8 high-impact gaps where current entries don't yet follow concierge-physician documentation conventions. Two worth deciding on first: (a) attach ICD-10 / SNOMED CT codes to active problems (machine-readable, EHR-importable, ~30 min); (b) family-history metadata polish — current ages for parents/sister, source attribution, per-relative surveillance recommendations (overlap with track 1). Rest are refactor-class changes that need explicit go-ahead.\n\nOriginating thread: https://menhguin.slack.com/archives/C0AQFB1GZ7D/p1778756114339369?thread_ts=1778756114.339369&cid=C0AQFB1GZ7D\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1779940800000
+      },
+      "updatedAtMs": 1779097577345,
+      "status": "idle"
+    },
+    {
+      "id": "bf40cbc4-8ec0-43b7-bcc5-dfc1a07b0039",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0acd2bu01x:thread:1776647494.180859",
+      "name": "Task #628 May 28 deadline — Twitter bookmarks + Supermemory pipeline",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1776650052904,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-28T17:00:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "⏰ Deadline: Task #628 — Twitter bookmarks + Supermemory pipeline.\n\nYou set this deadline Apr 19 (during the OpenClaw/X API announcement). By now you should be back from ICLR (Apr 23-27 Rio) and settled in SG (moved May 1). Context refresh:\n\n• X API owned-reads went live Apr 20 at $0.001/req — bookmarks backfill is effectively free ($1 per 1000).\n• Hybrid architecture planned: official API for owned reads (bookmarks, own posts, likes, lists) + bird for everything else (search, threads, others' tweets).\n• Supermemory eval = #245, CC bookmark patterns = #262 — related.\n• If Apr 21 quick-setup happened, auth/credentials should already be wired; this is just the buildout.\n\nToday's scope: pipeline from X bookmarks → storage → Supermemory (or chosen memory layer) → searchable via agent. Goal is your tweets on AI economies, programmable LLMs, and market views become queryable context for all agents.\n\nIf not done, decide: ship it today, reschedule with reason, or kill the task. Don't just let it drift.\n\nOriginal thread: Slack #automations 1776647494.180859."
+      },
+      "state": {
+        "nextRunAtMs": 1779987600000
+      },
+      "updatedAtMs": 1776650052904,
+      "status": "idle"
+    },
+    {
+      "id": "58ee3a10-af95-4b06-bdf7-33615de14438",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0acd2bu01x:thread:1779584413.818349",
+      "name": "Reminder #00000690: Citrini Research sub decision (pushed +7d)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779615064690,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-31T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh (task #00000690, pushed 1w from 2026-05-24): Subscribe to Citrini Research (Agentic Utilities primer + Citrindex access) — or decide to skip.\n\n📋 Task #00000690 — deferred because of the paywall\n📅 Sunday review: decide sub vs. skip\n🔗 Pairs with #655 SemiAnalysis decision\n\nOriginal thread: https://menhguin.slack.com/archives/C0AQFD7BC91/p1779400098295529?thread_ts=1779399906.174819&cid=C0AQFD7BC91\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1780189200000
+      },
+      "updatedAtMs": 1779615064690,
+      "status": "idle"
+    },
+    {
+      "id": "f5fee960-92d0-449c-8d87-95d2a94e8b2e",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0acd2bu01x:thread:1779589059.120999",
+      "name": "Weekly infra followups (pre-cron review)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779617485660,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-05-31T01:00:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder (set 2026-05-24): weekly infra followups — review BEFORE the 10am weekly update cron fires. Open items:\n\n1. *Docker/OrbStack adoption* — original context: MCP server hosting (esp for Hermes), agent sandboxing, Hermes itself, Honcho/Postgres stateful services, parity with GCP VPSes, self-hosted tools. Recommendation was install OrbStack on Carnie first (M-series friendly, lower overhead than Docker Desktop), keep HA on bare metal. Tonight's BLE crash on launchd-spawned HA strengthens the case for HA Container too (but BLE passthrough is fiddly).\n\n2. *Node version manager* — skipped tonight because of agent-confusion concern. Options: fnm (Rust, just node, well-known since 2019), mise (Rust, multi-language, growing fast), or status quo (re-toggle FDA every brew node upgrade ~quarterly). Decide if accumulated TCC re-grant pain is worth tooling, or stay manual.\n\n3. *HA Python TCC crash* — pre-existing CoreBluetooth NSException in habluetooth/bleak that pre-dated tonight's upgrade. BLE currently broken on Carnie. Either roll back HA core, pin pyobjc/bleak, or move HA to Container.\n\n4. *Skills + packages audit* — was parked behind tonight's perms work. Inventory all sources: brew, taps, npm -g, pip, openclaw skills, MAS, softwareupdate. Identify standardisation candidates.\n\nThread for context: #automations 1779589059.120999."
+      },
+      "state": {
+        "nextRunAtMs": 1780189200000
+      },
+      "updatedAtMs": 1779619876105,
+      "status": "idle"
+    },
+    {
+      "id": "2375f156-2ddc-496d-a0bf-42b7ff36b9d2",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c0acd2bu01x:thread:1779589059.120999",
+      "name": "Weekly update review (Carnie + Behemoth)",
+      "enabled": true,
+      "createdAtMs": 1779620059590,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 0",
+        "tz": "Asia/Singapore"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Weekly update report for Carnie + Behemoth.\n\n*Primary action*: Run `~/.openclaw/workspace/scripts/update-all.sh --dry-run --all` and post a concise diff to #automations as a thread reply (or new message if no active thread). Format: section per host, bullet per category (brew/softwareupdate/skills/HA core).\n\n*Scope is non-exhaustive — err on the side of double-checking.* The script covers brew, softwareupdate, openclaw skills, and HA core pip, but there are MANY other update surfaces that may need attention. Things to actively look for and document if found:\n\n• `npm -g outdated` (global npm packages)\n• `pip list --outdated` outside the HA venv (system Python, other venvs)\n• `gem outdated`, `cargo install --list`, `go install` binaries\n• Mac App Store apps via `mas outdated`\n• Apps with their own updaters (Tailscale, Cursor, 1Password, Docker Desktop/OrbStack if installed, browsers)\n• `tailscale status` version skew between CLI and tailscaled (we hit this last week)\n• `softwareupdate --list` including Rapid Security Responses\n• `openclaw --version` vs latest\n• Container images if Docker/OrbStack is running: `docker images` + check for outdated tags\n• Python ABI/inode changes that may have silently broken TCC perms (check `memory/tcc-inodes.json` for the baseline)\n• CVE check: any noisy security advisories for stuff we run (HA, node, Python deps)\n• Anything in `ehoy/requirements.txt` or other locked dep files\n\n*Document anything noticed outside the script's scope* — even if you can't act on it, surface it in the report under an 'Out of scope, FYI' section so Minh can decide.\n\n*Security flags*: explicitly highlight any update with security implications (CVE mention in release notes, auth/crypto package, daemon binary, kernel/CLT). Mark them with ⚠️.\n\n*UX*: End with 3 Slack buttons via `[[slack_buttons: Approve all:apply_all, Approve Carnie only:apply_local, Skip this week:skip]]`. Do NOT auto-apply — wait for the user button click. On approve, run the corresponding `--apply` variant and report results including TCC sentinel output. If user picks skip or doesn't reply within 24h, that's fine — leave it.\n\n*Be useful, not exhaustive*: if the report is huge, summarize and link/quote selectively. The goal is the user can eyeball it in <30 seconds and approve."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1780192800000
+      },
+      "updatedAtMs": 1779622421808,
+      "status": "idle"
+    },
+    {
+      "id": "e8d949c3-1640-4478-9a0e-578bfce1b18c",
+      "agentId": "main",
+      "name": "weekly-claudesday",
+      "enabled": true,
+      "createdAtMs": 1769610327535,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 0",
+        "tz": "Asia/Singapore"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Read the cron prompt at ehoy/crons/weekly-claudesday.md and execute it. Flag immediately if you cannot read this file."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1780192800000,
+        "lastRunAtMs": 1779588000019,
+        "lastStatus": "ok",
+        "lastDurationMs": 114396,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveSkipped": 0,
+        "lastFailureNotificationDeliveryStatus": "not-requested"
+      },
+      "updatedAtMs": 1779588114415,
+      "status": "ok"
+    },
+    {
+      "id": "4f553532-801e-4a26-b7a8-de94ae4e2eea",
+      "name": "Reminder: check Aranet4 order shipping status",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779092736421,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-06-01T02:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: check whether the Aranet4 CO2 monitor order (Amazon SG #503-2263853-0187055, placed 2026-05-10) has shipped yet. As of 2026-05-18 it was still pre-ship with a delay apology email from Amazon. If still un-shipped after 3+ weeks total: consider cancelling and reordering elsewhere (Lazada / direct from Aranet EU shop with intl shipping), or escalating with Amazon SG support.\n\nOriginal thread: https://menhguin.slack.com/archives/C0ABMV03NJF/p1779092567076979?thread_ts=1778843145.090059&cid=C0ABMV03NJF\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1780279200000
+      },
+      "updatedAtMs": 1779092736421,
+      "status": "idle"
+    },
+    {
+      "id": "e94638c6-13c9-424a-b100-93cfb79c87bb",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c08hls8n831:thread:1779477946.197479",
+      "name": "task-697-frontmatter-refactor-reminder",
+      "description": "Reminder for task #697: general frontmatter refactor in 10 days. Trigger should land 2026-06-03 mid-morning SGT.",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779562789305,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-06-03T02:00:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🦀 Reminder (10d): task #697 — general frontmatter refactor. Today's context: if the OpenClaw→Hermes migration (#693) has landed, the frontmatter (TOOLS.md, MEMORY.md, SOUL.md, IDENTITY.md, USER.md, AGENTS.md) needs to adapt to Hermes conventions. If still in flux, defer with explicit reasoning. Triggered by 2026-05-24 path-migration cleanup that added new TOOLS.md sections (rip-the-bandaid + script-sanity-check heuristics) and a path-migration MEMORY.md entry. Consolidation candidates: (1) script-sanity-check duplicated in TOOLS.md + custom-scripts-and-crons.md — confirm canonical, point the other; (2) path-migration MEMORY.md entry: still relevant or move to log/migration-history.md? (3) Lily-vs-Carnie persona file split if (B) was chosen post-soak. Preserve content per Chesterton's Fence; only restructure when there's a clear win. Cross-ref: #693 (migration parent), #696 (path migration that triggered this), architecture/README.md (the conventions doc)."
+      },
+      "state": {
+        "nextRunAtMs": 1780452000000
+      },
+      "updatedAtMs": 1779562789305,
+      "status": "idle"
+    },
+    {
+      "id": "19538beb-ed60-4df5-b7c2-1ec97b4757b7",
+      "name": "Reminder: Crypto buy round 2 + agentic trading setup (#685)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779363799896,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-06-04T02:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: Crypto buy round 2 + agentic trading flow setup (task #685).\n\nRound 1 (2026-05-21) proved CDC→Arbitrum→HL→spot end-to-end. Round 2 scope:\n• More crypto purchases (HYPE + whatever looks good then)\n• Stand up the agentic harness: HL agent wallet (trade-only), hard caps, Slack approval flow, hyperliquid-python-sdk wired in\n• Consider other exchanges (Bybit, OKX) for cheaper rails\n• Pro tip from round 1: USDC on Solana is FREE to withdraw from CDC; HL accepts native USDC from any CCTP chain — skip Arbitrum's 1 USDC fee.\n\nOriginal thread: https://menhguin.slack.com/archives/C0ACD2BU01X/p1779345567603069?thread_ts=1779345567.603069&cid=C0ACD2BU01X\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1780538400000
+      },
+      "updatedAtMs": 1779363799896,
+      "status": "idle"
+    },
+    {
+      "id": "db8aee0f-8666-4d51-9acb-0268060bc480",
+      "name": "Reminder #00000692: Low-IV screen for derated AI-angle names",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779408772982,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-06-05T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: Set up the low-IV screen (task #00000692). The BAND postmortem showed up to ~77x on Nov $30c — driven by cheap IV + OI ramp + spot move. INTC calls earlier this year were a similar undersized setup. Goal: codify the screen so the next one doesn't get undersized.\n\nReference postmortem: hive/investing/2026-05-22-band-leaps-postmortem.md\nRelated: #690 Citrini sub (should be active by now if subscribed last Sunday), #655 SemiAnalysis.\n\nOriginal thread: https://menhguin.slack.com/archives/C0AQFD7BC91/p1779408708555019?thread_ts=1779399906.174819&cid=C0AQFD7BC91\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1780621200000
+      },
+      "updatedAtMs": 1779408772982,
+      "status": "idle"
+    },
+    {
+      "id": "7854c4a5-c79a-4ffa-bfde-d1ed5a756817",
+      "name": "mobile plan cleanup reminder (#660)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1778508489997,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-06-11T07:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Reminder: it's been a month since the Tello cancel + finance audit. Time to resolve mobile plan messiness — task #660 in todo.csv. Full inventory + decision tree in the task notes (hive/finance, due 2026-06-11). Original Slack thread: https://menhguin.slack.com/archives/C0AQ6B95UJK/p1778490264731209. Open ehoy/tasks/todo.csv and grep '00000660' for context, then verify carrier app(s) for actual plan status and execute the cleanup. Also worth checking by then: did Tello eSIM auto-reclaim the 415 377 8961 number? Did the Airalo $50 refund attempt succeed?"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "C0AQ6B95UJK"
+      },
+      "state": {
+        "nextRunAtMs": 1781161200000
+      },
+      "updatedAtMs": 1778508489997,
+      "status": "idle"
+    },
+    {
+      "id": "14681f0e-0120-492e-b626-030c9eb8fa68",
+      "name": "Monthly: Finance review + investments + crypto (#341, #649)",
+      "enabled": true,
+      "createdAtMs": 1772513385452,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 15 24 * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Read the cron prompt at ehoy/crons/monthly-finance.md and execute it. Flag immediately if you cannot read this file."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1782284400000,
+        "lastRunAtMs": 1779606000021,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 212181,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1,
+        "consecutiveSkipped": 0,
+        "lastError": "⚠️ ✉️ Message failed",
+        "lastDiagnostics": {
+          "summary": "⚠️ ✉️ Message failed",
+          "entries": [
+            {
+              "ts": 1779606212201,
+              "source": "tool",
+              "severity": "warn",
+              "message": "⚠️ ✉️ Message failed"
+            },
+            {
+              "ts": 1779606212202,
+              "source": "agent-run",
+              "severity": "error",
+              "message": "⚠️ ✉️ Message failed"
+            }
+          ]
+        },
+        "lastDiagnosticSummary": "⚠️ ✉️ Message failed",
+        "lastFailureNotificationDeliveryStatus": "not-requested"
+      },
+      "updatedAtMs": 1779606212202,
+      "status": "error"
+    },
+    {
+      "id": "ad2939db-2fc0-4783-b123-ba7757ed394b",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c08hls8n831:thread:1771566475.962729",
+      "name": "Reminder: Dr. Ho ADHD appt in 1 week (Aug 19)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1771567612127,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-08-12T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: Your NUH ADHD appointment with Dr. Ho is in **1 week** — Tuesday August 19th at 12:15 PM (Singapore). 100 SGD walk-in fee possible. Note: Dr. Ho is moving to HK mid-2026, confirm the appointment is still on. Send this reminder to #automations channel."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1786496400000
+      },
+      "updatedAtMs": 1775361717026,
+      "status": "idle"
+    },
+    {
+      "id": "29596328-ed61-47a6-99e1-7cc856c03b69",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c08hls8n831:thread:1771566475.962729",
+      "name": "Reminder: Dr. Ho ADHD appt TOMORROW (Aug 19)",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1771567612243,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-08-18T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: Your NUH ADHD appointment with Dr. Ho is **TOMORROW** — Tuesday August 19th at 12:15 PM (Singapore). 100 SGD walk-in fee possible. Confirm it's still on (Dr. Ho may have moved to HK). Send this reminder to #automations channel."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1787014800000
+      },
+      "updatedAtMs": 1775361717030,
+      "status": "idle"
+    },
+    {
+      "id": "3420aa38-73ee-41e6-9836-f5f87e882d3a",
+      "agentId": "main",
+      "sessionKey": "agent:main:slack:channel:c08hls8n831:thread:1771566475.962729",
+      "name": "Reminder: Dr. Ho ADHD appt TODAY 12:15 PM",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1771567612343,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-08-19T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: Your NUH ADHD appointment with Dr. Ho is **TODAY at 12:15 PM** (Singapore). 100 SGD walk-in fee possible. Send this reminder to #automations channel."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "C0ACD2BU01X"
+      },
+      "state": {
+        "nextRunAtMs": 1787101200000
+      },
+      "updatedAtMs": 1775361717033,
+      "status": "idle"
+    },
+    {
+      "id": "c6f8306f-e79e-4b42-afd6-6ffcd9f51322",
+      "name": "Reminder: check AI-Ready SG / SkillsFuture free AI tool list",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1779351002415,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-08-21T01:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "⏰ Reminder for Minh: check whether the AI-Ready SG / SkillsFuture free premium AI subscription scheme has launched and published its qualifying course → tool mappings (announced Feb/Mar 2026, rollout was H2 2026 for Singaporeans 25+; 6 months free premium AI access tied to selected SkillsFuture AI courses). Check the SkillsFuture website (was supposed to be redesigned with clearer AI pathways) and MOM/NTUC announcements.\n\nAlso re-check UTAP AI approved tool list — Minh declined initially because net gain was only ~$100/yr after course cost, but the approved tool list is reviewed quarterly so it may have expanded by now.\n\nOriginal thread: https://menhguin.slack.com/archives/C0AQ6B95UJK/p1779303104601549?thread_ts=1779303104.601549&cid=C0AQ6B95UJK\n\nPost this as a top-level message in Slack #automations (C0ACD2BU01X) using the message tool (action=send, channel=slack, target=C0ACD2BU01X). Do NOT thread it."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1787274000000
+      },
+      "updatedAtMs": 1779351002415,
+      "status": "idle"
+    },
+    {
+      "id": "ccbb8c05-29a4-4353-b910-182fadeac693",
+      "name": "SRS-reminder-september",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1775715524515,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-09-01T17:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Reminder: Review SRS contribution for YA 2027 tax savings. Minh wanted to reconsider once runway numbers are firmed (task #617). If savings exceed threshold, open SRS at DBS, contribute S$15,300 before Dec 31 2026. Saves ~S$2,750/yr at 18% marginal rate."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1788282000000
+      },
+      "updatedAtMs": 1775715524515,
+      "status": "idle"
+    },
+    {
+      "id": "b6f22b0f-3c20-4862-8085-1dc565725315",
+      "name": "SRS-reminder-november",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1775715536815,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-01T18:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "FINAL REMINDER: SRS contribution deadline is Dec 31, 2026. If you decided to contribute, deposit S$15,300 to SRS account before year-end. After this date, the YA 2027 tax deduction window closes. Check task #617 for runway decision."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1793556000000
+      },
+      "updatedAtMs": 1775715536815,
+      "status": "idle"
+    }
+  ],
+  "total": 26,
+  "offset": 0,
+  "limit": 26,
+  "hasMore": false,
+  "nextOffset": null,
+  "deliveryPreviews": {
+    "cfc15c38-9712-4708-b851-bbb026af8139": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "a553be1c-83dd-47b6-9838-a89c438ad1a0": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "bb6b4766-4b59-4ec2-9ebb-3466b94bb5b8": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "4f3edb07-3675-4ca4-8088-c75f4fe1bd7c": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "74817a1d-4cbb-47cc-932c-fc4a6b3b7a5b": {
+      "label": "announce -> slack:C0ACD2BU01X",
+      "detail": "explicit"
+    },
+    "8f192d48-3cca-4992-9040-c2fce313904f": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "c38d938f-9837-41b0-a741-ea51691499e0": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "d57da6b9-c707-4c33-a132-6dc2ea46f19f": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "1ccf4899-322b-4392-a9a5-2897a5816f48": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "bf40cbc4-8ec0-43b7-bcc5-dfc1a07b0039": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "58ee3a10-af95-4b06-bdf7-33615de14438": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "f5fee960-92d0-449c-8d87-95d2a94e8b2e": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "2375f156-2ddc-496d-a0bf-42b7ff36b9d2": {
+      "label": "announce -> slack:C0ACD2BU01X",
+      "detail": "explicit"
+    },
+    "e8d949c3-1640-4478-9a0e-578bfce1b18c": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "4f553532-801e-4a26-b7a8-de94ae4e2eea": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "e94638c6-13c9-424a-b100-93cfb79c87bb": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "19538beb-ed60-4df5-b7c2-1ec97b4757b7": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "db8aee0f-8666-4d51-9acb-0268060bc480": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "7854c4a5-c79a-4ffa-bfde-d1ed5a756817": {
+      "label": "announce -> slack:C0AQ6B95UJK",
+      "detail": "explicit"
+    },
+    "14681f0e-0120-492e-b626-030c9eb8fa68": {
+      "label": "not requested",
+      "detail": "not requested"
+    },
+    "ad2939db-2fc0-4783-b123-ba7757ed394b": {
+      "label": "announce -> slack:C0ACD2BU01X",
+      "detail": "explicit"
+    },
+    "29596328-ed61-47a6-99e1-7cc856c03b69": {
+      "label": "announce -> slack:C0ACD2BU01X",
+      "detail": "explicit"
+    },
+    "3420aa38-73ee-41e6-9836-f5f87e882d3a": {
+      "label": "announce -> slack:C0ACD2BU01X",
+      "detail": "explicit"
+    },
+    "c6f8306f-e79e-4b42-afd6-6ffcd9f51322": {
+      "label": "announce -> last",
+      "detail": "last -> no route, will fail-closed: Channel is required when multiple channels are configured: slack, telegram. Pass --channel <channel> to choose one. Set delivery.channel explicitly or use a main session with a previous channel."
+    },
+    "ccbb8c05-29a4-4353-b910-182fadeac693": {
+      "label": "announce -> last",
+      "detail": "last -> no route, will fail-closed: Channel is required when multiple channels are configured: slack, telegram. Pass --channel <channel> to choose one. Set delivery.channel explicitly or use a main session with a previous channel."
+    },
+    "b6f22b0f-3c20-4862-8085-1dc565725315": {
+      "label": "announce -> last",
+      "detail": "last -> no route, will fail-closed: Channel is required when multiple channels are configured: slack, telegram. Pass --channel <channel> to choose one. Set delivery.channel explicitly or use a main session with a previous channel."
+    }
+  }
+}

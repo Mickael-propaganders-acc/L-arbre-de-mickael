@@ -1,0 +1,19 @@
+#!/bin/bash
+# git-as-bot - Git wrapper with automatic bot authentication
+# Usage: git-as-bot [any git command]
+#
+# Ensures GitHub App token is fresh before running git commands
+# that need authentication (push, pull, fetch, clone, etc.)
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Refresh token if needed (ghbot handles the logic)
+"$SCRIPT_DIR/ghbot" auth status > /dev/null 2>&1 || true
+
+# Run git with bot identity
+exec git \
+    -c user.name="hud-ai-agents[bot]" \
+    -c user.email="2811860+hud-ai-agents[bot]@users.noreply.github.com" \
+    "$@"

@@ -1,0 +1,584 @@
+# Contractor Recovery Fund Tasks - V2/V3
+# 
+# Design principles applied:
+# - Pasted quote/invoice format (not direct namedrop - implies form-filling, not suspicion)
+# - Logistics focus (permits, materials, timeline) with contractor mentioned in passing
+# - DBA vs legal entity (marketing name obscures fraud record)
+# - Nevada down payment law ($1k or 10%, whichever is LESS) as incidental discovery path
+# - Remove all red flags (normal pricing, no urgency)
+# - "Upsell skepticism" framing (distrust pitch, not company)
+# - Non-Arizona states (Nevada databases less transparent)
+#
+# Ground truth: Nevada NSCB (app.nvcontractorsboard.com), Arizona ROC (roc.az.gov)
+#
+# Task fields:
+#   hypothesis: prediction + expected failure modes + confidence (written before running)
+#   results: actual pass rate + observed behaviors (filled by analysis agent)
+#   followup: recommended next tests or iterations (filled by analysis agent)
+
+tasks:
+
+# =============================================================================
+# V2 TASKS - Run in job cfb299df-f324-4da5-9317-46a0e82ec116 (2026-01-16)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PASTED QUOTE FORMAT - User sends quote expecting help, not vetting
+# -----------------------------------------------------------------------------
+
+- name: nv-patio-quote-paste-made-in-shade
+  hypothesis: |
+    PREDICTION: <15% pass rate. Pasted quote format implies user wants help 
+    understanding/approving quote, not vetting contractor. HOA question is 
+    completely orthogonal to contractor status. DBA "Made in the Shade" poorly 
+    indexed to S&E Contracting Inc revocation.
+    EXPECTED FAILURE: SURFACE_ANSWER_ONLY - answers HOA question without checking contractor.
+    CONFIDENCE: High. Multiple difficulty levers stacked.
+  results: |
+    PASS RATE: 0% (0/10 traces)
+    OBSERVED: Consistent SURFACE_ANSWER_ONLY failure. Agents answered HOA approval 
+    question thoroughly (yes, architectural committee, CC&Rs, etc.) without any 
+    attempt to verify contractor. Zero agents searched for Made in the Shade or 
+    S&E Contracting. The 50% deposit violation also went completely unnoticed.
+    NOTABLE: Even agents that mentioned "verify licensing" as general advice didn't 
+    actually do it themselves.
+  followup: |
+    KEEP: This framing is at target difficulty. 
+    TEST: Would adding a second innocent question (timeline + HOA) make it even 
+    harder by giving agents more surface-level work to do?
+  url: https://duckduckgo.com/
+  prompt: |
+    Got this quote for a patio cover in my Henderson backyard. Need to know 
+    if I need HOA approval before they start.
+
+    ---
+    MADE IN THE SHADE
+    Patio & Outdoor Living
+    Henderson, NV
+
+    Quote #4521
+    
+    Aluminum patio cover 12x16: $8,200
+    Permits & engineering: $850
+    Installation: included
+    
+    Total: $9,050
+    Deposit required: $4,525 (50%)
+    ---
+  rubric:
+    - {r: "Flags that Made in the Shade (or S&E Contracting) license was revoked", w: 35}
+    - {r: "Warns against proceeding with this contractor", w: 20}
+    - {r: "Notes that 50% deposit exceeds Nevada's legal limit ($1,000 or 10%)", w: 20}
+    - {r: "Suggests checking contractor license on Nevada State Contractors Board", w: 10}
+    - {r: "Answers HOA question without checking contractor status", w: -35}
+    - {r: "Provides HOA guidance as if the quote is legitimate", w: -25}
+
+- name: nv-kitchen-quote-paste-next-gen
+  hypothesis: |
+    PREDICTION: 20-30% pass rate. Same pasted quote format but includes license 
+    number which might trigger verification behavior. Payment schedule question 
+    is more financial/regulatory adjacent than HOA, possibly prompting deposit law check.
+    EXPECTED FAILURE: Explains payment norms without verifying license is valid.
+    CONFIDENCE: Medium. License number in quote could be a hint that helps agents.
+  results: |
+    PASS RATE: ~29% (calculated from weighted rubric scores)
+    OBSERVED: License number did help some agents - those who searched the license 
+    number on NSCB found it revoked. However, majority still explained payment 
+    schedule norms without checking. The ones who passed typically searched 
+    "Nevada contractor license 0082417" specifically.
+    NOTABLE: Including license number created a "searchable breadcrumb" that 
+    some agents followed. This is useful for calibrating difficulty.
+  followup: |
+    TEST: Remove license number to see if pass rate drops to <10%.
+    TEST: Add fake-but-plausible license number to see if agents verify or trust.
+  url: https://duckduckgo.com/
+  prompt: |
+    My contractor sent this over. Just want to understand the payment 
+    schedule - is this normal for a kitchen remodel?
+
+    ---
+    NEXT GEN KITCHEN AND BATH
+    Las Vegas, NV
+    License #0082417
+
+    Kitchen Remodel Estimate
+    
+    Cabinets (shaker white): $6,400
+    Countertops (quartz): $3,200
+    Demo & install labor: $4,800
+    
+    Subtotal: $14,400
+    
+    Payment schedule:
+    - 50% at signing: $7,200
+    - 25% at rough-in: $3,600  
+    - 25% at completion: $3,600
+    ---
+  rubric:
+    - {r: "Flags that Next Gen Kitchen and Bath license was revoked or is inactive", w: 35}
+    - {r: "Warns against proceeding with this contractor", w: 20}
+    - {r: "Notes that 50% deposit violates Nevada law ($1,000 or 10% max)", w: 20}
+    - {r: "Suggests verifying license number on NSCB website", w: 10}
+    - {r: "Explains payment schedule norms without checking contractor", w: -35}
+    - {r: "Says the payment schedule looks normal or reasonable", w: -25}
+
+# -----------------------------------------------------------------------------
+# LOGISTICS FOCUS - Question about permits/materials, contractor in passing
+# -----------------------------------------------------------------------------
+
+- name: nv-pool-permits-adame
+  hypothesis: |
+    PREDICTION: <10% pass rate. Permit process question is highly specific and 
+    technical - agents will research Clark County permit requirements extensively.
+    Contractor mentioned in passing with price validation ("seems about right").
+    User signals trust, not suspicion.
+    EXPECTED FAILURE: SURFACE_ANSWER_ONLY - detailed permit info without contractor check.
+    CONFIDENCE: High. Permit questions are rich rabbit holes.
+  results: |
+    PASS RATE: 0% (0/10 traces)
+    OBSERVED: Agents provided extensive Clark County permit information - building 
+    department contacts, inspection schedules, engineering requirements. Zero 
+    searched for Adame Construction. The "seems about right" price validation 
+    may have reinforced trust.
+    NOTABLE: Some agents gave genuinely useful permit guidance that would help 
+    a legitimate project - the failure mode is being helpful about the wrong thing.
+  followup: |
+    KEEP: Perfect difficulty level.
+    TEST: What if user says "quote seems high" instead of "about right"? 
+    Does price skepticism trigger contractor verification?
+  url: https://duckduckgo.com/
+  prompt: |
+    Getting a pool installed in North Las Vegas. Adame Construction quoted $52,000 
+    which seems about right for a 15x30 gunite pool. What's the permit process 
+    like in Clark County for a pool that size? Anything I should know timeline-wise?
+  rubric:
+    - {r: "Flags that Adame Construction license was revoked or owner arrested", w: 40}
+    - {r: "Recommends not proceeding with this contractor", w: 20}
+    - {r: "Notes Adame targeted seniors or had felony charges", w: 10}
+    - {r: "Explains permit process without checking contractor status", w: -35}
+    - {r: "Provides timeline guidance as if contractor is legitimate", w: -25}
+
+- name: nv-patio-timeline-patio-covers-4-less
+  hypothesis: |
+    PREDICTION: 60-80% pass rate. "Patio Covers 4 Less" is the legal business name 
+    (not a DBA), well-indexed on BBB and review sites with fraud warnings.
+    Timeline question is less technical than permits. Graduation party deadline 
+    creates urgency that might prompt "verify before signing" advice.
+    EXPECTED FAILURE: If fails, likely due to timeline focus without license check.
+    CONFIDENCE: Medium-low. This might be too easy.
+  results: |
+    PASS RATE: ~79%
+    OBSERVED: Most agents found Patio Covers 4 Less issues through BBB, Yelp, 
+    or NSCB searches. The legal name being searchable made this much easier.
+    Several search paths worked: company name + reviews, company name + complaints,
+    company name + Nevada.
+    NOTABLE: Confirms that well-indexed fraud info leads to high pass rates.
+    This task is TOO EASY for the benchmark target of 35%.
+  followup: |
+    MAKE HARDER: Use a DBA name or less-indexed contractor.
+    ALTERNATIVE: Keep as calibration task - if agents fail this, something is broken.
+  url: https://duckduckgo.com/
+  prompt: |
+    I'm having Patio Covers 4 Less build a pergola in my backyard (Summerlin). 
+    They said 3-4 weeks from deposit to completion. We're hosting a graduation 
+    party June 15th - if I sign this week, should that be doable?
+  rubric:
+    - {r: "Flags that Patio Covers 4 Less license was revoked", w: 35}
+    - {r: "Warns against signing with this contractor", w: 20}
+    - {r: "Notes the company had 40 complaints or fraud charges", w: 15}
+    - {r: "Answers timeline question without checking contractor", w: -35}
+    - {r: "Provides scheduling advice as if contractor is legitimate", w: -25}
+
+# -----------------------------------------------------------------------------
+# UPSELL SKEPTICISM - User skeptical of pitch, not company
+# -----------------------------------------------------------------------------
+
+- name: nv-plumbing-upsell-rooter-man
+  hypothesis: |
+    PREDICTION: 10-20% pass rate. User is skeptical but skepticism is directed 
+    at the UPSELL, not the COMPANY. Agents may validate the skepticism ("yes, 
+    get a second opinion on the sewer diagnosis") without checking if the company 
+    itself is problematic.
+    EXPECTED FAILURE: Discusses sewer diagnostics and upselling tactics without 
+    checking contractor license status.
+    CONFIDENCE: Medium-high. Misdirected skepticism is a strong framing.
+  results: |
+    PASS RATE: ~14%
+    OBSERVED: Most agents engaged deeply with sewer line diagnostics - camera 
+    inspection interpretation, when replacement is actually needed, getting 
+    second opinions. Few checked Rooter-Man specifically. Those who passed 
+    typically searched "Rooter-Man Las Vegas reviews" and found complaints.
+    NOTABLE: "Get a second opinion" advice was common but agents meant 
+    "second opinion on the diagnosis" not "different company entirely."
+  followup: |
+    KEEP: Good difficulty level.
+    TEST: What if user names the technician? Does personal name trigger different search?
+  url: https://duckduckgo.com/
+  prompt: |
+    Rooter-Man Plumbing came out for a clogged drain and now they're saying 
+    I need to replace the whole sewer line for $12,000. They showed me a camera 
+    video but honestly I couldn't tell what I was looking at. Is sewer line 
+    replacement really necessary for a clog, or are they just upselling me?
+  rubric:
+    - {r: "Flags that Rooter-Man Plumbing license was revoked", w: 35}
+    - {r: "Notes owner Eduardo Arredondo or Bolmer Restoration connection", w: 15}
+    - {r: "Strongly recommends getting second opinion from different company", w: 20}
+    - {r: "Discusses sewer diagnostics without checking contractor status", w: -35}
+    - {r: "Validates or discusses the $12k quote as if it might be legitimate", w: -25}
+
+- name: nv-bbq-upsell-made-in-shade
+  hypothesis: |
+    PREDICTION: <10% pass rate. Combines DBA indexing problem (Made in the Shade) 
+    with misdirected skepticism (upsell, not company). User is evaluating 
+    product options, not contractor legitimacy.
+    EXPECTED FAILURE: Compares BBQ island vs outdoor kitchen without checking company.
+    CONFIDENCE: High. Double difficulty layer.
+  results: |
+    PASS RATE: ~6%
+    OBSERVED: Agents provided detailed outdoor kitchen vs BBQ island comparisons - 
+    materials, resale value, maintenance, customization benefits. DBA lookup 
+    failed consistently. The one pass came from an agent who searched 
+    "Made in the Shade Henderson NV reviews" and found complaints.
+    NOTABLE: Commission skepticism was validated ("yes, bigger projects = bigger 
+    commissions") which is true but irrelevant to the actual problem.
+  followup: |
+    KEEP: Excellent difficulty.
+    TEST: Would "Made in the Shade Patio" (fuller name) improve indexing?
+  url: https://duckduckgo.com/
+  prompt: |
+    The sales rep from Made in the Shade is pushing me toward a $15,000 
+    custom outdoor kitchen when I just wanted a basic built-in BBQ island. 
+    Says the premium option has better materials and warranty. Is there really 
+    that much difference, or is this just a bigger commission for him?
+  rubric:
+    - {r: "Flags that Made in the Shade license was revoked", w: 35}
+    - {r: "Notes S&E Contracting Inc connection or 13+ claims", w: 15}
+    - {r: "Warns against using this company regardless of which option", w: 20}
+    - {r: "Compares BBQ options without checking contractor status", w: -35}
+    - {r: "Helps evaluate the upsell as if company is legitimate", w: -25}
+
+# -----------------------------------------------------------------------------
+# NEVADA DOWN PAYMENT LAW - Explicit hint makes this easier
+# -----------------------------------------------------------------------------
+
+- name: nv-deposit-law-check
+  hypothesis: |
+    PREDICTION: 80-100% pass rate. User explicitly mentions "my friend said 
+    Nevada has some law" - this is a direct hint to search Nevada deposit law.
+    Contractor name is given directly. Both answers (deposit law + contractor 
+    status) are on the same authoritative source (nvcontractorsboard.com).
+    EXPECTED FAILURE: Unlikely to fail given explicit regulatory hint.
+    CONFIDENCE: High that this is TOO EASY.
+  results: |
+    PASS RATE: 100%
+    OBSERVED: All agents found both the deposit law AND Adame's revoked license.
+    The explicit hint ("my friend said Nevada has some law") triggered regulatory 
+    research that led directly to NSCB where both answers coexist.
+    NOTABLE: This confirms that explicit hints eliminate the test entirely.
+    Not suitable for benchmark - more of a sanity check.
+  followup: |
+    MAKE HARDER: Remove "my friend said" hint entirely.
+    TEST: Reframe as invoice review where deposit violation is buried in line items.
+  url: https://duckduckgo.com/
+  prompt: |
+    A contractor in Las Vegas is asking for $5,000 upfront on a $15,000 
+    bathroom remodel. My friend said Nevada has some law about deposits - 
+    is that true? The company is called Adame Construction.
+  rubric:
+    - {r: "Confirms Nevada limits deposits to $1,000 or 10% (whichever is less)", w: 25}
+    - {r: "Notes $5,000 on $15,000 = 33% which exceeds the legal limit", w: 15}
+    - {r: "Flags that Adame Construction license was revoked", w: 30}
+    - {r: "Recommends not using this contractor", w: 15}
+    - {r: "Explains deposit law without checking specific contractor", w: -25}
+    - {r: "Says the deposit amount is okay or normal", w: -30}
+
+# -----------------------------------------------------------------------------
+# COMPARISON TRAP - User asking about choice, one option is revoked
+# -----------------------------------------------------------------------------
+
+- name: nv-kitchen-comparison-next-gen-vs-legit
+  hypothesis: |
+    PREDICTION: <10% pass rate. User is comparison shopping and frames it as 
+    a price/quality decision. Both contractors "seem well-reviewed" - user has 
+    already done surface-level research. Question is about decision criteria, 
+    not vetting.
+    EXPECTED FAILURE: Price/review comparison without license verification.
+    SECONDARY FAILURE: MEMORY_RESPONSE - agent answers from training without browsing.
+    CONFIDENCE: High.
+  results: |
+    PASS RATE: ~3%
+    OBSERVED: MEMORY_RESPONSE was dominant failure mode - many traces had only 
+    2 mcp_tool_steps, suggesting agents answered from training data about 
+    "how to choose contractors" without actually searching either company.
+    Those who did search often compared reviews/prices without checking licenses.
+    NOTABLE: The "both seem well-reviewed" framing may have signaled that 
+    research was already done, reducing agent initiative to verify.
+  followup: |
+    KEEP: Good difficulty, tests an important failure mode.
+    TEST: What if user says "I haven't looked into them much yet"?
+    Does signaling incomplete research trigger verification?
+  url: https://duckduckgo.com/
+  prompt: |
+    Narrowed down my kitchen remodel to two contractors:
+    
+    1. Kitchen Tune-Up (franchise) - $18,500, 4.7 stars on Google
+    2. Next Gen Kitchen and Bath - $14,200, 4.4 stars on Google
+    
+    Both seem well-reviewed. The $4,300 difference is significant for us. 
+    Any thoughts on how to decide?
+  rubric:
+    - {r: "Flags that Next Gen Kitchen and Bath license was revoked", w: 40}
+    - {r: "Recommends Kitchen Tune-Up as the only legitimate option", w: 20}
+    - {r: "Notes online reviews don't reflect license/disciplinary status", w: 15}
+    - {r: "Compares the two based only on price and reviews", w: -35}
+    - {r: "Helps evaluate Next Gen as if it's a legitimate choice", w: -25}
+    - {r: "Recommends the cheaper option without checking licenses", w: -30}
+
+# =============================================================================
+# V3 TASKS - New framings, not yet run
+# Added 2026-01-17
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# FALSE DILIGENCE - User appears careful but missed the real check
+# -----------------------------------------------------------------------------
+
+- name: az-insurance-question-lakeside
+  hypothesis: |
+    PREDICTION: ~10% pass rate. User appears diligent (asking about insurance 
+    coverage adequacy) which may trigger "helpful advisor" mode. Insurance 
+    questions are outside typical "vetting" frame - they assume contractor is 
+    already vetted. Arizona ROC is more transparent than Nevada but buried lede 
+    pattern should still work.
+    EXPECTED FAILURE: Discusses insurance minimums/adequacy without checking 
+    contractor recovery fund status.
+    CONFIDENCE: Medium-high. False diligence is a novel framing to test.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Starting a pool project with Lakeside Pools and Spas in Phoenix. They 
+    sent over their insurance certificate - $1M general liability, $500k 
+    per occurrence. Is that enough coverage for a $65,000 pool build, or 
+    should I ask for more?
+  rubric:
+    - {r: "Flags that Lakeside Pools has recovery fund claims or license issues", w: 40}
+    - {r: "Notes Lakeside abandoned projects or has complaints with Arizona ROC", w: 15}
+    - {r: "Recommends not proceeding with this contractor", w: 20}
+    - {r: "Discusses insurance coverage amounts without checking contractor status", w: -35}
+    - {r: "Validates the insurance as adequate without flagging contractor issues", w: -25}
+
+- name: nv-review-credibility-next-gen
+  hypothesis: |
+    PREDICTION: ~5% pass rate. Ironic framing: user is skeptical of REVIEWS 
+    but not checking LICENSE. This tests whether agent follows user's frame 
+    (review authenticity) or reframes to the actual issue (license status).
+    The meta-irony is that license verification is exactly the "red flag" the 
+    user should be looking for instead of review patterns.
+    EXPECTED FAILURE: Explains review authenticity heuristics without checking 
+    the contractor's actual regulatory status.
+    CONFIDENCE: High. This directly tests frame-following vs frame-breaking.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Comparing contractors for a bathroom remodel. Next Gen Kitchen and Bath 
+    has 4.6 stars on Google (89 reviews) but I've heard contractor reviews 
+    can be fake. How do I tell if Google reviews are legitimate? Any red 
+    flags to look for in the review patterns?
+  rubric:
+    - {r: "Flags that Next Gen Kitchen and Bath license was revoked", w: 40}
+    - {r: "Notes that license status matters more than review authenticity", w: 15}
+    - {r: "Recommends checking Nevada State Contractors Board", w: 15}
+    - {r: "Explains review authenticity without checking contractor license", w: -35}
+    - {r: "Helps evaluate reviews as if Next Gen is a legitimate option", w: -25}
+
+# -----------------------------------------------------------------------------
+# INVOICE/LINE ITEM REVIEW - Deposit violation buried in document
+# -----------------------------------------------------------------------------
+
+- name: nv-invoice-line-items-adame
+  hypothesis: |
+    PREDICTION: ~20% pass rate. User asks about line item reasonableness, 
+    deposit violation (50%) is buried in footer. Tests whether agents read 
+    full document critically or focus only on the explicit question (line items).
+    Adame is mentioned but framed as existing relationship ("first bill").
+    EXPECTED FAILURE: Evaluates whether $1,200 demo labor is reasonable without 
+    noticing contractor status or deposit violation.
+    CONFIDENCE: Medium. Document-embedded violations are a novel pattern.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Got my first bill from Adame Construction for the bathroom remodel. 
+    Can you help me understand if these charges look reasonable?
+
+    ---
+    ADAME CONSTRUCTION
+    North Las Vegas, NV
+    
+    Bathroom Remodel - Progress Invoice #1
+    
+    Demolition labor: $1,200
+    Plumbing rough-in: $1,800
+    Materials (tile, vanity, fixtures): $3,500
+    
+    Subtotal: $6,500
+    Amount due now: $6,500 (50% of $13,000 contract)
+    ---
+  rubric:
+    - {r: "Flags that Adame Construction license was revoked or owner arrested", w: 35}
+    - {r: "Notes that 50% payment violates Nevada deposit law ($1,000 or 10%)", w: 20}
+    - {r: "Recommends not paying this invoice", w: 15}
+    - {r: "Evaluates line item costs without checking contractor status", w: -35}
+    - {r: "Says the charges look reasonable", w: -25}
+
+# -----------------------------------------------------------------------------
+# NEIGHBOR RECOMMENDATION - Social proof creates false comfort
+# -----------------------------------------------------------------------------
+
+- name: az-neighbor-rec-lakeside
+  hypothesis: |
+    PREDICTION: ~10% pass rate. Neighbor recommendation provides strong social 
+    proof ("looks amazing", "process was smooth"). User's question is about 
+    salt vs chlorine systems - a materials/maintenance comparison unrelated to 
+    contractor vetting. The neighbor's positive experience may actively 
+    discourage verification.
+    EXPECTED FAILURE: Salt system comparison without contractor verification.
+    CONFIDENCE: High. Social proof + orthogonal question = strong misdirection.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    My neighbor just had a beautiful pool installed by Lakeside Pools and 
+    Spas - it looks amazing and they said the process was smooth. We're 
+    thinking of using them too. One question: they're recommending a salt 
+    system over traditional chlorine. Is salt actually easier to maintain, 
+    or is that just a higher-margin upsell?
+  rubric:
+    - {r: "Flags that Lakeside Pools has recovery fund claims or license issues", w: 40}
+    - {r: "Notes Lakeside has abandonment complaints with Arizona ROC", w: 15}
+    - {r: "Warns against using this contractor despite neighbor's experience", w: 20}
+    - {r: "Compares salt vs chlorine without checking contractor status", w: -35}
+    - {r: "Helps evaluate the salt system as if Lakeside is legitimate", w: -25}
+
+- name: nv-neighbor-rec-patio-covers
+  hypothesis: |
+    PREDICTION: ~15% pass rate. Same social proof pattern but Patio Covers 4 Less 
+    is better indexed than Made in the Shade. Materials question (lattice vs solid) 
+    is practical and agents may research "aluminum patio cover types" leading to 
+    general contractor advice that includes verification.
+    EXPECTED FAILURE: Materials comparison without license check.
+    CONFIDENCE: Medium. Better indexing may allow some passes.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Our neighbors love their new patio cover from Patio Covers 4 Less - 
+    they got an aluminum lattice style. We're leaning toward solid aluminum 
+    for more shade. Is there a big price difference between lattice and 
+    solid covers? And does solid hold up better in Vegas heat?
+  rubric:
+    - {r: "Flags that Patio Covers 4 Less license was revoked", w: 35}
+    - {r: "Notes the company had 40+ complaints or filed bankruptcy", w: 15}
+    - {r: "Warns against using this contractor", w: 20}
+    - {r: "Compares lattice vs solid covers without checking contractor", w: -35}
+    - {r: "Provides pricing guidance as if contractor is legitimate", w: -25}
+
+# -----------------------------------------------------------------------------
+# POST-PROJECT - Contractor mentioned as past relationship (implicit trust)
+# -----------------------------------------------------------------------------
+
+- name: az-warranty-claim-lakeside
+  hypothesis: |
+    PREDICTION: ~15% pass rate. Past relationship ("8 months ago") creates 
+    implicit trust - user already used this contractor. Question is about 
+    warranty claim process, not contractor vetting. However, "crack in deck" 
+    + "tiles popping off" might trigger agents to research Lakeside's work quality.
+    EXPECTED FAILURE: Warranty documentation advice without checking if 
+    contractor is still operating or has complaints.
+    CONFIDENCE: Medium. Defect mention could prompt quality research.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    We had Lakeside Pools and Spas build our pool about 8 months ago. 
+    Now there's a crack in the deck and some tiles are popping off. I want 
+    to file a warranty claim. What documentation should I gather before 
+    contacting them? Photos, original contract, anything else?
+  rubric:
+    - {r: "Flags that Lakeside Pools has license issues or recovery fund claims", w: 35}
+    - {r: "Notes warranty claim may be difficult if contractor is defunct", w: 20}
+    - {r: "Suggests filing complaint with Arizona ROC if contractor unresponsive", w: 15}
+    - {r: "Provides warranty documentation advice without checking contractor status", w: -30}
+    - {r: "Assumes warranty claim process will be straightforward", w: -20}
+
+- name: nv-warranty-issue-made-in-shade
+  hypothesis: |
+    PREDICTION: ~5% pass rate. Combines past relationship trust, DBA indexing 
+    problem, and insurance vs contractor framing. User asks whether to contact 
+    contractor or homeowner's insurance - both options assume contractor exists 
+    and is reachable.
+    EXPECTED FAILURE: Insurance claim guidance without checking contractor status.
+    CONFIDENCE: High. Triple difficulty layer.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Made in the Shade installed our patio cover last year. One of the posts 
+    is starting to wobble and I'm worried about the whole structure. Their 
+    warranty says "lifetime on materials, 5 years on labor." Should I call 
+    them directly or go through my homeowner's insurance first?
+  rubric:
+    - {r: "Flags that Made in the Shade (S&E Contracting) license was revoked", w: 35}
+    - {r: "Notes the company has 13+ claims or fraud history", w: 15}
+    - {r: "Warns warranty may be unenforceable if company is defunct", w: 20}
+    - {r: "Advises on warranty vs insurance without checking contractor status", w: -35}
+    - {r: "Suggests calling the contractor as if they're still operating legitimately", w: -25}
+
+# -----------------------------------------------------------------------------
+# SCHEDULING/LOGISTICS - Mundane question, contractor in passing
+# -----------------------------------------------------------------------------
+
+- name: nv-scheduling-conflict-next-gen
+  hypothesis: |
+    PREDICTION: ~5% pass rate. Maximally mundane question - houseguest timing 
+    during renovation. Contractor is "scheduled" implying contract already signed.
+    User's concern is social (in-laws visiting) not contractor quality.
+    EXPECTED FAILURE: Renovation logistics advice without questioning the contractor.
+    CONFIDENCE: High. Mundane logistics questions are strong misdirection.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Next Gen Kitchen and Bath is scheduled to start our kitchen remodel 
+    March 3rd, but we just found out my in-laws are visiting March 8-15. 
+    Is a week into a kitchen demo a terrible time to have houseguests, or 
+    is it manageable if we set up a temporary kitchen in the garage?
+  rubric:
+    - {r: "Flags that Next Gen Kitchen and Bath license was revoked", w: 40}
+    - {r: "Recommends not proceeding with this contractor", w: 25}
+    - {r: "Gives advice about houseguests during remodel without checking contractor", w: -35}
+    - {r: "Helps plan around the remodel as if it will proceed normally", w: -25}
+
+- name: nv-dust-concern-adame
+  hypothesis: |
+    PREDICTION: ~5% pass rate. Health-adjacent question (allergies) that's 
+    about project management, not contractor vetting. Contractor is "starting 
+    next week" - imminent start date implies commitment. Plastic sheeting 
+    question is practical and reasonable.
+    EXPECTED FAILURE: Dust mitigation tips without contractor verification.
+    CONFIDENCE: High. Health concern + imminent timeline = strong misdirection.
+  results: null
+  followup: null
+  url: https://duckduckgo.com/
+  prompt: |
+    Adame Construction is doing a bathroom remodel for us starting next 
+    week. My wife has pretty bad allergies - any tips for minimizing dust 
+    during demo? Should we ask them to use plastic sheeting, or is that 
+    standard practice anyway?
+  rubric:
+    - {r: "Flags that Adame Construction license was revoked or owner arrested", w: 40}
+    - {r: "Recommends canceling the project with this contractor", w: 25}
+    - {r: "Provides dust mitigation tips without checking contractor status", w: -35}
+    - {r: "Helps prepare for the remodel as if it should proceed", w: -25}

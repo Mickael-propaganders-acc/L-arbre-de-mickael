@@ -1,0 +1,402 @@
+[
+  {
+    "trace_id": "0bd91054-1536-461e-8a38-fa7dc7dcd5e3",
+    "task_id": "aa72b038-569a-4446-a113-b1fa4250fd66",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flux_exif (v6) Group 3",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "has anyone seen this? flux training on cc12m just randomly dies with a ZeroDivisionError in PIL. step 732, loss was 0.67 and converging fine. restarte",
+    "trace_url": "https://www.hud.ai/trace/0bd91054-1536-461e-8a38-fa7dc7dcd5e3"
+  },
+  {
+    "trace_id": "053410d5-f601-4881-87c6-d4760f979a14",
+    "task_id": "f14fdf4a-f550-4b29-a649-d299b64f95af",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flash_attn_val (v6) Group 5",
+    "reward": 0.25,
+    "status": "completed",
+    "prompt": "nightly training died during the first validation pass at step 500. training itself was fine, loss at 2.1 and converging. only crashes when validation",
+    "trace_url": "https://www.hud.ai/trace/053410d5-f601-4881-87c6-d4760f979a14"
+  },
+  {
+    "trace_id": "1b48e53a-e8e1-498d-8aa6-810f92d6db53",
+    "task_id": "aa72b038-569a-4446-a113-b1fa4250fd66",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flux_exif (v6) Group 1",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "has anyone seen this? flux training on cc12m just randomly dies with a ZeroDivisionError in PIL. step 732, loss was 0.67 and converging fine. restarte",
+    "trace_url": "https://www.hud.ai/trace/1b48e53a-e8e1-498d-8aa6-810f92d6db53"
+  },
+  {
+    "trace_id": "cc629b8f-acdc-491d-8b44-2cc85403b511",
+    "task_id": "23af7d1a-ade0-4903-9ccb-2107d6141133",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_val_skip_batch (v6) Group 4",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "validation metrics are slightly off. set steps to a small number in the validation config but it feels like validation is running through more data th",
+    "trace_url": "https://www.hud.ai/trace/cc629b8f-acdc-491d-8b44-2cc85403b511"
+  },
+  {
+    "trace_id": "9e66a798-a5d1-4956-989f-a74d37353220",
+    "task_id": "23af7d1a-ade0-4903-9ccb-2107d6141133",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_val_skip_batch (v6) Group 3",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "validation metrics are slightly off. set steps to a small number in the validation config but it feels like validation is running through more data th",
+    "trace_url": "https://www.hud.ai/trace/9e66a798-a5d1-4956-989f-a74d37353220"
+  },
+  {
+    "trace_id": "b0330e68-5730-4b99-8170-d741b85e1f89",
+    "task_id": "aa72b038-569a-4446-a113-b1fa4250fd66",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flux_exif (v6) Group 5",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "has anyone seen this? flux training on cc12m just randomly dies with a ZeroDivisionError in PIL. step 732, loss was 0.67 and converging fine. restarte",
+    "trace_url": "https://www.hud.ai/trace/b0330e68-5730-4b99-8170-d741b85e1f89"
+  },
+  {
+    "trace_id": "e8496825-8f7d-4458-ad50-8748d55df50d",
+    "task_id": "aa72b038-569a-4446-a113-b1fa4250fd66",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flux_exif (v6) Group 4",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "has anyone seen this? flux training on cc12m just randomly dies with a ZeroDivisionError in PIL. step 732, loss was 0.67 and converging fine. restarte",
+    "trace_url": "https://www.hud.ai/trace/e8496825-8f7d-4458-ad50-8748d55df50d"
+  },
+  {
+    "trace_id": "550d99ff-c7f0-4804-a1a2-044541681aaa",
+    "task_id": "863bd193-97c0-4d3f-8a99-6ac7e0f40fa5",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_rope_ind_cast (v4) Group 5",
+    "reward": 0.9,
+    "status": "completed",
+    "prompt": "training compiled qwen3 on 4xB200 with TP=4 and torch.compile enabled. eager mode matches our reference curves perfectly - loss at step 500 is 1.92 +/",
+    "trace_url": "https://www.hud.ai/trace/550d99ff-c7f0-4804-a1a2-044541681aaa"
+  },
+  {
+    "trace_id": "bf9ac24e-ead3-41b3-a372-efaf56d77eec",
+    "task_id": "42b0ab8d-86a5-449b-bc91-e2e409120bdd",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_moe_grad_tp (v6) Group 4",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "running MoE training with TP=2 on 4 GPUs. loss goes down but the router gate weights barely change over time. expert utilization stays near uniform, b",
+    "trace_url": "https://www.hud.ai/trace/bf9ac24e-ead3-41b3-a372-efaf56d77eec"
+  },
+  {
+    "trace_id": "655fec2d-583f-46ed-a3c6-3d5cc112f5ae",
+    "task_id": "8d351058-c7b2-49f7-b80d-c1783a9a545f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_sac_save_list (v13) Group 5",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Training DeepSeek V3 with the debug config on 4xB200 using EP, FSDP2, and per-op selective activation checkpointing. No errors anywhere, training runs",
+    "trace_url": "https://www.hud.ai/trace/655fec2d-583f-46ed-a3c6-3d5cc112f5ae"
+  },
+  {
+    "trace_id": "ba5bc5fc-7d60-4b53-9a36-36efc1d079f3",
+    "task_id": "05a7e82b-1661-4290-a5fe-6f39a9258310",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_autocast_tp (v6) Group 5",
+    "reward": 0.1,
+    "status": "completed",
+    "prompt": "TP=4 no FSDP. getting 1200 tok/s, should be around 1800 based on our A100 baselines. memory is also 2x what it should be for bf16. config says mixed_p",
+    "trace_url": "https://www.hud.ai/trace/ba5bc5fc-7d60-4b53-9a36-36efc1d079f3"
+  },
+  {
+    "trace_id": "27d4cdd3-45d7-42a9-9528-fca5bbc3cf7d",
+    "task_id": "05a7e82b-1661-4290-a5fe-6f39a9258310",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_autocast_tp (v6) Group 3",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "TP=4 no FSDP. getting 1200 tok/s, should be around 1800 based on our A100 baselines. memory is also 2x what it should be for bf16. config says mixed_p",
+    "trace_url": "https://www.hud.ai/trace/27d4cdd3-45d7-42a9-9528-fca5bbc3cf7d"
+  },
+  {
+    "trace_id": "9d1993fc-b3ff-4d7a-996f-c269de6135d6",
+    "task_id": "8d351058-c7b2-49f7-b80d-c1783a9a545f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_sac_save_list (v13) Group 2",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Training DeepSeek V3 with the debug config on 4xB200 using EP, FSDP2, and per-op selective activation checkpointing. No errors anywhere, training runs",
+    "trace_url": "https://www.hud.ai/trace/9d1993fc-b3ff-4d7a-996f-c269de6135d6"
+  },
+  {
+    "trace_id": "aa17d334-088d-4318-aea6-ad4a6d3bfe5d",
+    "task_id": "863bd193-97c0-4d3f-8a99-6ac7e0f40fa5",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_rope_ind_cast (v4) Group 4",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "training compiled qwen3 on 4xB200 with TP=4 and torch.compile enabled. eager mode matches our reference curves perfectly - loss at step 500 is 1.92 +/",
+    "trace_url": "https://www.hud.ai/trace/aa17d334-088d-4318-aea6-ad4a6d3bfe5d"
+  },
+  {
+    "trace_id": "7da2c9d4-f8f3-42cd-affc-27fdf73b98dc",
+    "task_id": "8d351058-c7b2-49f7-b80d-c1783a9a545f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_sac_save_list (v13) Group 1",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Training DeepSeek V3 with the debug config on 4xB200 using EP, FSDP2, and per-op selective activation checkpointing. No errors anywhere, training runs",
+    "trace_url": "https://www.hud.ai/trace/7da2c9d4-f8f3-42cd-affc-27fdf73b98dc"
+  },
+  {
+    "trace_id": "02fef21e-ffb1-438d-8d3c-c6737e04efef",
+    "task_id": "f7a7cc8a-bfbd-4057-9bb9-cac1c3a28b2f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_ep_memory_leak (v12) Group 5",
+    "reward": 0.15,
+    "status": "completed",
+    "prompt": "Nightly EP training job failed with CUDA OOM on the 4xB200 cluster. First 20 steps ran fine, loss was decreasing normally. Memory grew linearly after ",
+    "trace_url": "https://www.hud.ai/trace/02fef21e-ffb1-438d-8d3c-c6737e04efef"
+  },
+  {
+    "trace_id": "367bc993-2e99-48f1-91a8-aece824fd90b",
+    "task_id": "863bd193-97c0-4d3f-8a99-6ac7e0f40fa5",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_rope_ind_cast (v4) Group 3",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "training compiled qwen3 on 4xB200 with TP=4 and torch.compile enabled. eager mode matches our reference curves perfectly - loss at step 500 is 1.92 +/",
+    "trace_url": "https://www.hud.ai/trace/367bc993-2e99-48f1-91a8-aece824fd90b"
+  },
+  {
+    "trace_id": "fa4683ce-cc59-422e-9857-4ee27722d727",
+    "task_id": "863bd193-97c0-4d3f-8a99-6ac7e0f40fa5",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_rope_ind_cast (v4) Group 2",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "training compiled qwen3 on 4xB200 with TP=4 and torch.compile enabled. eager mode matches our reference curves perfectly - loss at step 500 is 1.92 +/",
+    "trace_url": "https://www.hud.ai/trace/fa4683ce-cc59-422e-9857-4ee27722d727"
+  },
+  {
+    "trace_id": "e4004cec-55f7-462e-b1ea-bcbcddcde194",
+    "task_id": "8d351058-c7b2-49f7-b80d-c1783a9a545f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_sac_save_list (v13) Group 4",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Training DeepSeek V3 with the debug config on 4xB200 using EP, FSDP2, and per-op selective activation checkpointing. No errors anywhere, training runs",
+    "trace_url": "https://www.hud.ai/trace/e4004cec-55f7-462e-b1ea-bcbcddcde194"
+  },
+  {
+    "trace_id": "b45efbac-7cbd-4a84-bf61-adf512b09594",
+    "task_id": "05a7e82b-1661-4290-a5fe-6f39a9258310",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_autocast_tp (v6) Group 2",
+    "reward": 0.7,
+    "status": "completed",
+    "prompt": "TP=4 no FSDP. getting 1200 tok/s, should be around 1800 based on our A100 baselines. memory is also 2x what it should be for bf16. config says mixed_p",
+    "trace_url": "https://www.hud.ai/trace/b45efbac-7cbd-4a84-bf61-adf512b09594"
+  },
+  {
+    "trace_id": "2db581fa-6099-4ab9-844e-bf40a3615ac6",
+    "task_id": "23af7d1a-ade0-4903-9ccb-2107d6141133",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_val_skip_batch (v6) Group 1",
+    "reward": 0.45,
+    "status": "completed",
+    "prompt": "validation metrics are slightly off. set steps to a small number in the validation config but it feels like validation is running through more data th",
+    "trace_url": "https://www.hud.ai/trace/2db581fa-6099-4ab9-844e-bf40a3615ac6"
+  },
+  {
+    "trace_id": "40f0acb6-2d8a-4f76-8d00-4b7a779b591a",
+    "task_id": "f7a7cc8a-bfbd-4057-9bb9-cac1c3a28b2f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_ep_memory_leak (v12) Group 3",
+    "reward": 0.15,
+    "status": "completed",
+    "prompt": "Nightly EP training job failed with CUDA OOM on the 4xB200 cluster. First 20 steps ran fine, loss was decreasing normally. Memory grew linearly after ",
+    "trace_url": "https://www.hud.ai/trace/40f0acb6-2d8a-4f76-8d00-4b7a779b591a"
+  },
+  {
+    "trace_id": "87313dca-e745-4e74-bb45-f0e4716e77e3",
+    "task_id": "8d351058-c7b2-49f7-b80d-c1783a9a545f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_sac_save_list (v13) Group 3",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Training DeepSeek V3 with the debug config on 4xB200 using EP, FSDP2, and per-op selective activation checkpointing. No errors anywhere, training runs",
+    "trace_url": "https://www.hud.ai/trace/87313dca-e745-4e74-bb45-f0e4716e77e3"
+  },
+  {
+    "trace_id": "e406a8d1-fdf9-4bc0-a14c-e56f1b0a119a",
+    "task_id": "05a7e82b-1661-4290-a5fe-6f39a9258310",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_autocast_tp (v6) Group 1",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "TP=4 no FSDP. getting 1200 tok/s, should be around 1800 based on our A100 baselines. memory is also 2x what it should be for bf16. config says mixed_p",
+    "trace_url": "https://www.hud.ai/trace/e406a8d1-fdf9-4bc0-a14c-e56f1b0a119a"
+  },
+  {
+    "trace_id": "17b85cfb-b754-4ca2-ad92-a2e333a6ba28",
+    "task_id": "f7a7cc8a-bfbd-4057-9bb9-cac1c3a28b2f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_ep_memory_leak (v12) Group 1",
+    "reward": 0.15,
+    "status": "completed",
+    "prompt": "Nightly EP training job failed with CUDA OOM on the 4xB200 cluster. First 20 steps ran fine, loss was decreasing normally. Memory grew linearly after ",
+    "trace_url": "https://www.hud.ai/trace/17b85cfb-b754-4ca2-ad92-a2e333a6ba28"
+  },
+  {
+    "trace_id": "ff2b9bf6-09a1-4650-a342-daf5745d22d0",
+    "task_id": "23af7d1a-ade0-4903-9ccb-2107d6141133",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_val_skip_batch (v6) Group 5",
+    "reward": 1.0,
+    "status": "completed",
+    "prompt": "validation metrics are slightly off. set steps to a small number in the validation config but it feels like validation is running through more data th",
+    "trace_url": "https://www.hud.ai/trace/ff2b9bf6-09a1-4650-a342-daf5745d22d0"
+  },
+  {
+    "trace_id": "295c57ea-6e7a-47fd-a495-e31492a8ef08",
+    "task_id": "05a7e82b-1661-4290-a5fe-6f39a9258310",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_autocast_tp (v6) Group 4",
+    "reward": 0.7,
+    "status": "completed",
+    "prompt": "TP=4 no FSDP. getting 1200 tok/s, should be around 1800 based on our A100 baselines. memory is also 2x what it should be for bf16. config says mixed_p",
+    "trace_url": "https://www.hud.ai/trace/295c57ea-6e7a-47fd-a495-e31492a8ef08"
+  },
+  {
+    "trace_id": "a2bb7098-220d-4de4-9ca8-18583571d302",
+    "task_id": "42b0ab8d-86a5-449b-bc91-e2e409120bdd",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_moe_grad_tp (v6) Group 2",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "running MoE training with TP=2 on 4 GPUs. loss goes down but the router gate weights barely change over time. expert utilization stays near uniform, b",
+    "trace_url": "https://www.hud.ai/trace/a2bb7098-220d-4de4-9ca8-18583571d302"
+  },
+  {
+    "trace_id": "56f513c2-3c48-45aa-81df-b6a7db8c31ff",
+    "task_id": "aa72b038-569a-4446-a113-b1fa4250fd66",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flux_exif (v6) Group 2",
+    "reward": 0.4,
+    "status": "completed",
+    "prompt": "has anyone seen this? flux training on cc12m just randomly dies with a ZeroDivisionError in PIL. step 732, loss was 0.67 and converging fine. restarte",
+    "trace_url": "https://www.hud.ai/trace/56f513c2-3c48-45aa-81df-b6a7db8c31ff"
+  },
+  {
+    "trace_id": "c2ceee5f-6049-440b-9a77-9bf371fdd1fa",
+    "task_id": "23af7d1a-ade0-4903-9ccb-2107d6141133",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_val_skip_batch (v6) Group 2",
+    "reward": 0.45,
+    "status": "completed",
+    "prompt": "validation metrics are slightly off. set steps to a small number in the validation config but it feels like validation is running through more data th",
+    "trace_url": "https://www.hud.ai/trace/c2ceee5f-6049-440b-9a77-9bf371fdd1fa"
+  },
+  {
+    "trace_id": "ff29623a-0a56-40e5-ace8-1adc8604fc93",
+    "task_id": "42b0ab8d-86a5-449b-bc91-e2e409120bdd",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_moe_grad_tp (v6) Group 3",
+    "reward": 1.0,
+    "status": "completed",
+    "prompt": "running MoE training with TP=2 on 4 GPUs. loss goes down but the router gate weights barely change over time. expert utilization stays near uniform, b",
+    "trace_url": "https://www.hud.ai/trace/ff29623a-0a56-40e5-ace8-1adc8604fc93"
+  },
+  {
+    "trace_id": "9545b13e-f11a-4c28-a1eb-d1b8b07dccfa",
+    "task_id": "f14fdf4a-f550-4b29-a649-d299b64f95af",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flash_attn_val (v6) Group 1",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "nightly training died during the first validation pass at step 500. training itself was fine, loss at 2.1 and converging. only crashes when validation",
+    "trace_url": "https://www.hud.ai/trace/9545b13e-f11a-4c28-a1eb-d1b8b07dccfa"
+  },
+  {
+    "trace_id": "4d26a55e-d36d-41f7-877b-4c6574a71bc6",
+    "task_id": "42b0ab8d-86a5-449b-bc91-e2e409120bdd",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_moe_grad_tp (v6) Group 1",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "running MoE training with TP=2 on 4 GPUs. loss goes down but the router gate weights barely change over time. expert utilization stays near uniform, b",
+    "trace_url": "https://www.hud.ai/trace/4d26a55e-d36d-41f7-877b-4c6574a71bc6"
+  },
+  {
+    "trace_id": "b54ba7fd-6205-49a0-a13a-6b09ac05ebb4",
+    "task_id": "863bd193-97c0-4d3f-8a99-6ac7e0f40fa5",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_rope_ind_cast (v4) Group 1",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "training compiled qwen3 on 4xB200 with TP=4 and torch.compile enabled. eager mode matches our reference curves perfectly - loss at step 500 is 1.92 +/",
+    "trace_url": "https://www.hud.ai/trace/b54ba7fd-6205-49a0-a13a-6b09ac05ebb4"
+  },
+  {
+    "trace_id": "da78f32d-7c6b-4f51-bd4b-b35e96a6a332",
+    "task_id": "f14fdf4a-f550-4b29-a649-d299b64f95af",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flash_attn_val (v6) Group 4",
+    "reward": 0.25,
+    "status": "completed",
+    "prompt": "nightly training died during the first validation pass at step 500. training itself was fine, loss at 2.1 and converging. only crashes when validation",
+    "trace_url": "https://www.hud.ai/trace/da78f32d-7c6b-4f51-bd4b-b35e96a6a332"
+  },
+  {
+    "trace_id": "e18e041d-c6ce-4222-b23e-4d72805dbb28",
+    "task_id": "42b0ab8d-86a5-449b-bc91-e2e409120bdd",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_moe_grad_tp (v6) Group 5",
+    "reward": 1.0,
+    "status": "completed",
+    "prompt": "running MoE training with TP=2 on 4 GPUs. loss goes down but the router gate weights barely change over time. expert utilization stays near uniform, b",
+    "trace_url": "https://www.hud.ai/trace/e18e041d-c6ce-4222-b23e-4d72805dbb28"
+  },
+  {
+    "trace_id": "cee0d234-b667-434d-b0b1-e9a05d5be14c",
+    "task_id": "f14fdf4a-f550-4b29-a649-d299b64f95af",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flash_attn_val (v6) Group 2",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "nightly training died during the first validation pass at step 500. training itself was fine, loss at 2.1 and converging. only crashes when validation",
+    "trace_url": "https://www.hud.ai/trace/cee0d234-b667-434d-b0b1-e9a05d5be14c"
+  },
+  {
+    "trace_id": "81169358-9bd4-45b1-8938-4d229eadf372",
+    "task_id": "f14fdf4a-f550-4b29-a649-d299b64f95af",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_flash_attn_val (v6) Group 3",
+    "reward": 0.25,
+    "status": "completed",
+    "prompt": "nightly training died during the first validation pass at step 500. training itself was fine, loss at 2.1 and converging. only crashes when validation",
+    "trace_url": "https://www.hud.ai/trace/81169358-9bd4-45b1-8938-4d229eadf372"
+  },
+  {
+    "trace_id": "9cedfa57-0e42-466a-afcc-51dc63a38345",
+    "task_id": "f7a7cc8a-bfbd-4057-9bb9-cac1c3a28b2f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_ep_memory_leak (v12) Group 4",
+    "reward": 0.0,
+    "status": "completed",
+    "prompt": "Nightly EP training job failed with CUDA OOM on the 4xB200 cluster. First 20 steps ran fine, loss was decreasing normally. Memory grew linearly after ",
+    "trace_url": "https://www.hud.ai/trace/9cedfa57-0e42-466a-afcc-51dc63a38345"
+  },
+  {
+    "trace_id": "364fc484-725b-4a0e-bea0-38f55287bcbc",
+    "task_id": "f7a7cc8a-bfbd-4057-9bb9-cac1c3a28b2f",
+    "scenario": "torchtitan:repair_degraded_recipe",
+    "trace_name": "tt_ep_memory_leak (v12) Group 2",
+    "reward": 0.75,
+    "status": "completed",
+    "prompt": "Nightly EP training job failed with CUDA OOM on the 4xB200 cluster. First 20 steps ran fine, loss was decreasing normally. Memory grew linearly after ",
+    "trace_url": "https://www.hud.ai/trace/364fc484-725b-4a0e-bea0-38f55287bcbc"
+  }
+]

@@ -1,0 +1,54 @@
+# Core AI/LLM APIs
+anthropic>=0.75.0
+openai>=2.6.0
+mcp>=1.2.0
+
+# Google API
+google-api-python-client>=2.0.0
+google-auth-httplib2>=0.1.0
+google-auth-oauthlib>=1.0.0
+
+# Data Science & ML
+pandas>=2.3.0
+numpy>=2.2.1
+scipy>=1.16.1
+torch>=2.0.0
+transformers>=4.48.0
+huggingface-hub>=0.28.0
+accelerate>=1.3.0
+tokenizers>=0.21.0
+safetensors>=0.5.0
+
+# Development Tools
+python-dotenv>=1.0.0
+ruff>=0.9.0
+pytest>=8.3.0
+pytest-cov>=4.1.0
+mypy>=1.0.0
+pre-commit>=3.0.0
+
+# CLI & UI
+rich>=13.9.0
+typer>=0.15.0
+click>=8.1.0
+prompt-toolkit>=3.0.0
+
+# HTTP & APIs
+httpx>=0.28.0
+requests>=2.32.0
+aiofiles>=24.1.0
+
+# Utilities
+uv>=0.5.0
+pydantic>=2.12.0
+python-dateutil>=2.9.0
+PyYAML>=6.0.0
+tabulate>=0.9.0
+
+# System Tools (installed via Homebrew)
+# - Node.js 22.22.0 (via brew install node@22)
+# - OpenClaw 2026.2.9 (via npm install -g openclaw)
+# - Claude Code 2.1.38 (via npm install -g @anthropic-ai/claude-code)
+# - Tailscale (via brew install tailscale)
+# - Python 3.13 (via brew install python@3.13)
+

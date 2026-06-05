@@ -1,0 +1,50 @@
+# Secrets folder (contains .env, OAuth credentials, tokens)
+secrets/
+
+# Environment files (backup in case they end up in root)
+.env
+*.env
+
+# Google OAuth credentials (NEVER commit these)
+credentials.json
+client_secret*.json
+token.json
+
+# Generated maps (machine-specific, regenerate with: python toolkit/update_all_maps.py)
+maps/*.txt
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Windows artifacts (created when commands use 2>nul redirection incorrectly)
+nul
+.DS_Store
+.obsidian/workspace.json
+
+# O-1 RFE legal docs — contain passport/visa scans, do NOT commit to public repo
+# (original-petition.pdf moved to ehoy-data/admin-documents/ on 2026-04-28;
+# tombstone left here so any re-creation at this path stays safely ignored)
+hive/admin/2026-o1/2026-o1-RFE/original-petition.pdf
+hive/admin/2026-o1/2026-o1-RFE/original-petition.txt
+hive/admin/2026-o1/2026-o1-RFE/rfe-raw.pdf
+hive/admin/2026-o1/2026-o1-RFE/rfe-raw.txt
+hive/admin/2026-o1/2026-o1-RFE/rfe-thread-full.txt
+
+# Bloat prevention — large task artifacts go to ehoy-data, not the brain repo.
+# See architecture/ehoy-data.md § "Large file policy".
+# HUD telemetry trace dumps (refetchable from api.hud.ai/telemetry):
+tasks/**/trace_*.json
+tasks/**/trace_summary_*.json
+tasks/task-files/o1a-rfe/rfe-response-draft.pdf
+
+# Large RFE response artifacts (move to ehoy-data if needed)
+tasks/task-files/o1a-rfe/rfe-final-text.txt
+tasks/task-files/o1a-rfe/rfe-response-final.pdf
+scripts/knowledgec-export.bak
+scripts/knowledgec-export.bak2

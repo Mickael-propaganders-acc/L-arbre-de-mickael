@@ -1,0 +1,80 @@
+Letter of Offer — Research Engineer
+Company: Human Union Data Singapore Pte. Ltd. ("HUD Singapore" / "the Company") Registered office: 1 Lorong 5 Toa Payoh, #02-07, Gem Residences, Singapore 319458 Date: [DD MONTH 2026]
+
+
+
+To: Mr. Sai Sumanth Yalamarty [CANDIDATE RESIDENTIAL ADDRESS — TO BE PROVIDED BY SUMANTH]
+
+Subject: Letter of Offer — Research Engineer
+
+
+
+Dear Sumanth,
+
+We are pleased to offer you the position of Research Engineer at Human Union Data Singapore Pte. Ltd. ("HUD Singapore" or "the Company"). The terms of this offer are set out below.
+1. Role and Responsibilities
+You will join HUD Singapore as a Research Engineer, helping to build out quality assurance tooling and infrastructure for training data created by companies using HUD's platform. Your responsibilities will include defining and enforcing quality standards for training data; building tooling and workflows to audit supplier-generated datasets (sampling strategies, validation pipelines, feedback loops); evaluating and integrating human-in-the-loop review workflows; partnering with data vendors to debug quality issues; and continuously integrating QA learnings back into HUD's infrastructure tools and vendor portal. You will report to the CEO of HUD Singapore.
+2. Remuneration
+Base salary: USD 150,000 per annum, payable monthly in arrears.
+Equity: A grant of 80,000 options over shares in HUD Inc. (the US parent), representing approximately 0.08% on a fully-diluted basis at the latest priced round, subject to the standard plan terms.
+Vesting: Standard four (4) year vesting with a one (1) year cliff, with the remainder vesting in equal monthly installments thereafter, subject to continued service.
+3. Working Location and Hours
+Your principal working location will be Singapore. Standard working hours are Monday to Friday, with the flexibility expected of an early-stage technology company. Remote work and travel may be required from time to time.
+4. Leave Entitlement
+
+
+Annual leave: 13 working days per calendar year (pro-rated in the year of joining and the year of departure).
+Medical (sick) leave: As provided under the Singapore Employment Act, scaling with length of service after the 3-month qualifying period — 5 outpatient days / 15 hospitalisation days at 3 months of service, 8 / 30 at 4 months, 11 / 45 at 5 months, and 14 outpatient days / 60 hospitalisation days at 6 months of service and beyond.
+Public holidays: All Singapore gazetted public holidays.
+Company-wide break: HUD observes a company-wide break of approximately nine (9) days between Christmas Eve and New Year's Day. This break is paid and is in addition to your annual leave allowance.
+Bereavement leave: Ten (10) working days for the death of immediate family (spouse, child, parent, sibling, grandparents), to be used within three (3) months of the death.
+Maternity, paternity, and childcare leave: Per the Singapore Employment Act and Child Development Co-Savings Act, depending on the child's citizenship status and length of service.
+Other statutory leave: Any further leave entitlements under Singapore law as applicable.
+
+5. Notice Period
+Either party may terminate your employment by providing one (1) month's written notice, or payment in lieu thereof, except in cases of summary dismissal for cause.
+6. Commencement Date
+Subject to the conditions set out in Section 7 below, your anticipated commencement date is [COMMENCEMENT DATE], or such other date as may be mutually agreed.
+7. Conditional Offer
+This offer is expressly conditional upon all of the following:
+
+(a) Employment Pass. Your continued right to work in Singapore under a valid Employment Pass sponsored by HUD Singapore. Where a new or transferred Employment Pass is required, this offer is conditional upon successful approval and issuance by the Ministry of Manpower of Singapore. If such approval is not granted, this offer shall be void with no further obligation on either party.
+
+(b) Release from current employer. Your release from any current employment obligations, including the completion of any applicable notice period.
+
+(c) Satisfactory completion of any background, reference and right-to-work checks reasonably required by the Company.
+8. Confidentiality, IP, and Restrictive Covenants
+Your employment will be subject to the Company's standard confidentiality, intellectual property assignment and restrictive covenant terms, which will be set out in the formal employment agreement to be executed upon your commencement.
+9. Formal Employment Agreement
+This Letter of Offer is intended to set out the principal terms of your prospective employment. Upon your acceptance and the satisfaction of the conditions in Section 7, the Company will issue a formal employment agreement governed by Singapore law, which will supersede this letter on execution.
+10. Governing Law
+This Letter of Offer shall be governed by and construed in accordance with the laws of the Republic of Singapore.
+
+
+
+To accept this offer, please countersign below and return a copy to us by [ACCEPTANCE DEADLINE], or otherwise by mutual agreement.
+
+We are excited about the prospect of you joining the team.
+
+Yours sincerely,
+
+\
+
+
+
+Minh Nhat Nguyen Director Human Union Data Singapore Pte. Ltd.
+
+\
+
+Acknowledged and accepted:
+
+\
+
+
+
+Sai Sumanth Yalamarty
+
+Date: ____________________________
+
+
+
